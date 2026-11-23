@@ -1,0 +1,615 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}@keyframes scaleBump{0%{transform:scale(1);}50%{transform:scale(1.22);}100%{transform:scale(1);}}.animate-scale-bump{animation:scaleBump 0.3s cubic-bezier(0.16,1,0.3,1);}</style><script src="https://cdn.tailwindcss.com"></script><style id="fraunces-inter-typography">.font-headline-md, .font-display-hero, h1, h2, a[data-path='home'] { font-family: 'Fraunces', serif !important; font-optical-sizing: auto; } h1 { font-weight: 700 !important; font-size: 60px !important; line-height: 1.05 !important; letter-spacing: -0.02em !important; } h2 { font-weight: 600 !important; font-size: 40px !important; line-height: 1.15 !important; letter-spacing: -0.01em !important; } a[data-path='home'] { font-family: 'Fraunces', serif !important; font-optical-sizing: auto; } .font-price-md { font-family: 'Inter', system-ui, sans-serif !important; font-weight: 600 !important; font-size: 17px !important; } body, nav, button, p, span, li, footer { font-family: 'Inter', system-ui, sans-serif; }</style><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-container":"#313935","on-secondary-container":"#65625b","tertiary-fixed":"#dce4df","error-container":"#ffdad6","on-tertiary-fixed-variant":"#414944","primary-fixed":"#c8ebd1","on-tertiary":"#ffffff","inverse-on-surface":"#f2f0ed","secondary-fixed":"#e7e2d9","inverse-primary":"#accfb6","surface-tint":"#466551","secondary-fixed-dim":"#cbc6bd","tertiary-fixed-dim":"#c0c8c3","surface-container-high":"#eae8e4","on-primary-fixed":"#022111","secondary-container":"#e4dfd6","on-secondary-fixed-variant":"#494740","primary-container":"#1f3d2b","on-surface":"#1b1c1a","on-secondary-fixed":"#1d1b16","on-primary-container":"#87a890","surface-container-low":"#f5f3ef","surface-container-lowest":"#ffffff","surface-bright":"#fbf9f5","on-surface-variant":"#424843","secondary":"#615e57","on-primary-fixed-variant":"#2f4d3a","on-error-container":"#93000a","on-tertiary-container":"#9aa29d","on-primary":"#ffffff","surface-variant":"#e4e2de","surface-container-highest":"#e4e2de","outline-variant":"#c2c8c1","background":"#fbf9f5","on-background":"#1b1c1a","primary":"#082717","surface-container":"#efeeea","primary-fixed-dim":"#accfb6","on-secondary":"#ffffff","error":"#ba1a1a","inverse-surface":"#30312e","surface-dim":"#dbdad6","on-error":"#ffffff","outline":"#727972","tertiary":"#1c2320","on-tertiary-fixed":"#161d1a","surface":"#fbf9f5"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","margin-mobile":"1.25rem","space-xl":"2.5rem",gutter:"1.5rem","gutter-mobile":"1rem","space-lg":"1.5rem",margin:"3rem","space-xs":"0.25rem","space-sm":"0.5rem"},fontFamily:{"price-lg":["Playfair Display"],"display-hero-mobile":["Playfair Display"],"body-md":["Inter"],"headline-sm":["Playfair Display"],"label-md":["Inter"],"body-sm":["Inter"],"headline-md":["Playfair Display"],"price-md":["Playfair Display"],"body-lg":["Inter"],"label-caps":["Inter"],"headline-lg-mobile":["Playfair Display"],"display-hero":["Playfair Display"],"headline-lg":["Playfair Display"]},fontSize:{"price-lg":["24px",{lineHeight:"32px",letterSpacing:"0em",fontWeight:"700"}],"display-hero-mobile":["36px",{lineHeight:"44px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["15px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"headline-sm":["22px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"label-md":["14px",{lineHeight:"20px",letterSpacing:"0.02em",fontWeight:"500"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}],"headline-md":["28px",{lineHeight:"36px",letterSpacing:"0em",fontWeight:"600"}],"price-md":["18px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-caps":["11px",{lineHeight:"16px",letterSpacing:"0.08em",fontWeight:"600"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"0em",fontWeight:"600"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-surface"><header class="site-header fixed top-0 left-0 right-0 w-full z-50 bg-white/75 backdrop-blur-[16px] backdrop-saturate-[160%] border-b border-surface-variant"><div class="h-[72px] max-w-[1280px] mx-auto px-6 flex items-center justify-between gap-6"><div class="flex items-center gap-10"><a class="font-headline-md text-headline-md tracking-[-0.02em] font-bold text-primary hover:opacity-90 transition-opacity" data-path="home" href="#" style="font-family: Fraunces, serif; font-optical-sizing: auto;">STORE_NAME</a></div><nav class="hidden lg:flex items-center gap-8" data-active-classes="text-primary font-medium border-b-2 border-primary-container pb-1"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="#">Shop</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="new-arrivals" href="#">New Arrivals</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="categories" href="#">Categories</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="editorial" href="#">Editorial</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a></nav><div class="flex items-center gap-3 sm:gap-4"><button aria-label="Search catalog" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button><a aria-label="Saved Wishlist" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[20px]">favorite</span><span class="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-surface-container-highest text-on-surface text-[10px] font-semibold rounded-full flex items-center justify-center leading-none border border-surface-variant">2</span></a><button aria-label="Shopping Cart" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="animate-scale-bump absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-primary text-on-primary text-[10px] font-semibold rounded-full flex items-center justify-center leading-none" id="cart-count">3</span></button><div class="relative flex items-center pl-1 sm:pl-2"><button aria-label="Account Menu" class="flex items-center gap-1.5 p-1 rounded-full hover:bg-surface-container transition-colors" type="button"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] hidden sm:inline-block">expand_more</span></button></div></div></div></header><main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]"><div class="flex flex-col w-full">
+<!-- Interactive Toast Layer -->
+<div aria-live="polite" class="fixed bottom-6 right-6 z-[9999] flex flex-col gap-3 pointer-events-none" id="toast-container"></div>
+<!-- 1. Hero Section (min-h-[901px]) -->
+<section class="relative w-full min-h-[901px] flex items-center bg-surface overflow-hidden px-6 lg:px-12 py-12 lg:py-20">
+<div class="max-w-[1440px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Column: Copy & Actions -->
+<div class="lg:col-span-6 flex flex-col items-start z-10">
+<div class="inline-flex items-center gap-2 mb-4">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-[0.12em] text-on-surface-variant font-semibold">AUTUMN / WINTER 2025</span>
+</div>
+<h1 class="font-display-hero text-headline-lg lg:text-display-hero text-primary tracking-[-0.02em] font-bold leading-tight mb-6" style="font-family: Fraunces, serif; font-optical-sizing: auto; font-weight: 700; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em;">
+          Thoughtful essentials for modern living
+        </h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-[52ch] leading-relaxed mb-10">
+          Curated objects, fine tailoring, and bespoke craftsmanship crafted sustainably for timeless presence.
+        </p>
+<div class="flex flex-wrap items-center gap-4">
+<button class="btn--primary group px-8 py-3.5 bg-primary-container hover:bg-[#2C5640] text-on-primary rounded-lg font-label-md text-label-md font-medium tracking-wide shadow-md transition-all duration-300 flex items-center gap-2.5" type="button">
+<span>Shop Now</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">east</span>
+</button>
+<button class="btn--secondary px-8 py-3.5 bg-transparent hover:bg-secondary-fixed/50 text-primary-container border-0 shadow-[inset_0_0_0_1px_#1F3D2B] rounded-lg font-label-md text-label-md font-medium tracking-wide transition-all duration-300" type="button">
+            Browse Categories
+          </button>
+</div>
+<div class="mt-14 pt-8 border-t-0 flex items-center gap-8 text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-price-md text-price-md font-bold text-on-surface">100%</span>
+<span class="font-body-sm text-body-sm text-secondary">Natural Fibers</span>
+</div>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-price-md text-price-md font-bold text-on-surface">Lagos &amp; London</span>
+<span class="font-body-sm text-body-sm text-secondary">Design Studios</span>
+</div>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-price-md text-price-md font-bold text-on-surface">Artisanal</span>
+<span class="font-body-sm text-body-sm text-secondary">Numbered Batches</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Hero Framing & Warm Wash -->
+<div class="lg:col-span-6 relative flex justify-center items-center">
+<!-- Radial Atmospheric Wash -->
+<div class="absolute -inset-4 bg-[radial-gradient(circle_at_50%_50%,rgba(31,61,43,0.08),transparent_70%)] rounded-full blur-2xl pointer-events-none"></div>
+<!-- Framing container -->
+<div class="relative w-full max-w-[560px] aspect-[4/5] rounded-[24px] bg-[#F3F0EA] p-3 shadow-xl overflow-hidden group">
+<img class="w-full h-full object-cover rounded-[20px] transition-transform duration-700 ease-out group-hover:scale-[1.03]" data-alt="Editorial close-up still life of an ultra-soft handwoven raw cashmere throw blanket folded over a minimalist sculpted monolithic stone bench. Warm sunlight casting gentle geometric shadows across tactile woven textures in an earth-toned architectural studio with muted eucalyptus green foliage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEYmNVFY7w3lgCqowHP03ufpqDgWmy4jRM3kVzRzhXTkewHcMV35eYi1Qm91k8Gxe5Xy-iStY6lPVDHGEMO5iCvUEinNRFIbyDMwTy3FShyT3iMipwE0833FyVUvNTT8fMG5exByupNXWtchruk6yvNf47x2pJOXGMG7oPimls8U-LVTyz-7HikMdPmRrpFocq8juUme6YKkhCKdmsO6NAc345vS7Z0FRKdEvtUWk">
+<!-- Floating Frosted Glass Card -->
+<div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-surface/85 backdrop-blur-[12px] shadow-lg flex items-center justify-between gap-4 transition-all duration-300 hover:bg-surface/95">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[20px]">texture</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">New Arrival</p>
+<h4 class="font-label-md text-label-md font-semibold text-on-surface truncate">Handwoven Cashmere Throw</h4>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-price-md text-price-md font-bold text-primary-container">₦84,500</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Category Strip -->
+<section class="w-full px-6 lg:px-12 py-16 bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">Archetypes</span>
+<h2 class="font-headline-md text-headline-md text-primary mt-1">Explore Curated Categories</h2>
+</div>
+<span class="font-body-sm text-body-sm text-secondary hidden sm:inline-block">6 Dedicated Ateliers</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<!-- Category 1 -->
+<a class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" href="#">
+<div class="aspect-[3/4] w-full overflow-hidden bg-[#F3F0EA]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Editorial fashion photography of a sculptural wool trench coat styled on a mannequin in an art gallery, deep muted taupe and forest green tones, architectural drape, directional side lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAal02ehpQsySyusbhjD6FXgwYC98wCVbl34ZeDCQOGvYs7B1yuCfMMn1w8Uu90wMqyR9I_o-hphtocM7g6SkCfPaNIQ2WUaQ9Ulw5W8mz8zFt5PesOPwfYaSPf60LkxBrP5OEnv1fJXOUvqKIDl_e_eIIQ5R0tptUtFi7xDU7Uum37KaSHHDih2IPom-zqacNNleQ2ak8hxVW6xsxzAYEaY7bERPLg_0zoRFhDAZ8">
+</div>
+<div class="p-4 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary-container transition-colors">Outerwear</span>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">34 items</span>
+</div>
+</a>
+<!-- Category 2 -->
+<a class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" href="#">
+<div class="aspect-[3/4] w-full overflow-hidden bg-[#F3F0EA]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Modern serene living room with raw linen cushions, handcrafted solid wood low coffee table, and an artisanal brass incense holder in warm morning light, architectural quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh00qnCuoRkU73bky_IDHSP1Nj4KTnicb9u5--aO0KIGotk16nn-VZmtHhKnBXUcatHA-coEG-SgGeUyprrGbmgdxR4H3dyXdVV1KfMr3tZW9fmV2EMSSyGItvNELQRiQO0z4uukbZti3H5zpXtp7D7uEfGF2TcVVGCqwMCIzqTWDTrF1A4jZHdukImNLIm39e5nGfdW22jSdWDI4EFc0D69B2-3Irq1cD0rg9whg">
+</div>
+<div class="p-4 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary-container transition-colors">Living &amp; Home</span>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">28 items</span>
+</div>
+</a>
+<!-- Category 3 -->
+<a class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" href="#">
+<div class="aspect-[3/4] w-full overflow-hidden bg-[#F3F0EA]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Matte glazed organic ceramic vessels arranged in an artful composition on raw limestone surface, earthy terracotta and sage green undertones, soft dappled museum lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnjp1NiXA7DK7lVrCW9aOauxmigdHBgsRl3Tx40Z0TpO6CCql9UT7-3lG8NDvL8msi0nsi1eRV4-jQgkJFDLydXH4WvTHhYkqSyvr285JfO_uw7QmMtZDgb4COjYmhqh06LMBYcqMG3uEfgtDs4gWQQ8BqM0_O4q4qPwhPk-tZ1fxFmDHf0QsoG7C9rhhPcsdSldwBM18I98sHYE9ZkICT6wdc-7L37QM-vy7qIlQ">
+</div>
+<div class="p-4 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary-container transition-colors">Ceramics &amp; Craft</span>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">19 items</span>
+</div>
+</a>
+<!-- Category 4 -->
+<a class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" href="#">
+<div class="aspect-[3/4] w-full overflow-hidden bg-[#F3F0EA]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Hand-stitched dark espresso vegetable-tanned leather tote bag with polished brass hardware resting beside raw hides on a craftsman wooden workbench, studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Z2L37PlMXCsUXVRmPiWSLM56HVyW3ZKsdwByWgHFiuRxebEmz310fFwgTGDoNrT_MXhzRZGlYlu0MlpgSZSTpPQEp2_ZH-659yykp022RoSVU4FoDfnuJWjg1OJFixVWR1SR4SzFUlGVxtz9tjm93JEmwdaMqTMvW0pOOsNSjCIRcjwnN3g_b1ggGuIUMz4p9C4N5FqEuR-zFlGEItvO0R4qu2MvGuzXMOCJOOg">
+</div>
+<div class="p-4 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary-container transition-colors">Leather Goods</span>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">42 items</span>
+</div>
+</a>
+<!-- Category 5 -->
+<a class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" href="#">
+<div class="aspect-[3/4] w-full overflow-hidden bg-[#F3F0EA]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Minimalist heavy glass perfume flacon with dark forest green cap standing beside dried botanical leaves and crushed resin stones in serene warm amber ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP4ObSFbFxwYaguABvoQbniXaZ3vXXSuaFvkW49lOFgISkXiaNYRxBpmTe79bU-G-yVbpG8K8HbOaGfOJx9Uc3f0CCVyPIesiuRqltlJgWjJI_YnEV-q1rxIw54l6eVavFwUsJ6-9L8gbYjEW6oKYP_jYSi8-vvWotOc1Qw0xR0bWE4i7ivCT0eTAoSIXV1NTayV21_e-wukdZYyq3ZwCibN6SJF1OBIFemPp6H5E">
+</div>
+<div class="p-4 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary-container transition-colors">Fine Fragrance</span>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">15 items</span>
+</div>
+</a>
+<!-- Category 6 -->
+<a class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" href="#">
+<div class="aspect-[3/4] w-full overflow-hidden bg-[#F3F0EA]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Handcrafted minimalist Italian nubuck leather slip-on loafers in warm sand color placed neatly on a polished travertine slab, high-end editorial product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA79qXAGh7kyOXDGByqc4EbaMX2eGnjLh75gPeKK9Kl4fqfdIQWaxu4SbsP1Mm8DNTSQs8u_px83M3BXnjEMmDvs3bX7yZZb2Q-_YTjb8heBxLHFHOm51u_6FVObj7KLCJx129yvU4UIeg4nU0w9JLspU8jCSiBx7k8nUm1iA020zSEGeGFLyD1Ilt-RjO7L7AtTeyOq0_Ao_tKQFk5Yqz-xl5g6n6Pds2ItJoWvmI">
+</div>
+<div class="p-4 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary-container transition-colors">Footwear</span>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">23 items</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- 3. Featured Products -->
+<section class="w-full px-6 lg:px-12 py-20 bg-surface">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex items-end justify-between mb-10">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">Seasonal Selection</span>
+<h2 class="font-headline-md text-headline-md text-primary mt-1">Featured Objects</h2>
+</div>
+<a class="group inline-flex items-center gap-1.5 font-label-md text-label-md font-medium text-primary hover:text-surface-tint transition-colors" href="#">
+<span>View all (24)</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- 4-Column Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-3 flex flex-col shadow-sm hover:shadow-xl transition-all duration-300" data-product-id="feat-101" data-product-name="Sculptural Stoneware Carafe" data-product-price="₦54,000">
+<!-- 4:5 Image Container with backdrop -->
+<div class="relative w-full aspect-[4/5] bg-[#F3F0EA] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Minimalist handcrafted textured stoneware water carafe with organic fluid silhouette, matte sand finish, positioned on travertine pedestal against muted sage backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQT_VGK5R1o2jBaz_T7GU2bwWJahO1cV8gCkyair68yjQOj2nHfgM6HK_o1W_DZ5POvtjh-7pcmKexhGk0_sWUeTlt4HfKefRc-NBoptXO-lUpJPxREle55ESFGFffrtW-fcKL4IJHGtIU7h6UdfH2xdB-mBnOOO-ydYOar-uNnksVG6LErsaiPKNtWtgg7hrQZDkW4KY3iBJ1sgRNKybu6Q6BVLu-SHpFT5Xytqk">
+<!-- Wishlist Heart Button -->
+<button aria-label="Save to Wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface text-on-surface-variant hover:text-error flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute top-3 left-3 flex flex-col gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase font-semibold">Sale -20%</span>
+</div>
+<!-- Slide-up Add to Cart CTA -->
+<div class="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+<button class="btn-add-cart w-full py-3 bg-primary-container hover:bg-[#2C5640] text-on-primary font-label-md text-label-md font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<!-- Product Details -->
+<div class="pt-4 pb-2 px-1 flex flex-col flex-grow">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">CERAMICS</span>
+<span class="badge--success inline-flex items-center gap-1 font-label-caps text-label-caps text-primary-container bg-primary-fixed/60 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                In Stock
+              </span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-1 mb-2 group-hover:text-primary transition-colors">
+              Sculptural Stoneware Carafe
+            </h3>
+<!-- Rating -->
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex items-center text-[#D99A2B]">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">4.9</span>
+<span class="font-body-sm text-body-sm text-secondary">(38)</span>
+</div>
+<!-- Price & Sale info -->
+<div class="mt-auto flex items-baseline gap-2">
+<span class="font-price-md text-price-md font-bold text-primary">₦54,000</span>
+<span class="font-body-sm text-body-sm text-secondary line-through">₦68,000</span>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-3 flex flex-col shadow-sm hover:shadow-xl transition-all duration-300" data-product-id="feat-102" data-product-name="Architectural Wool Felt Cushion" data-product-price="₦32,500">
+<div class="relative w-full aspect-[4/5] bg-[#F3F0EA] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Dark forest green structured wool felt square cushion with refined double-needle stitch detailing on minimal light oak lounge chair, soft architectural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmw1ozefvdGTkcnf2Fvu-E6fI3a_0_WgFZrhV3pmKKF9Ey4SA4et2mYp2ed_xcqXcToAd98FQQH4Mf3RQy665FcL_YV9CIo821a-98wGT1gYC2DGhSkVD4MwzlEZ3AU8qYddPly97ls-uDbeX_VlaEQGYYm3qTYKv3nDlsgZZAbQOR5AoqdZgsu0C7mwCfR0UtToQ9XBxWFHh1EJathIUAOo-PHEs2cSyCGbZChcU">
+<button aria-label="Save to Wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface text-on-surface-variant hover:text-error flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Slide-up Add to Cart CTA -->
+<div class="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+<button class="btn-add-cart w-full py-3 bg-primary-container hover:bg-[#2C5640] text-on-primary font-label-md text-label-md font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="pt-4 pb-2 px-1 flex flex-col flex-grow">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">LIVING</span>
+<span class="badge--success inline-flex items-center gap-1 font-label-caps text-label-caps text-primary-container bg-primary-fixed/60 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                In Stock
+              </span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-1 mb-2 group-hover:text-primary transition-colors">
+              Architectural Wool Felt Cushion
+            </h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex items-center text-[#D99A2B]">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">5.0</span>
+<span class="font-body-sm text-body-sm text-secondary">(19)</span>
+</div>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="font-price-md text-price-md font-bold text-primary">₦32,500</span>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-3 flex flex-col shadow-sm hover:shadow-xl transition-all duration-300" data-product-id="feat-103" data-product-name="Pebbled Calfskin Folio Case" data-product-price="₦78,000">
+<div class="relative w-full aspect-[4/5] bg-[#F3F0EA] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close-up luxury product photo of a warm cognac pebbled calfskin folio case with discreet blind-debossed branding, resting on a brushed stainless steel table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrgEseUP4lPX6LEoKe-zaLviuSJwY61QeFJFGD6J15bm31jRh4whO7AY7fJ0-NdhtMJz0X1b7y1ZnpqPpv2eUKukL1xBgNb5r-n8HfTJXl5Q0_RQWjLsNTi8yeZeI8Xs2wrC4dWzzedUsN6BXp3hUSzEymO4LTMyt9dK8A_bD9IX7uEYSMVrDwlYY3f2O2c7co-WXxwf-W1jwOWfZXfSm_LUHMXOyRLaHuoU2F8gA">
+<button aria-label="Save to Wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface text-on-surface-variant hover:text-error flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Slide-up Add to Cart CTA -->
+<div class="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+<button class="btn-add-cart w-full py-3 bg-primary-container hover:bg-[#2C5640] text-on-primary font-label-md text-label-md font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="pt-4 pb-2 px-1 flex flex-col flex-grow">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">LEATHER</span>
+<span class="badge--success inline-flex items-center gap-1 font-label-caps text-label-caps text-primary-container bg-primary-fixed/60 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                In Stock
+              </span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-1 mb-2 group-hover:text-primary transition-colors">
+              Pebbled Calfskin Folio Case
+            </h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex items-center text-[#D99A2B]">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">4.8</span>
+<span class="font-body-sm text-body-sm text-secondary">(44)</span>
+</div>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="font-price-md text-price-md font-bold text-primary">₦78,000</span>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-3 flex flex-col shadow-sm hover:shadow-xl transition-all duration-300" data-product-id="feat-104" data-product-name="Smoked Vetiver Botanical Perfume" data-product-price="₦62,000">
+<div class="relative w-full aspect-[4/5] bg-[#F3F0EA] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Heavy flacon of amber fragrance fluid reflecting warm dusk light, surrounded by rough cedar shavings and crushed spices, dark luxury beauty product photoshoot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWShDnblYUaVWbJoY1fLTMZFiEWWSwP_c37PsbY7ejVUMgx5jbcvxpnSXsgYWeKYzwk1rbGgwDxXwEyvjtCTaksK-f8UQxhTiao4eNhDVMJZpH_jLZITqmhvHy9uW4Jw8qMjE8XdwQ8iys1WFMve4jpM4mEBzVkLLHkAzX49bUZBPmm7F9E0gp94XY6E2vV2j2tKi0FcziuNj2SV64uJk8P961iocKkF9eryNwj6U">
+<button aria-label="Save to Wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface text-on-surface-variant hover:text-error flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Slide-up Add to Cart CTA -->
+<div class="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+<button class="btn-add-cart w-full py-3 bg-primary-container hover:bg-[#2C5640] text-on-primary font-label-md text-label-md font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="pt-4 pb-2 px-1 flex flex-col flex-grow">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">FRAGRANCE</span>
+<span class="badge--success inline-flex items-center gap-1 font-label-caps text-label-caps text-primary-container bg-primary-fixed/60 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                In Stock
+              </span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-1 mb-2 group-hover:text-primary transition-colors">
+              Smoked Vetiver Botanical Perfume
+            </h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex items-center text-[#D99A2B]">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">4.9</span>
+<span class="font-body-sm text-body-sm text-secondary">(52)</span>
+</div>
+<div class="mt-auto flex items-baseline gap-2">
+<span class="font-price-md text-price-md font-bold text-primary">₦62,000</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Promo Banner -->
+<section class="w-full px-6 lg:px-12 py-10 bg-surface">
+<div class="max-w-[1440px] mx-auto">
+<div class="promo-banner relative overflow-hidden rounded-2xl bg-[#E6EEE8] p-8 lg:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+<!-- Background subtle geometric accents -->
+<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-primary-fixed/30 pointer-events-none blur-3xl"></div>
+<div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-[#1F3D2B]/5 pointer-events-none blur-3xl"></div>
+<div class="flex flex-col items-start max-w-2xl relative z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface/80 text-primary-container font-label-caps text-label-caps uppercase tracking-wider mb-4 shadow-sm">
+<span>Special Atelier Invitation</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary font-bold leading-tight">
+            Privilege of Craftsmanship — Enjoy 15% off first order with code <span class="font-mono text-primary-container underline underline-offset-4 decoration-primary-fixed-dim">ATELIER15</span>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+            Experience our hand-numbered creations and sustainable lifestyle editions with dedicated artisan support.
+          </p>
+</div>
+<div class="relative z-10 shrink-0">
+<button class="px-8 py-4 bg-primary-container hover:bg-[#2C5640] text-on-primary rounded-lg font-label-md text-label-md font-semibold tracking-wide shadow-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]" id="btn-redeem" type="button">
+            Redeem Offer
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. New Arrivals -->
+<section class="w-full px-6 lg:px-12 py-20 bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">The Latest Additions</span>
+<h2 class="font-headline-md text-headline-md text-primary mt-1">New Arrivals</h2>
+</div>
+<p class="font-body-sm text-body-sm text-secondary max-w-md">
+          Fresh seasonal pieces meticulously crafted in small series by independent family ateliers across West Africa and Southern Europe.
+        </p>
+</div>
+<!-- 4-column Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- New Arrival 1: Trench Coat -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-3 flex flex-col shadow-sm hover:shadow-xl transition-all duration-300" data-product-id="arr-201" data-product-name="Structured Wool Trench Coat" data-product-price="₦145,000">
+<div class="relative w-full aspect-[4/5] bg-[#F3F0EA] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Editorial model wearing an oversized minimalist trench coat crafted from heavy virgin wool in olive brown tones, standing in a serene concrete Brutalist courtyard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAY47pSlKFPc5lfZ9qJkpvJxl1UeTJeILAhI7Lu2lT9PqSIlksvlcWueFdPwyiGNZjkS5vs3HG67oFvoF_GOh1rw6jE33S5XIlMNqQrzPLKVIc-FP0TW10Bsk6velaADu2iyReVjrpcT9vTe6P0G9OtYst6QTIH-zFht6KSNYxz2Ziw82yasDYFaCG7VDDmkfOzccChJ23g4W8Bc4bDp-RvdFzBsRzVaqNX29VGcI">
+<button aria-label="Save to Wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface text-on-surface-variant hover:text-error flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-label-caps text-label-caps uppercase font-semibold">New Edition</span>
+<div class="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+<button class="btn-add-cart w-full py-3 bg-primary-container hover:bg-[#2C5640] text-on-primary font-label-md text-label-md font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="pt-4 pb-2 px-1 flex flex-col flex-grow">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary mb-1">OUTERWEAR</span>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-1 mb-2 group-hover:text-primary transition-colors">
+              Structured Wool Trench Coat
+            </h3>
+<div class="mt-auto flex items-baseline justify-between pt-2">
+<span class="font-price-md text-price-md font-bold text-primary">₦145,000</span>
+<span class="font-body-sm text-body-sm text-secondary">Virgin Wool</span>
+</div>
+</div>
+</div>
+<!-- New Arrival 2: Ceramic Vessel -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-3 flex flex-col shadow-sm hover:shadow-xl transition-all duration-300" data-product-id="arr-202" data-product-name="Hand-Thrown Ceramic Vessel" data-product-price="₦38,000">
+<div class="relative w-full aspect-[4/5] bg-[#F3F0EA] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Hand-thrown raw clay ceramic vase with matte chalk white slip and subtle dark speckling, holds dried seasonal grasses, bright soft window lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArdUTHrY5e3BhkfyMCa5UEnUPqXCk7VAU3YDzLrnu8AwtgRyV1ayzcGHIvNzhEB0lyjMs22Vjbyx8xoLL510MIJHjEi_uLB07APnhvN8Cr07fXrC1jXZQFQy7BWP8Lm5mFb3UGeg0e2yrcohkwohKrRhYfBiEA78SDvEOhWZY4VhPDquoNkBPgSULNm4zxDMjnPjxxYe5LywWuNQshW3mWUyXsoWptx_V29dLyNzI">
+<button aria-label="Save to Wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface text-on-surface-variant hover:text-error flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-label-caps text-label-caps uppercase font-semibold">New Edition</span>
+<div class="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+<button class="btn-add-cart w-full py-3 bg-primary-container hover:bg-[#2C5640] text-on-primary font-label-md text-label-md font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="pt-4 pb-2 px-1 flex flex-col flex-grow">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary mb-1">OBJECTS</span>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-1 mb-2 group-hover:text-primary transition-colors">
+              Hand-Thrown Ceramic Vessel
+            </h3>
+<div class="mt-auto flex items-baseline justify-between pt-2">
+<span class="font-price-md text-price-md font-bold text-primary">₦38,000</span>
+<span class="font-body-sm text-body-sm text-secondary">Glazed Stoneware</span>
+</div>
+</div>
+</div>
+<!-- New Arrival 3: Minimalist Tote -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-3 flex flex-col shadow-sm hover:shadow-xl transition-all duration-300" data-product-id="arr-203" data-product-name="Minimalist Raw Leather Tote" data-product-price="₦92,000">
+<div class="relative w-full aspect-[4/5] bg-[#F3F0EA] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Supple natural vegetable tanned saddle leather tote bag with raw unlined interior and solid brass rivet accents standing upright on light stone steps." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlgJ-Xda5sYgWokpIOESFQ6HinUPZAV53QUQKpAtzs43vvbz2hzVS0vH__Yy1LuUARUgYh1EtzaljZhJNlZuMNS8PHEXEKFaiLFDvI_wcw8-xzaIAapdieJivQuFsNwsqX0wS99PGi4d8VZqhvTKySiw0kwwaJnou19oc-ys0Iot_cW4Qj1KNnkcxxHUHbzQj8faONmpcA2YHLSmPbuVFIr3lfFH9yX3NoFfTylcs">
+<button aria-label="Save to Wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface text-on-surface-variant hover:text-error flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-label-caps text-label-caps uppercase font-semibold">New Edition</span>
+<div class="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+<button class="btn-add-cart w-full py-3 bg-primary-container hover:bg-[#2C5640] text-on-primary font-label-md text-label-md font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="pt-4 pb-2 px-1 flex flex-col flex-grow">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary mb-1">LEATHER</span>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-1 mb-2 group-hover:text-primary transition-colors">
+              Minimalist Raw Leather Tote
+            </h3>
+<div class="mt-auto flex items-baseline justify-between pt-2">
+<span class="font-price-md text-price-md font-bold text-primary">₦92,000</span>
+<span class="font-body-sm text-body-sm text-secondary">Full Grain</span>
+</div>
+</div>
+</div>
+<!-- New Arrival 4: Brass Lamp -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-3 flex flex-col shadow-sm hover:shadow-xl transition-all duration-300" data-product-id="arr-204" data-product-name="Architectural Brass Table Lamp" data-product-price="₦115,000">
+<div class="relative w-full aspect-[4/5] bg-[#F3F0EA] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Spun solid brass sculptural table lamp with warm ambient diffused incandescent glow illuminating a refined architectural walnut side credenza." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ4sMNg65fU7UeL0YuizS1PHdiQmqhZXfyozgf5WErwFldHl4uKpnHqsHIgFaERhbrwLvZwqtvh8bJJX5fFikYr2INOcAG-ufnilhBu9wlyqvp9C-wmpcGnpV7UcV_0OD_SDq7mdQgxC8N_Ksd25wP8-yw3a3XTJVTKBOXdrcuD6OqseGIYPZW6wgcKTOGcD-bjnjnmqlkfxGOLnG7XYI24GnvRo1yyaQw1AqG7tM">
+<button aria-label="Save to Wishlist" class="wishlist-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface text-on-surface-variant hover:text-error flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-label-caps text-label-caps uppercase font-semibold">New Edition</span>
+<div class="absolute inset-x-3 bottom-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+<button class="btn-add-cart w-full py-3 bg-primary-container hover:bg-[#2C5640] text-on-primary font-label-md text-label-md font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="pt-4 pb-2 px-1 flex flex-col flex-grow">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary mb-1">LIGHTING</span>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-1 mb-2 group-hover:text-primary transition-colors">
+              Architectural Brass Table Lamp
+            </h3>
+<div class="mt-auto flex items-baseline justify-between pt-2">
+<span class="font-price-md text-price-md font-bold text-primary">₦115,000</span>
+<span class="font-body-sm text-body-sm text-secondary">Solid Brass</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Trust Bar -->
+<section class="w-full bg-[#F3F0EA] px-6 lg:px-12 py-16">
+<div class="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Trust Item 1 -->
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface flex items-center justify-center shrink-0 shadow-sm text-primary-container">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Artisanal Integrity</h4>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Guaranteed authentic craft with traceable lineage and artisan certification.</p>
+</div>
+</div>
+<!-- Trust Item 2 -->
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface flex items-center justify-center shrink-0 shadow-sm text-primary-container">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Complimentary Shipping</h4>
+<p class="font-body-sm text-body-sm text-secondary mt-1">On all domestic orders over ₦100,000 with secure carbon-neutral delivery.</p>
+</div>
+</div>
+<!-- Trust Item 3 -->
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface flex items-center justify-center shrink-0 shadow-sm text-primary-container">
+<span class="material-symbols-outlined text-[24px]">published_with_changes</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Effortless Returns</h4>
+<p class="font-body-sm text-body-sm text-secondary mt-1">30-day trial in original packaging with door-to-door courier collection.</p>
+</div>
+</div>
+<!-- Trust Item 4 -->
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface flex items-center justify-center shrink-0 shadow-sm text-primary-container">
+<span class="material-symbols-outlined text-[24px]">support_agent</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Bespoke Concierge</h4>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Dedicated styling &amp; order advisory service available Monday–Saturday.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Logic -->
+<script>
+    (function initStoreInteractions() {
+      const toastContainer = document.getElementById('toast-container');
+      const cartCountEl = document.getElementById('cart-count');
+
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-lowest text-on-surface shadow-xl border-0 transition-all duration-300 transform translate-y-4 opacity-0';
+        
+        const iconName = type === 'success' ? 'check_circle' : 'info';
+        const iconColor = type === 'success' ? 'text-primary-container' : 'text-secondary';
+        
+        toast.innerHTML = `
+          <span class="material-symbols-outlined ${iconColor} text-[20px]">${iconName}</span>
+          <span class="font-body-sm text-body-sm font-medium">${message}</span>
+          <button type="button" class="ml-2 text-secondary hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        `;
+
+        toast.querySelector('button').addEventListener('click', () => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        });
+
+        toastContainer.appendChild(toast);
+
+        // Animate in
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-4', 'opacity-0');
+        });
+
+        // Auto dismiss
+        setTimeout(() => {
+          if (toast.isConnected) {
+            toast.classList.add('opacity-0', 'translate-y-2');
+            setTimeout(() => toast.remove(), 300);
+          }
+        }, 4000);
+      }
+
+      // Add to Cart Micro-interactions
+      document.querySelectorAll('.btn-add-cart').forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.preventDefault();
+          const card = button.closest('.product-card');
+          const productName = card?.dataset.productName || 'Item';
+          
+          // Increment cart count if badge exists
+          if (cartCountEl) {
+            let current = parseInt(cartCountEl.textContent || '0', 10);
+            cartCountEl.textContent = (current + 1).toString();
+            cartCountEl.classList.remove('animate-scale-bump');
+            void cartCountEl.offsetWidth; // trigger reflow
+            cartCountEl.classList.add('animate-scale-bump');
+          }
+
+          showToast(`Added ${productName} to your cart`);
+        });
+      });
+
+      // Wishlist toggle
+      document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+          
+          if (isFilled) {
+            icon.style.fontVariationSettings = "'FILL' 0";
+            btn.classList.remove('text-error');
+            btn.classList.add('text-on-surface-variant');
+            showToast('Removed from saved wishlist', 'info');
+          } else {
+            icon.style.fontVariationSettings = "'FILL' 1";
+            btn.classList.add('text-error');
+            btn.classList.remove('text-on-surface-variant');
+            showToast('Saved to your wishlist');
+          }
+        });
+      });
+
+      // Promo Offer Redeem Button
+      const redeemBtn = document.getElementById('btn-redeem');
+      if (redeemBtn) {
+        redeemBtn.addEventListener('click', () => {
+          navigator.clipboard?.writeText('ATELIER15').then(() => {
+            showToast('Promo code ATELIER15 copied to clipboard!');
+          }).catch(() => {
+            showToast('Use promo code ATELIER15 at checkout!');
+          });
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="site-footer w-full bg-[#F3F0EA] border-t border-surface-variant pt-16 px-6 pb-8"><div class="max-w-[1280px] mx-auto flex flex-col gap-14"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8"><div class="lg:col-span-4 flex flex-col items-start gap-4 pr-0 lg:pr-8"><a class="font-headline-md text-headline-md tracking-[-0.02em] font-bold text-primary" data-path="home" href="#" style="font-family: Fraunces, serif; font-optical-sizing: auto;">STORE_NAME</a><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed max-w-sm">A curated house of timeless silhouettes, tactile essentials, and artisanal craftsmanship. Made for unhurried living and deliberate choices.</p><div class="pt-2"><label class="sr-only" for="footer-currency">Select Currency</label><div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-surface-variant bg-surface-container-lowest text-on-surface shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Currency</span><select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-1" id="footer-currency"><option value="NGN">₦ NGN</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select></div></div></div><div class="lg:col-span-3 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Shop</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="new-arrivals" href="#">New Arrivals</a></li><li><a class="hover:text-primary transition-colors" data-path="best-sellers" href="#">Best Sellers</a></li><li><a class="hover:text-primary transition-colors" data-path="apparel" href="#">Apparel</a></li><li><a class="hover:text-primary transition-colors" data-path="living" href="#">Living</a></li><li><a class="hover:text-primary transition-colors" data-path="objects" href="#">Objects</a></li><li><a class="hover:text-primary transition-colors" data-path="gift-cards" href="#">Gift Cards</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Support</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="shipping-and-delivery" href="#">Shipping &amp; Delivery</a></li><li><a class="hover:text-primary transition-colors" data-path="order-status" href="#">Order Status</a></li><li><a class="hover:text-primary transition-colors" data-path="returns-and-exchanges" href="#">Returns &amp; Exchanges</a></li><li><a class="hover:text-primary transition-colors" data-path="faqs" href="#">FAQs</a></li><li><a class="hover:text-primary transition-colors" data-path="contact" href="#">Contact Us</a></li></ul></div><div class="lg:col-span-2 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Account</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="my-profile" href="#">My Profile</a></li><li><a class="hover:text-primary transition-colors" data-path="order-history" href="#">Order History</a></li><li><a class="hover:text-primary transition-colors" data-path="saved-addresses" href="#">Saved Addresses</a></li><li><a class="hover:text-primary transition-colors" data-path="wishlist" href="#">Wishlist</a></li></ul></div></div><div class="pt-8 border-t border-surface-variant flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 STORE_NAME. All rights reserved.</p><div class="flex items-center gap-6"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></div></div></div></footer>
+
+</body></html>

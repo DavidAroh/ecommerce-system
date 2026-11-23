@@ -1,0 +1,591 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}@keyframes scaleBump{0%{transform:scale(1);}50%{transform:scale(1.22);}100%{transform:scale(1);}}.animate-scale-bump{animation:scaleBump 0.3s cubic-bezier(0.16,1,0.3,1);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-container":"#313935","on-secondary-container":"#65625b","tertiary-fixed":"#dce4df","error-container":"#ffdad6","on-tertiary-fixed-variant":"#414944","primary-fixed":"#c8ebd1","on-tertiary":"#ffffff","inverse-on-surface":"#f2f0ed","secondary-fixed":"#e7e2d9","inverse-primary":"#accfb6","surface-tint":"#466551","secondary-fixed-dim":"#cbc6bd","tertiary-fixed-dim":"#c0c8c3","surface-container-high":"#eae8e4","on-primary-fixed":"#022111","secondary-container":"#e4dfd6","on-secondary-fixed-variant":"#494740","primary-container":"#1f3d2b","on-surface":"#1b1c1a","on-secondary-fixed":"#1d1b16","on-primary-container":"#87a890","surface-container-low":"#f5f3ef","surface-container-lowest":"#ffffff","surface-bright":"#fbf9f5","on-surface-variant":"#424843","secondary":"#615e57","on-primary-fixed-variant":"#2f4d3a","on-error-container":"#93000a","on-tertiary-container":"#9aa29d","on-primary":"#ffffff","surface-variant":"#e4e2de","surface-container-highest":"#e4e2de","outline-variant":"#c2c8c1","background":"#fbf9f5","on-background":"#1b1c1a","primary":"#082717","surface-container":"#efeeea","primary-fixed-dim":"#accfb6","on-secondary":"#ffffff","error":"#ba1a1a","inverse-surface":"#30312e","surface-dim":"#dbdad6","on-error":"#ffffff","outline":"#727972","tertiary":"#1c2320","on-tertiary-fixed":"#161d1a","surface":"#fbf9f5"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","margin-mobile":"1.25rem","space-xl":"2.5rem",gutter:"1.5rem","gutter-mobile":"1rem","space-lg":"1.5rem",margin:"3rem","space-xs":"0.25rem","space-sm":"0.5rem"},fontFamily:{"price-lg":["Playfair Display"],"display-hero-mobile":["Playfair Display"],"body-md":["Inter"],"headline-sm":["Playfair Display"],"label-md":["Inter"],"body-sm":["Inter"],"headline-md":["Playfair Display"],"price-md":["Playfair Display"],"body-lg":["Inter"],"label-caps":["Inter"],"headline-lg-mobile":["Playfair Display"],"display-hero":["Playfair Display"],"headline-lg":["Playfair Display"]},fontSize:{"price-lg":["24px",{lineHeight:"32px",letterSpacing:"0em",fontWeight:"700"}],"display-hero-mobile":["36px",{lineHeight:"44px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["15px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"headline-sm":["22px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"label-md":["14px",{lineHeight:"20px",letterSpacing:"0.02em",fontWeight:"500"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}],"headline-md":["28px",{lineHeight:"36px",letterSpacing:"0em",fontWeight:"600"}],"price-md":["18px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-caps":["11px",{lineHeight:"16px",letterSpacing:"0.08em",fontWeight:"600"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"0em",fontWeight:"600"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-surface"><header class="site-header fixed top-0 left-0 right-0 w-full z-50 bg-white/75 backdrop-blur-[16px] backdrop-saturate-[160%] border-b border-surface-variant"><div class="h-[72px] max-w-[1280px] mx-auto px-6 flex items-center justify-between gap-6"><div class="flex items-center gap-10"><a class="font-headline-md text-headline-md tracking-[-0.02em] font-bold text-primary hover:opacity-90 transition-opacity" data-path="home" href="#">STORE_NAME</a></div><nav class="hidden lg:flex items-center gap-8" data-active-classes="text-primary font-medium border-b-2 border-primary-container pb-1"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="#">Shop</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="new-arrivals" href="#">New Arrivals</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="categories" href="#">Categories</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="editorial" href="#">Editorial</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="account" href="#">Account</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a></nav><div class="flex items-center gap-3 sm:gap-4"><button aria-label="Search catalog" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button><a aria-label="Saved Wishlist" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[20px]">favorite</span><span class="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-surface-container-highest text-on-surface text-[10px] font-semibold rounded-full flex items-center justify-center leading-none border border-surface-variant">2</span></a><a aria-label="Shopping Cart" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="cart" href="#"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="animate-scale-bump absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-primary text-on-primary text-[10px] font-semibold rounded-full flex items-center justify-center leading-none" id="cart-count">3</span></a><div class="relative flex items-center pl-1 sm:pl-2"><a aria-label="Customer Account Profile" class="group flex items-center gap-2 p-1.5 pr-2.5 rounded-full hover:bg-surface-container transition-colors border border-surface-variant bg-surface-container-lowest" data-path="account" href="#"><div class="relative w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md font-semibold text-[12px] tracking-tight"><span>CA</span><span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-surface-container-lowest"></span></div><span class="font-label-md text-body-sm text-on-surface font-medium hidden sm:inline-block max-w-[110px] truncate">Claire A.</span><span class="material-symbols-outlined text-on-surface-variant text-[16px] hidden sm:inline-block transition-transform group-hover:translate-y-0.5">expand_more</span></a></div></div></div></header><main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]"><div class="flex flex-col w-full">
+<!-- Subtle top ambient light effect -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[850px] h-64 bg-gradient-to-b from-primary-fixed/30 via-surface-container-low to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="max-w-[1280px] mx-auto px-6 py-8 md:py-12">
+<!-- Breadcrumbs & Meta Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" data-path="home" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
+<a class="hover:text-primary transition-colors" data-path="account" href="#">Patron Account</a>
+<span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
+<span class="text-primary font-semibold">Order Tracking</span>
+</nav>
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Live Atelier Dispatch Feed</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">Lagos Staging Hub</span>
+</div>
+</div>
+<!-- Editorial Header Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12">
+<div class="lg:col-span-8 flex flex-col gap-3">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.16em] text-on-surface-variant">Secure Provenance &amp; Transit</span>
+<h1 class="type-h1 text-primary tracking-tight">Dispatch &amp; Transit Status</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            Real-time provenance, packing inspection, and white-glove delivery tracking for your atelier acquisitions. Hand-packaged with botanical wax stamps and serialized quality seals.
+          </p>
+</div>
+<!-- Quick Track Another Order Bar -->
+<div class="lg:col-span-4 w-full">
+<form class="flex flex-col gap-2 p-2 bg-surface-container-lowest rounded-xl shadow-md" id="quick-track-form" onsubmit="event.preventDefault(); highlightTracker();">
+<label class="sr-only" for="track-input">Enter Order or Tracking Code</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-3 pointer-events-none text-[20px]">search</span>
+<input class="w-full pl-10 pr-3 py-2.5 text-on-surface font-body-sm text-body-sm rounded-lg bg-surface-container-low focus:bg-surface-container-lowest focus:outline-none transition-all" id="track-input" placeholder="Enter Order # or Tracking Code" type="text" value="ORD-2025-8842">
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all shadow-sm active:scale-[0.99]" type="submit">
+<span>Locate Order Dossier</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</form>
+</div>
+</div>
+<!-- Main Overview Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-6 lg:p-8 mb-10 transition-all duration-300" id="active-order-dossier">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Commission Identifier</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">#ORD-2025-8842</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps uppercase tracking-wide">In Transit</span>
+</div>
+</div>
+<div class="hidden sm:block h-10 w-[1px] bg-surface-variant mx-2"></div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Ordered On</span>
+<span class="font-body-md text-body-md font-medium text-on-surface mt-0.5">Friday, Oct 24, 2025</span>
+</div>
+<div class="hidden sm:block h-10 w-[1px] bg-surface-variant mx-2"></div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Courier Partner</span>
+<span class="font-body-md text-body-md font-medium text-on-surface mt-0.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary-container">local_shipping</span>
+                GIG Logistics White-Glove
+              </span>
+</div>
+</div>
+<!-- Action buttons for the order -->
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface transition-colors" id="copy-tracking-btn" onclick="copyTrackingCode('GIG-WAT-89240182-NG')" title="Copy tracking code">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span id="copy-btn-text">Copy Waybill: GIG-WAT-89240182-NG</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface transition-colors" onclick="triggerShareModal()" title="Share Transit Dossier">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span class="hidden md:inline">Share Dossier</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface transition-colors" onclick="window.print()" title="Print Documentation">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</div>
+<!-- Estimated Handover Banner -->
+<div class="p-4 sm:p-5 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start sm:items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">calendar_today</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-wider">Anticipated White-Glove Handover</span>
+<p class="font-headline-sm text-headline-sm text-primary">Thursday, Oct 30, 2025 <span class="font-body-md text-body-md font-normal text-on-surface-variant">by 17:00 WAT</span></p>
+</div>
+</div>
+<div class="flex items-center gap-3 self-start md:self-auto">
+<span class="font-label-md text-label-md text-secondary">Carrier Waybill:</span>
+<code class="px-2.5 py-1 rounded bg-surface-container-lowest font-mono text-body-sm font-semibold text-primary shadow-sm">GIG-WAT-89240182-NG</code>
+</div>
+</div>
+<!-- Visual Multi-Stage Progress Stepper -->
+<div class="mt-10 pt-4">
+<div class="relative">
+<!-- Background connecting line -->
+<div class="hidden md:block absolute top-6 left-12 right-12 h-1 bg-surface-variant -z-0"></div>
+<!-- Active progress filled bar (approx 52%) -->
+<div class="hidden md:block absolute top-6 left-12 w-[50%] h-1 bg-primary-container -z-0 transition-all duration-700"></div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative z-10">
+<!-- Step 1: Authenticated -->
+<div class="flex md:flex-col items-start md:items-center gap-3 md:text-center group">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md shrink-0">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">Step 01</span>
+<h4 class="font-headline-sm text-label-md font-bold text-on-surface">Authenticated</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oct 24, 14:28 WAT</span>
+<span class="font-body-sm text-[12px] text-secondary">Vault allocation verified</span>
+</div>
+</div>
+<!-- Step 2: Artisanal Packing -->
+<div class="flex md:flex-col items-start md:items-center gap-3 md:text-center group">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md shrink-0">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">Step 02</span>
+<h4 class="font-headline-sm text-label-md font-bold text-on-surface">Artisanal Packing</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oct 25, 09:15 WAT</span>
+<span class="font-body-sm text-[12px] text-secondary">Beeswax stamp &amp; audit</span>
+</div>
+</div>
+<!-- Step 3: Current Active - Handed to Courier -->
+<div class="flex md:flex-col items-start md:items-center gap-3 md:text-center group">
+<div class="relative w-12 h-12 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center shadow-lg shrink-0">
+<span class="animate-ping absolute inset-0 rounded-full bg-primary-container opacity-25"></span>
+<span class="material-symbols-outlined text-[24px] text-primary-container">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<div class="inline-flex items-center gap-1.5 md:justify-center">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary font-bold">Step 03 • In Transit</span>
+</div>
+<h4 class="font-headline-sm text-label-md font-bold text-primary">Regional Dispatch</h4>
+<span class="font-body-sm text-body-sm font-medium text-primary">Oct 26, 08:30 WAT</span>
+<span class="font-body-sm text-[12px] text-secondary">En route to Ikoyi Staging</span>
+</div>
+</div>
+<!-- Step 4: Upcoming - Out for Delivery -->
+<div class="flex md:flex-col items-start md:items-center gap-3 md:text-center opacity-60">
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">room_service</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">Step 04</span>
+<h4 class="font-headline-sm text-label-md font-bold text-on-surface">White-Glove Courier</h4>
+<span class="font-body-sm text-body-sm text-secondary">Est. Oct 30, Morning</span>
+<span class="font-body-sm text-[12px] text-secondary">Dedicated handler assigned</span>
+</div>
+</div>
+<!-- Step 5: Completed Handover -->
+<div class="flex md:flex-col items-start md:items-center gap-3 md:text-center opacity-60">
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">Step 05</span>
+<h4 class="font-headline-sm text-label-md font-bold text-on-surface">Delivered &amp; Signed</h4>
+<span class="font-body-sm text-body-sm text-secondary">Recipient Signature</span>
+<span class="font-body-sm text-[12px] text-secondary">Condition acceptance</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid: Transit Map, Activity Log, and Route Telemetry -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+<!-- Interactive / Rich Transit Log -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-6 lg:p-8 flex flex-col h-full">
+<div class="flex items-center justify-between pb-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</div>
+<div>
+<h3 class="type-h3 text-primary">Acquisitions in this Parcel</h3>
+<p class="font-body-sm text-body-sm text-secondary">Certified timestamps signed by logistics master agents</p>
+</div>
+</div>
+<span class="font-label-caps text-label-caps px-2.5 py-1 rounded bg-surface-container text-secondary uppercase">UTC +1 (WAT)</span>
+</div>
+<!-- Activity List Timeline -->
+<div class="flex flex-col gap-6 relative pl-6 before:absolute before:left-2 before:top-3 before:bottom-3 before:w-0.5 before:bg-surface-variant">
+<!-- Item 1 (Latest) -->
+<div class="relative flex items-start gap-4">
+<div class="absolute -left-[27px] mt-1 w-3.5 h-3.5 rounded-full bg-primary-container ring-4 ring-surface-container-lowest"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-semibold text-primary">Today • 08:30 WAT</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-caps text-[10px] uppercase font-bold tracking-wider">Active</span>
+</div>
+<p class="font-body-md text-body-md font-medium text-on-surface">
+                    Departed Lagos Regional Sorting Hub in transit to Victoria Island / Ikoyi staging facility.
+                  </p>
+<p class="font-body-sm text-body-sm text-secondary">
+                    Package loaded into climate-regulated van GIG-VIP-04. Seal intact: #BS-9941.
+                  </p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="relative flex items-start gap-4">
+<div class="absolute -left-[27px] mt-1 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Yesterday • 16:40 WAT</span>
+<p class="font-body-md text-body-md font-medium text-on-surface">
+                    Custom protective packaging sealed with studio beeswax emblem and temperature verification.
+                  </p>
+<p class="font-body-sm text-body-sm text-secondary">
+                    Lagos Main Studio. Moisture equilibrium confirmed at 48% RH. Handled with archival cotton gloves.
+                  </p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="relative flex items-start gap-4">
+<div class="absolute -left-[27px] mt-1 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Oct 25 • 11:00 WAT</span>
+<p class="font-body-md text-body-md font-medium text-on-surface">
+                    Quality inspection certificate signed by Master Ceramist Tola Adeleke.
+                  </p>
+<p class="font-body-sm text-body-sm text-secondary">
+                    Aura Pitcher vessel glaze integrity tested, 1/1 artisanal woodgrain registration assigned.
+                  </p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="relative flex items-start gap-4">
+<div class="absolute -left-[27px] mt-1 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Oct 24 • 14:28 WAT</span>
+<p class="font-body-md text-body-md font-medium text-on-surface">
+                    Payment reconciled via Paystack secure vault. Order allocated in private inventory.
+                  </p>
+<p class="font-body-sm text-body-sm text-secondary">
+                    Transaction Ref: PSTK_TXN_99218491. Patron privilege card verified.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Sensor Telemetry Mini-Cards -->
+<div class="grid grid-cols-3 gap-3 mt-8 pt-6 bg-surface-container-low p-4 rounded-xl">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Transit Climate</span>
+<span class="font-headline-sm text-price-md text-primary mt-1">23.4°C</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Calibrated Optimal</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Shock Sensor</span>
+<span class="font-headline-sm text-price-md text-primary mt-1">0.02 G</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Zero Impact Flags</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Audit Dossier</span>
+<span class="font-headline-sm text-price-md text-primary mt-1">#4/4 Pass</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Full Provenance</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Transit Route Visualizer & Carrier Hub Information -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-6 lg:p-8 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[20px]">explore</span>
+<h3 class="type-h3 text-primary">Delivery Destination</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-[11px]">Route: LOS-IKY-01</span>
+</div>
+<!-- Static Delivery Visualizer Location Map -->
+<div class="w-full h-56 rounded-xl bg-surface-container-high relative overflow-hidden flex flex-col justify-end p-4 shadow-inner" data-location="Ikoyi, Lagos, Nigeria">
+<!-- SVG Route Simulation Overlay -->
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-[2px] flex items-center justify-center p-4">
+<svg class="w-full h-full text-on-primary" fill="none" viewBox="0 0 400 180">
+<!-- Path connecting hubs -->
+<path d="M 50 130 C 130 110, 180 70, 330 45" stroke="currentColor" stroke-dasharray="6 4" stroke-opacity="0.6" stroke-width="2.5"></path>
+<!-- Pulse waves at active van location -->
+<circle class="animate-ping" cx="210" cy="85" fill="currentColor" fill-opacity="0.2" r="16"></circle>
+<circle cx="210" cy="85" fill="#c8ebd1" r="6"></circle>
+<!-- Atelier Pin -->
+<circle cx="50" cy="130" fill="#fbf9f5" r="5"></circle>
+<text fill="#fbf9f5" font-family="Inter" font-size="11" font-weight="600" x="35" y="155">Lagos Studio</text>
+<!-- Active Van Indicator -->
+<text fill="#fbf9f5" font-family="Inter" font-size="11" font-weight="600" x="175" y="70">In Transit (Third Mainland)</text>
+<!-- Destination Pin -->
+<circle cx="330" cy="45" fill="#c8ebd1" r="5"></circle>
+<text fill="#fbf9f5" font-family="Inter" font-size="11" font-weight="600" x="290" y="32">Ikoyi Handover</text>
+</svg>
+</div>
+<div class="relative z-10 flex items-center justify-between bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-2 rounded-lg shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">navigation</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Last pinged: 14 mins ago</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary">GPS LOCKED</span>
+</div>
+</div>
+<!-- Carrier Dossier Details -->
+<div class="mt-6 flex flex-col gap-3.5">
+<div class="flex items-start justify-between py-2 border-b border-surface-variant">
+<span class="font-body-sm text-body-sm text-secondary">Designated Handler</span>
+<span class="font-label-md text-label-md font-medium text-on-surface text-right">Babajide S. (Badge #4409)</span>
+</div>
+<div class="flex items-start justify-between py-2 border-b border-surface-variant">
+<span class="font-body-sm text-body-sm text-secondary">Transit Protocol</span>
+<span class="font-label-md text-label-md font-medium text-on-surface text-right">Fragile Ceramic &amp; Timber Care</span>
+</div>
+<div class="flex items-start justify-between py-2 border-b border-surface-variant">
+<span class="font-body-sm text-body-sm text-secondary">Verification Mode</span>
+<span class="font-label-md text-label-md font-medium text-on-surface text-right">Digital PIN + Physical Seal Sign-off</span>
+</div>
+</div>
+</div>
+<!-- White-Glove Handover Advisory note -->
+<div class="mt-6 p-4 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Your courier is equipped with lint-free cotton unboxing gloves and will gladly assist with physical placement on your dining or display surfaces.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Curated Order Items & Destination Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+<!-- Left: Items in Dispatch -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-md p-6 lg:p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-6">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Manifest</span>
+<h3 class="type-h3 text-primary">Live Provenance &amp; Transit Log</h3>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md font-medium">3 Atelier Pieces</span>
+</div>
+<!-- Item Rows -->
+<div class="flex flex-col gap-6">
+<!-- Item 1 -->
+<div class="flex items-center gap-4 py-3">
+<div class="w-20 h-24 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-sm relative">
+<img alt="Aura Glazed Ceramic Pitcher" class="w-full h-full object-cover" data-alt="Sculptural handcrafted ceramic pitcher in matte chalk aura glaze with earthy warm tones on a minimalist limestone plinth with soft editorial shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRBcYm6lTe6U5JNAV8qAQdjSWl5ZqgaiFK8412K2en_a85kwHU-apcB6ORw9qwYNmjXEzGBQrWGgGcbrpTMXG6koi7K5a9rrJvVPPxPhF0OSNMHqi7xYoBA1xcnB7hxApVtYQ51Ua46Nl4AIagSE5HFcDkZiRh7tAmYPuD4QwTm29zHuFGBrkLPh0BwCcH9RXnlz8qg_Dn4tvYp-YMnLsJP7h0PW7DPWADj1-fDb8">
+</div>
+<div class="flex-1 flex flex-col justify-between min-w-0">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h4 class="font-headline-sm text-price-md font-bold text-on-surface truncate">Aura Glazed Ceramic Pitcher</h4>
+<p class="font-body-sm text-body-sm text-secondary">Edition 04 / Studio Limited Batch • Hand-spun</p>
+<span class="inline-block mt-1 text-[11px] font-mono px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant">Serial: ARCH-CR-089</span>
+</div>
+<div class="text-right">
+<span class="font-price-md text-price-md text-primary">₦48,500</span>
+<p class="font-body-sm text-[12px] text-secondary">Qty: 1</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4 py-3">
+<div class="w-20 h-24 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-sm relative">
+<img alt="Speckled Pour-Over Set" class="w-full h-full object-cover" data-alt="Artisanal speckled ceramic pour-over coffee dripper and vessel with warm earthen clay textures on neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzeN8TNZaAKemDsnFwrVYsq7Me3iyihSaw8sqBC8-qGerlpVRC7SPbhakPCZHZL1qeD8gmI-t210wj8us0-QpzkMCukMP722kPzWw4rkKz9Pj-OS9LC363vRHPBqoPmmzdVeyJ6Xz0rCfLa7mgA5ZymfmyvlMOl6FVl-Z9ipBMd6cu0s6DH5kMymHznudQcsIXtm6DUdHyhoGkm62vamJ1IYQYNfbDnNAXCkUFAaY">
+</div>
+<div class="flex-1 flex flex-col justify-between min-w-0">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h4 class="font-headline-sm text-price-md font-bold text-on-surface truncate">Speckled Pour-Over Set</h4>
+<p class="font-body-sm text-body-sm text-secondary">Studio Signature Vessel • Sand &amp; Charcoal</p>
+<span class="inline-block mt-1 text-[11px] font-mono px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant">Serial: ARCH-CR-112</span>
+</div>
+<div class="text-right">
+<span class="font-price-md text-price-md text-primary">₦51,000</span>
+<p class="font-body-sm text-[12px] text-secondary">Qty: 1</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-4 py-3">
+<div class="w-20 h-24 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-sm relative">
+<img alt="Hand-carved Iroko Spoon" class="w-full h-full object-cover" data-alt="Hand carved dark African Iroko wooden serving spoon with tactile organic curves and polished beeswax sheen on stone surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1q9_Ia9pNL3K7MBuuDSpwL7y18eMCzZguq_XI321kNA0d_CV4_6JtVLFzJda1CP1egc6fgVbzl1voTTFOcc1tu_8dZ8MJRKGCjXb-r2oE_1AuQi5v_CzbXNGNmTlGgXakT61XfLDvzk2jWuK4GmorimSe69u8k6p9hY8AzlPSfnERgm-DVoY6ncQqy45xXpeMfbSxqnjLwU81QL3kjSCecvWtfMe7LXiDziu4h4">
+</div>
+<div class="flex-1 flex flex-col justify-between min-w-0">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h4 class="font-headline-sm text-price-md font-bold text-on-surface truncate">Hand-carved Iroko Spoon</h4>
+<p class="font-body-sm text-body-sm text-secondary">Hand-carved in Osogbo • Salvaged Hardwood</p>
+<span class="inline-block mt-1 text-[11px] font-mono px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant">Serial: ARCH-WD-031</span>
+</div>
+<div class="text-right">
+<span class="font-price-md text-price-md text-primary">₦18,000</span>
+<p class="font-body-sm text-[12px] text-secondary">Qty: 1</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Financial Reconciliation Breakdown -->
+<div class="mt-8 pt-6 bg-surface-container-low p-5 rounded-xl flex flex-col gap-2.5">
+<div class="flex justify-between items-center font-body-sm text-body-sm text-secondary">
+<span>Item Subtotal (3 Pieces)</span>
+<span class="text-on-surface font-medium">₦117,500</span>
+</div>
+<div class="flex justify-between items-center font-body-sm text-body-sm text-primary">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">stars</span>
+                Patron Privilege Recognition (15%)
+              </span>
+<span class="font-medium">-₦17,625</span>
+</div>
+<div class="flex justify-between items-center font-body-sm text-body-sm text-secondary">
+<span>Insured White-Glove Handover &amp; Placement</span>
+<span class="text-primary font-medium">Complimentary</span>
+</div>
+<div class="h-[1px] bg-surface-variant my-1"></div>
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-price-md text-on-surface font-semibold">Grand Total Reconciled</span>
+<span class="type-price-detail text-primary">₦99,875</span>
+</div>
+</div>
+</div>
+<!-- Right: Destination Dossier & Delivery Instructions -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-6 lg:p-8 flex flex-col justify-between h-full">
+<div>
+<div class="flex items-center justify-between pb-6">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary">Consignee</span>
+<h3 class="type-h3 text-primary">White-Glove Corridor</h3>
+</div>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">cottage</span>
+</div>
+</div>
+<!-- Recipient Metadata -->
+<div class="p-5 rounded-xl bg-surface-container-low flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-label-md">
+                    CA
+                  </div>
+<div>
+<h4 class="font-headline-sm text-label-md font-bold text-primary">Claire Adeleke</h4>
+<span class="font-body-sm text-body-sm text-secondary">Verified Patron ID: #PT-8022</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 pt-1">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Delivery Address</span>
+<p class="font-body-md text-body-md font-medium text-on-surface">14 Turnbull Road</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ikoyi, Lagos Island</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lagos State, Nigeria</p>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">phone_iphone</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">+234 803 841 9920</span>
+</div>
+</div>
+<!-- Delivery Special Directives -->
+<div class="mt-6 flex flex-col gap-2">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Patron Specific Instructions</span>
+<div class="p-4 rounded-xl bg-surface-container flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">key</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-relaxed">
+                    “Call on approach. Security gate cleared for white-glove indoor placement. Please place ceramic boxes in the garden pavilion room.”
+                  </p>
+</div>
+</div>
+</div>
+<!-- OTP & Verification Box -->
+<div class="mt-6 p-4 rounded-xl bg-primary-fixed/30 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-primary-fixed-variant">Handover Passcode</span>
+<span class="font-mono text-price-md font-bold tracking-widest text-on-primary-fixed">792-410</span>
+</div>
+<span class="material-symbols-outlined text-primary-container text-[24px]">pin</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Patron Reassurance & Concierge Assistance Bar -->
+<div class="bg-primary text-on-primary rounded-xl shadow-xl p-8 lg:p-12 mb-8 relative overflow-hidden">
+<!-- Subtle decorative atmospheric swirl -->
+<div class="absolute -right-20 -bottom-20 w-96 h-96 bg-primary-container rounded-full blur-3xl pointer-events-none opacity-40"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+<div class="lg:col-span-7 flex flex-col gap-3">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.18em] text-inverse-primary">Concierge Care Guarantee</span>
+<h2 class="type-h2 text-on-primary">Require immediate transit adjustments or rescheduled handover?</h2>
+<p class="font-body-md text-body-md text-on-tertiary-container max-w-xl">
+              Our bespoke logistics concierge operates round-the-clock for Ikoyi, Victoria Island, and global dispatches. We accommodate personalized handover windows and vault storage requests.
+            </p>
+<div class="flex flex-wrap items-center gap-6 pt-3 font-body-sm text-body-sm text-inverse-primary">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">security</span>
+                100% Insured Studio Transit
+              </span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+                Signed Condition Protocol
+              </span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                Guaranteed &lt; 20m Response
+              </span>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 lg:justify-end">
+<a class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-surface-container-lowest hover:bg-surface-bright text-primary font-label-md text-label-md font-semibold transition-all shadow-md active:scale-[0.99]" href="https://wa.me/2348000000000" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>WhatsApp Concierge</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-primary-container hover:bg-surface-tint text-on-primary font-label-md text-label-md font-semibold transition-all shadow-md" href="mailto:dispatch@storename.luxury?subject=Transit%20Inquiry%20ORD-2025-8842">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span>Email Studio Dispatch</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Atelier Heritage Footer Note -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-surface-variant font-body-sm text-body-sm text-secondary">
+<p>All items individually inspected and certified in our Lagos studio workshop before dispatch.</p>
+<div class="flex items-center gap-4">
+<a class="hover:text-primary transition-colors" data-path="shipping-and-delivery" href="#">Shipping Terms</a>
+<span>•</span>
+<a class="hover:text-primary transition-colors" data-path="returns-and-exchanges" href="#">Transit Claims</a>
+<span>•</span>
+<a class="hover:text-primary transition-colors" data-path="contact" href="#">White-Glove Guidelines</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline Interactive Script for Micro-Interactions -->
+<script>
+  function copyTrackingCode(code) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(() => {
+        const btnText = document.getElementById('copy-btn-text');
+        if (btnText) {
+          const original = btnText.innerText;
+          btnText.innerText = "Waybill Copied to Clipboard!";
+          setTimeout(() => {
+            btnText.innerText = original;
+          }, 2400);
+        }
+      });
+    }
+  }
+
+  function highlightTracker() {
+    const card = document.getElementById('active-order-dossier');
+    if (card) {
+      card.classList.add('ring-4', 'ring-primary-fixed');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        card.classList.remove('ring-4', 'ring-primary-fixed');
+      }, 1500);
+    }
+  }
+
+  function triggerShareModal() {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Dispatch Dossier: ORD-2025-8842',
+        text: 'Live White-Glove transit status for Claire Adeleke (Lagos Studio Atelier).',
+        url: window.location.href,
+      }).catch(() => {});
+    } else {
+      copyTrackingCode('https://storename.luxury/track/ORD-2025-8842');
+      alert("Transit dossier link copied to clipboard!");
+    }
+  }
+</script></main><footer class="site-footer w-full bg-[#F3F0EA] border-t border-surface-variant pt-16 px-6 pb-8"><div class="max-w-[1280px] mx-auto flex flex-col gap-14"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8"><div class="lg:col-span-4 flex flex-col items-start gap-4 pr-0 lg:pr-8"><a class="font-headline-md text-headline-md tracking-[-0.02em] font-bold text-primary" data-path="home" href="#">STORE_NAME</a><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed max-w-sm">A curated house of timeless silhouettes, tactile essentials, and artisanal craftsmanship. Made for unhurried living and deliberate choices.</p><div class="pt-2"><label class="sr-only" for="footer-currency">Select Currency</label><div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-surface-variant bg-surface-container-lowest text-on-surface shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Currency</span><select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-1" id="footer-currency"><option value="NGN">₦ NGN</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select></div></div></div><div class="lg:col-span-3 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Shop</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="new-arrivals" href="#">New Arrivals</a></li><li><a class="hover:text-primary transition-colors" data-path="best-sellers" href="#">Best Sellers</a></li><li><a class="hover:text-primary transition-colors" data-path="apparel" href="#">Apparel</a></li><li><a class="hover:text-primary transition-colors" data-path="living" href="#">Living</a></li><li><a class="hover:text-primary transition-colors" data-path="objects" href="#">Objects</a></li><li><a class="hover:text-primary transition-colors" data-path="gift-cards" href="#">Gift Cards</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Support</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="shipping-and-delivery" href="#">Shipping &amp; Delivery</a></li><li><a class="hover:text-primary transition-colors" data-path="order-status" href="#">Order Status</a></li><li><a class="hover:text-primary transition-colors" data-path="returns-and-exchanges" href="#">Returns &amp; Exchanges</a></li><li><a class="hover:text-primary transition-colors" data-path="faqs" href="#">FAQs</a></li><li><a class="hover:text-primary transition-colors" data-path="contact" href="#">Contact Us</a></li></ul></div><div class="lg:col-span-2 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Account</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="account" href="#">My Profile &amp; Overview</a></li><li><a class="hover:text-primary transition-colors" data-path="order-history" href="#">Order History</a></li><li><a class="hover:text-primary transition-colors" data-path="order-detail" href="#">Recent Order Detail</a></li><li><a class="hover:text-primary transition-colors" data-path="saved-addresses" href="#">Saved Addresses</a></li><li><a class="hover:text-primary transition-colors" data-path="wishlist" href="#">Wishlist</a></li></ul></div></div><div class="pt-8 border-t border-surface-variant flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 STORE_NAME. All rights reserved.</p><div class="flex items-center gap-6"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></div></div></div></footer>
+
+</body></html>

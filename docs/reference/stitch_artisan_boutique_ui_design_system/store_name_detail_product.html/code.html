@@ -1,0 +1,870 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}@keyframes scaleBump{0%{transform:scale(1);}50%{transform:scale(1.22);}100%{transform:scale(1);}}.animate-scale-bump{animation:scaleBump 0.3s cubic-bezier(0.16,1,0.3,1);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-container":"#313935","on-secondary-container":"#65625b","tertiary-fixed":"#dce4df","error-container":"#ffdad6","on-tertiary-fixed-variant":"#414944","primary-fixed":"#c8ebd1","on-tertiary":"#ffffff","inverse-on-surface":"#f2f0ed","secondary-fixed":"#e7e2d9","inverse-primary":"#accfb6","surface-tint":"#466551","secondary-fixed-dim":"#cbc6bd","tertiary-fixed-dim":"#c0c8c3","surface-container-high":"#eae8e4","on-primary-fixed":"#022111","secondary-container":"#e4dfd6","on-secondary-fixed-variant":"#494740","primary-container":"#1f3d2b","on-surface":"#1b1c1a","on-secondary-fixed":"#1d1b16","on-primary-container":"#87a890","surface-container-low":"#f5f3ef","surface-container-lowest":"#ffffff","surface-bright":"#fbf9f5","on-surface-variant":"#424843","secondary":"#615e57","on-primary-fixed-variant":"#2f4d3a","on-error-container":"#93000a","on-tertiary-container":"#9aa29d","on-primary":"#ffffff","surface-variant":"#e4e2de","surface-container-highest":"#e4e2de","outline-variant":"#c2c8c1","background":"#fbf9f5","on-background":"#1b1c1a","primary":"#082717","surface-container":"#efeeea","primary-fixed-dim":"#accfb6","on-secondary":"#ffffff","error":"#ba1a1a","inverse-surface":"#30312e","surface-dim":"#dbdad6","on-error":"#ffffff","outline":"#727972","tertiary":"#1c2320","on-tertiary-fixed":"#161d1a","surface":"#fbf9f5"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","margin-mobile":"1.25rem","space-xl":"2.5rem",gutter:"1.5rem","gutter-mobile":"1rem","space-lg":"1.5rem",margin:"3rem","space-xs":"0.25rem","space-sm":"0.5rem"},fontFamily:{"price-lg":["Playfair Display"],"display-hero-mobile":["Playfair Display"],"body-md":["Inter"],"headline-sm":["Playfair Display"],"label-md":["Inter"],"body-sm":["Inter"],"headline-md":["Playfair Display"],"price-md":["Playfair Display"],"body-lg":["Inter"],"label-caps":["Inter"],"headline-lg-mobile":["Playfair Display"],"display-hero":["Playfair Display"],"headline-lg":["Playfair Display"]},fontSize:{"price-lg":["24px",{lineHeight:"32px",letterSpacing:"0em",fontWeight:"700"}],"display-hero-mobile":["36px",{lineHeight:"44px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["15px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"headline-sm":["22px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"label-md":["14px",{lineHeight:"20px",letterSpacing:"0.02em",fontWeight:"500"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"400"}],"headline-md":["28px",{lineHeight:"36px",letterSpacing:"0em",fontWeight:"600"}],"price-md":["18px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-caps":["11px",{lineHeight:"16px",letterSpacing:"0.08em",fontWeight:"600"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"0em",fontWeight:"600"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-surface"><header class="site-header fixed top-0 left-0 right-0 w-full z-50 bg-white/75 backdrop-blur-[16px] backdrop-saturate-[160%] border-b border-surface-variant"><div class="h-[72px] max-w-[1280px] mx-auto px-6 flex items-center justify-between gap-6"><div class="flex items-center gap-10"><a class="font-headline-md text-headline-md tracking-[-0.02em] font-bold text-primary hover:opacity-90 transition-opacity" data-path="home" href="#">STORE_NAME</a></div><nav class="hidden lg:flex items-center gap-8" data-active-classes="text-primary font-medium border-b-2 border-primary-container pb-1"><a aria-current="page" class="transition-colors text-primary font-medium border-b-2 border-primary-container pb-1" data-path="shop" href="#">Shop</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="new-arrivals" href="#">New Arrivals</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="categories" href="#">Categories</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="editorial" href="#">Editorial</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a></nav><div class="flex items-center gap-3 sm:gap-4"><button aria-label="Search catalog" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button><a aria-label="Saved Wishlist" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[20px]">favorite</span><span class="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-surface-container-highest text-on-surface text-[10px] font-semibold rounded-full flex items-center justify-center leading-none border border-surface-variant">2</span></a><button aria-label="Shopping Cart" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="animate-scale-bump absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-primary text-on-primary text-[10px] font-semibold rounded-full flex items-center justify-center leading-none" id="cart-count">3</span></button><div class="relative flex items-center pl-1 sm:pl-2"><button aria-label="Account Menu" class="flex items-center gap-1.5 p-1 rounded-full hover:bg-surface-container transition-colors" type="button"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] hidden sm:inline-block">expand_more</span></button></div></div></div></header><main class="w-full pt-[72px] bg-surface min-h-[calc(100vh-72px)]"><div class="flex flex-col w-full">
+<!-- Top Breadcrumb & Back Strip -->
+<div class="w-full max-w-[1440px] mx-auto px-6 lg:px-12 pt-8 pb-4">
+<nav class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Living &amp; Objects</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-on-surface font-medium truncate">Artisanal Ceramic Pitcher</span>
+</nav>
+</div>
+<!-- Main Hero Detail Section: 2 Columns Asymmetric -->
+<section class="w-full max-w-[1440px] mx-auto px-6 lg:px-12 py-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+<!-- Left Column: Gallery (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-6 lg:sticky lg:top-24">
+<!-- Main Image Container -->
+<div class="relative w-full aspect-square bg-[#F3F0EA] rounded-[16px] overflow-hidden group cursor-zoom-in shadow-sm">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-caps text-label-caps px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+              Batch No. 04 / 50 Made
+            </span>
+</div>
+<div class="absolute top-4 right-4 z-10 flex flex-col gap-2">
+<button aria-label="Inspect High Res Texture" class="w-10 h-10 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" id="zoom-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">filter_center_focus</span>
+</button>
+</div>
+<img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="Artisanal ceramic pitcher in minimalist earthy matte sage reactive glaze, positioned gracefully on a raw textured limestone pedestal. Serene natural morning light casting soft organic shadows, luxury editorial commerce photography, ultra-detailed clay texture, museum grade interior aesthetic." id="main-product-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF4s0caM07AQtdwIlDdX90M_ToYyE8CSEl_OdPEr5APD9gN5HwaSr5RZ1lf7G-08uth8VnBhIqrxkMXhkgVE2c3ATFQWxeHpmF__uoVd4dwI11XA1I_Sav5pm2NVyKikjwvNseGeCwKGdZl3-dJlYXoZ6N4V2e-Ar1QFK6XIJXICDe2PCHcSTiwNQLG450OouD4xf6CYE1GpyUn3VLz24iSH0V0_YdhSJfupAAWPA">
+<!-- Texture Detail Scrim -->
+<div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+<span class="font-body-sm text-body-sm text-on-surface-variant/90 bg-surface-container-lowest/70 backdrop-blur-sm px-3 py-1 rounded-full">
+              Hand-turned in Ondo Clay Studio
+            </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant/80 uppercase bg-surface-container-lowest/70 backdrop-blur-sm px-2.5 py-1 rounded-full">
+              100% Food-Safe Mineral Glaze
+            </span>
+</div>
+</div>
+<!-- Thumbnails Row -->
+<div class="grid grid-cols-4 gap-4" id="gallery-thumbs">
+<button class="gallery-thumb group relative aspect-square rounded-[12px] overflow-hidden bg-surface-container-low transition-all duration-200 outline outline-2 outline-primary outline-offset-2" data-img-index="0" type="button">
+<img class="w-full h-full object-cover group-hover:opacity-90 transition-opacity" data-alt="Close up architectural detail of artisanal ceramic pitcher spout and ergonomic stoneware handle, soft natural highlights on tactile matte sage glaze." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALL8RRAzRDGt1w4_gEDgKPh1pIwBCCisRr1kCSmHRLTgUo0rhE5soncOeOv6dqPOJ1SO2N-fHdA3pHbi19Mcali_5_lf_ZflzQBIOxa7FixXgIVZjvkhS2MDao8GV-q_cghZPbLMm6LNJTjinHgseAdacq9i-lsSg4FYksqDZfKyiggXqL6EIyzGF_8KwDUoxxD1qMvvZtzEkcenIWfL8cI3hPRDOjEIU3-tFX_W0">
+</button>
+<button class="gallery-thumb group relative aspect-square rounded-[12px] overflow-hidden bg-surface-container-low transition-all duration-200 hover:opacity-90" data-img-index="1" type="button">
+<img class="w-full h-full object-cover group-hover:opacity-90 transition-opacity" data-alt="Wide side profile of the ceramic pitcher holding wild eucalyptus stems on an ash wood dining table, moody muted interior atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADBPyKGCvoUXu7IZgFjSN2-murvFaBbIVAfeDBECGOrYU3ANWN1FOKhCFBWYF865lPDeFbqWJ1WakaUTf9KCbDC21IrdcXyibb9gvuS-dMcbdUVGTxXSZfkAoMstMUm1ExFAluz7a7YGWli8leTNc5FwUEkeaYxPyufsITQ3zWjouIA5hU_QdYzhW8vvlpt9qCfHFZEPingxwNXVwrrLy-8az69GhOv3FcbldFkWc">
+</button>
+<button class="gallery-thumb group relative aspect-square rounded-[12px] overflow-hidden bg-surface-container-low transition-all duration-200 hover:opacity-90" data-img-index="2" type="button">
+<img class="w-full h-full object-cover group-hover:opacity-90 transition-opacity" data-alt="Artisan ceramicist shaping the pitcher on the pottery wheel with wet terracotta clay, tactile hands and pottery workshop background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD35STqkTQH_U4MIK868517CxUYOR9Rdh0YZ6xaNwnyUz6ubIWeVrS2FWJ4nbuClCbwySD0zJmK2-XrMruGdAxkPQRMDKNed73xOx4kmH75WKxtKJrcZMy0yoBxkb_qw9BKKGhyGSrp0iy5yR-pXeKIK1-3KLv3SUzcwIEkUyQBA03Z8r0FSiZIjRXsoP7j6VlusAWxw3lfchpnz2wU3-n1a9yG2POl2fNtyxbAQy0">
+</button>
+<button class="gallery-thumb group relative aspect-square rounded-[12px] overflow-hidden bg-surface-container-low transition-all duration-200 hover:opacity-90" data-img-index="3" type="button">
+<img class="w-full h-full object-cover group-hover:opacity-90 transition-opacity" data-alt="Top down overhead view into the opening of the ceramic pitcher displaying internal stoneware smooth glaze and calibrated pouring lip." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKpoICR0WQFsj9rSZx5dEPh4j_p2bNkyuTpJ568BxKngIjH9n_ATgCzgHHaGMcfPboarRgRtyesZPh0l9Uf-jsgphK8zgFm46kR-xvjU_jjp6rMRCFUvdezORZE5UGYM4QMxCoMRv2bkOCbCsBn5JLPJXI3Xavn7n8UjLgSuq3ktqe8_R7Hs82WyidpC1FsKv4mthDkcz03pZFRnHAJ69SqkqyM_6mbHaiP69Vob4">
+</button>
+</div>
+<!-- Craft Highlight Cards Ribbon -->
+<div class="grid grid-cols-3 gap-4 pt-4">
+<div class="bg-surface-container-low p-4 rounded-[12px] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">handyman</span>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface">Slow Craft</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">14-day kiln firing cycle</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-[12px] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">water_drop</span>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface">1.8L Volume</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Perfect pour balance</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-[12px] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface">Heritage Seal</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Maker's monogram stamped</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Product Meta & Purchase Mechanics (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Header & Category Badge -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-label-caps tracking-[0.12em] uppercase text-primary font-bold">
+              HANDMADE CERAMICS • LIMITED BATCH
+            </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint"></span>
+              In Stock (Only 4 remaining)
+            </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight" style="font-family: Fraunces, serif; font-weight: 700; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em; font-optical-sizing: auto;">
+            Aura Glazed Ceramic Pitcher
+          </h1>
+<!-- Reviews summary line -->
+<div class="flex items-center gap-3 pt-1">
+<div class="flex items-center text-[#D99A2B]">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<a class="font-label-md text-label-md text-on-surface font-semibold hover:text-primary transition-colors underline-offset-4 underline" href="#reviews-section">
+              4.92 <span class="font-normal text-on-surface-variant">(64 verified reviews)</span>
+</a>
+</div>
+</div>
+<!-- Price Display Module -->
+<div class="p-5 rounded-[16px] bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-baseline gap-3 flex-wrap">
+<span class="font-price-lg text-[36px] leading-[44px] text-primary font-bold" style="font-family: Fraunces, serif; font-weight: 600; font-size: 36px; font-optical-sizing: auto;">
+              ₦48,500
+            </span>
+<span class="font-price-md text-price-md text-on-surface-variant line-through opacity-70">
+              ₦58,000
+            </span>
+<span class="font-label-caps text-label-caps px-2.5 py-1 rounded-full bg-[#E6EEE8] text-[#1F3D2B] font-bold">
+              Save 16%
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Taxes included. Flexible split payments available at checkout with Paystack or Klarna.
+          </p>
+</div>
+<!-- Description -->
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Hand-thrown stoneware finished in a matte reactive mineral glaze. Holds 1.8 litres of liquid, designed with a drip-less spout and balanced architectural handle. Each vessel bears subtle variations in coloration, celebrating individual craft marks.
+        </p>
+<!-- Variant Selector: Finish -->
+<div class="flex flex-col gap-3 pt-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface">
+              Selected Finish: <span class="font-normal text-on-surface-variant" id="current-finish-label">Matte Sage</span>
+</span>
+<button class="font-label-md text-label-md text-primary underline underline-offset-4 hover:opacity-80" type="button">
+              Finish Guide
+            </button>
+</div>
+<div class="flex items-center gap-3" id="finish-pill-group">
+<button class="finish-pill flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#E6EEE8] text-[#1F3D2B] font-label-md text-label-md font-semibold shadow-sm transition-all" data-variant="Matte Sage" type="button">
+<span class="w-3.5 h-3.5 rounded-full bg-[#697A6D] shadow-inner"></span>
+<span>Matte Sage</span>
+</button>
+<button class="finish-pill flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container-high transition-all" data-variant="Raw Terracotta" type="button">
+<span class="w-3.5 h-3.5 rounded-full bg-[#B26B4D] shadow-inner"></span>
+<span>Raw Terracotta</span>
+</button>
+<button class="finish-pill flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container-high transition-all" data-variant="Smoked Sand" type="button">
+<span class="w-3.5 h-3.5 rounded-full bg-[#C7BAA7] shadow-inner"></span>
+<span>Smoked Sand</span>
+</button>
+</div>
+</div>
+<!-- Quantity & Add to Cart Core Interaction -->
+<div class="flex flex-col gap-4 pt-2">
+<div class="flex items-center gap-4">
+<!-- Quantity Stepper -->
+<div class="inline-flex items-center rounded-[8px] bg-surface-container-lowest shadow-sm p-1">
+<button aria-label="Decrease quantity" class="w-9 h-9 rounded-md flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" id="qty-minus" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<input class="w-12 text-center font-label-md text-label-md font-semibold bg-transparent focus:outline-none text-on-surface" id="qty-input" max="4" min="1" readonly="" type="number" value="1">
+<button aria-label="Increase quantity" class="w-9 h-9 rounded-md flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" id="qty-plus" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Add to Cart Primary Button -->
+<button class="flex-1 h-12 px-6 rounded-[8px] bg-[#1F3D2B] hover:bg-[#2C5640] text-white font-label-md text-label-md font-medium flex items-center justify-center gap-3 shadow-[0_4px_12px_rgba(31,61,43,0.15)] active:scale-[0.99] transition-all" id="add-to-cart-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="btn-cart-icon">shopping_bag</span>
+<span id="btn-cart-text">Add to Cart — ₦48,500</span>
+</button>
+<!-- Wishlist Heart Button -->
+<button aria-label="Save to Wishlist" class="w-12 h-12 rounded-[8px] bg-surface-container-lowest hover:bg-[#E6EEE8] flex items-center justify-center text-[#1F3D2B] shadow-sm transition-colors group" id="wishlist-btn" type="button">
+<span class="material-symbols-outlined text-[22px] transition-transform group-hover:scale-110" id="wishlist-icon">favorite</span>
+</button>
+</div>
+<!-- Toast Feedback Element -->
+<div class="hidden transition-all duration-300 transform opacity-0 translate-y-2 p-3 rounded-[8px] bg-[#1F3D2B] text-white flex items-center justify-between text-body-sm" id="action-toast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">check_circle</span>
+<span>Added to your curated shopping bag.</span>
+</div>
+<a class="font-label-caps uppercase tracking-wider text-primary-fixed underline hover:text-white" href="#">View Bag</a>
+</div>
+</div>
+<!-- Micro Perks & Guarantees -->
+<div class="flex flex-col gap-3 pt-4">
+<div class="flex items-start gap-3.5 p-3.5 rounded-[12px] bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">local_shipping</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Complimentary Express Dispatch</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Guaranteed delivery within 48 hours within Lagos &amp; Abuja metro. Rest of world in 4-6 days.</span>
+</div>
+</div>
+<div class="flex items-start gap-3.5 p-3.5 rounded-[12px] bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">published_with_changes</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">30-Day Thoughtful Return Window</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Love the silhouette or exchange effortlessly. Zero stress return pickup provided.</span>
+</div>
+</div>
+</div>
+<!-- Monogram / Authenticity Card -->
+<div class="p-4 rounded-[12px] bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="font-headline-sm text-[13px] italic font-bold">M</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface">Master Potter Stamped</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Verified Certificate of Handcraft</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-primary underline cursor-pointer">Verify Batch</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Below-the-fold Tabbed Details & Story Section -->
+<section class="w-full max-w-[1440px] mx-auto px-6 lg:px-12 pt-16 pb-12" id="reviews-section">
+<div class="w-full bg-surface-container-lowest rounded-[20px] p-6 lg:p-12 shadow-sm">
+<!-- Tab Headers -->
+<div class="flex items-center gap-8 overflow-x-auto pb-4" role="tablist">
+<button aria-selected="false" class="tab-button font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface pb-3 transition-colors relative whitespace-nowrap" id="tab-btn-craft" role="tab" type="button">
+          Product Details &amp; Craft
+        </button>
+<button aria-selected="true" class="tab-button font-headline-sm text-headline-sm text-primary font-bold pb-3 relative whitespace-nowrap" id="tab-btn-reviews" role="tab" type="button">
+          Customer Reviews (64)
+          <span class="tab-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-[#1F3D2B] rounded-full"></span>
+</button>
+<button aria-selected="false" class="tab-button font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface pb-3 transition-colors relative whitespace-nowrap" id="tab-btn-care" role="tab" type="button">
+          Care &amp; Dimensions
+        </button>
+</div>
+<!-- Tab Panels -->
+<div class="pt-8">
+<!-- Tab Content 1: Product Details & Craft (Hidden initially) -->
+<div class="hidden flex-col gap-8" id="tab-content-craft">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div class="flex flex-col gap-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Rooted in Indigenous Mineral Alchemy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                The Aura Pitcher is crafted from refractory stoneware sourced along the volcanic soil belts of Ondo. Every piece is hand-centered, pulled slowly on a mechanical kick-wheel, and dried naturally over four days before receiving two rounds of 1,280°C kiln exposure.
+              </p>
+<div class="grid grid-cols-2 gap-4 pt-2">
+<div class="p-4 rounded-[12px] bg-surface-container-low">
+<span class="font-label-caps uppercase text-primary text-label-caps font-bold">Raw Weight</span>
+<p class="font-body-lg text-body-lg text-on-surface mt-1">1,450 grams</p>
+</div>
+<div class="p-4 rounded-[12px] bg-surface-container-low">
+<span class="font-label-caps uppercase text-primary text-label-caps font-bold">Firing Temp</span>
+<p class="font-body-lg text-body-lg text-on-surface mt-1">Cone 10 (1,280°C)</p>
+</div>
+</div>
+</div>
+<div class="relative aspect-video rounded-[16px] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Warm artisanal ceramic kiln interior glowing during the high firing glaze transformation, ethereal orange light illuminating ceramic pitchers inside." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYxasKmr1bBMGGsSa7mrJjPBYnCnCM_bjMgO9K5uLwHvNRUWcXO4U-r6rNChLGmbWuXtfLhE6Vx3aAwPxMNkH4VWMzFBPsFzSfTJdq676wd0Nj9Q2i1iFgJ_emLvkhyMOzvmcwlIu_vFFr4zYo4W6vhgit1ViY6zFwLScrssm8bDrluPUSuyMDiFDoMF3Cn4hniGREYqCWeGijRmFchV-yItM03x3Z7MTDwvifero">
+</div>
+</div>
+</div>
+<!-- Tab Content 2: Active Customer Reviews Panel -->
+<div class="flex flex-col gap-12" id="tab-content-reviews">
+<!-- Rating Breakdown Header Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-8">
+<!-- Left Scorecard (5 cols) -->
+<div class="lg:col-span-5 p-8 rounded-[16px] bg-surface-container-low flex flex-col gap-6">
+<div class="flex items-center gap-6">
+<div class="font-display-hero text-display-hero text-primary font-bold leading-none">
+                  4.9
+                </div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center text-[#D99A2B]">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">
+                    Calculated from 64 verified customer experiences
+                  </span>
+</div>
+</div>
+<!-- Rating Distribution Bars -->
+<div class="flex flex-col gap-3 pt-2">
+<!-- 5 Stars -->
+<div class="flex items-center gap-3 text-body-sm font-label-md">
+<span class="w-12 text-on-surface">5 Stars</span>
+<div class="flex-1 h-2 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-[#1F3D2B] rounded-full" style="width: 88%;"></div>
+</div>
+<span class="w-9 text-right font-medium text-on-surface-variant">88%</span>
+</div>
+<!-- 4 Stars -->
+<div class="flex items-center gap-3 text-body-sm font-label-md">
+<span class="w-12 text-on-surface">4 Stars</span>
+<div class="flex-1 h-2 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-[#1F3D2B] rounded-full" style="width: 10%;"></div>
+</div>
+<span class="w-9 text-right font-medium text-on-surface-variant">10%</span>
+</div>
+<!-- 3 Stars -->
+<div class="flex items-center gap-3 text-body-sm font-label-md">
+<span class="w-12 text-on-surface">3 Stars</span>
+<div class="flex-1 h-2 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-[#1F3D2B] rounded-full" style="width: 2%;"></div>
+</div>
+<span class="w-9 text-right font-medium text-on-surface-variant">2%</span>
+</div>
+<!-- 2 Stars -->
+<div class="flex items-center gap-3 text-body-sm font-label-md opacity-40">
+<span class="w-12 text-on-surface">2 Stars</span>
+<div class="flex-1 h-2 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-[#1F3D2B] rounded-full" style="width: 0%;"></div>
+</div>
+<span class="w-9 text-right font-medium text-on-surface-variant">0%</span>
+</div>
+<!-- 1 Star -->
+<div class="flex items-center gap-3 text-body-sm font-label-md opacity-40">
+<span class="w-12 text-on-surface">1 Star</span>
+<div class="flex-1 h-2 rounded-full bg-surface-variant overflow-hidden">
+<div class="h-full bg-[#1F3D2B] rounded-full" style="width: 0%;"></div>
+</div>
+<span class="w-9 text-right font-medium text-on-surface-variant">0%</span>
+</div>
+</div>
+<!-- Recommendation Score Badge -->
+<div class="p-3.5 rounded-[12px] bg-surface-container flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">thumb_up</span>
+<span class="font-body-sm text-body-sm text-on-surface">
+<strong class="font-semibold text-primary">98% of owners</strong> recommend this pitcher for daily hydration &amp; dining decor.
+                </span>
+</div>
+</div>
+<!-- Right: Write a Review Form Card (7 cols) -->
+<div class="lg:col-span-7 p-8 rounded-[16px] bg-surface-container-low flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Have you experienced this piece?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reviews are exclusive to verified purchasers to preserve authenticity.</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-label-caps uppercase">
+                  Verified Order Required
+                </span>
+</div>
+<form class="flex flex-col gap-4" id="review-quick-form">
+<div class="flex items-center gap-3">
+<span class="font-label-md text-label-md text-on-surface font-medium">Your Rating:</span>
+<div class="flex items-center gap-1 text-[#D99A2B] cursor-pointer" id="interactive-star-rater">
+<button aria-label="1 star" class="hover:scale-110 transition-transform" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="2 stars" class="hover:scale-110 transition-transform" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="3 stars" class="hover:scale-110 transition-transform" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="4 stars" class="hover:scale-110 transition-transform" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="5 stars" class="hover:scale-110 transition-transform" type="button"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<input class="h-11 px-4 rounded-[8px] bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-[#1F3D2B]" placeholder="Your Full Name or Initials" type="text">
+<input class="h-11 px-4 rounded-[8px] bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-[#1F3D2B]" placeholder="Order ID or Email Address" type="email">
+</div>
+<textarea class="p-4 rounded-[8px] bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-[#1F3D2B] resize-none" placeholder="Describe the tactile feel, pouring precision, glaze nuances, or tabletop presence..." rows="3"></textarea>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Attach tabletop photo (optional)</span>
+</div>
+<button class="h-10 px-5 rounded-[8px] bg-[#1F3D2B] text-white font-label-md text-label-md font-medium hover:bg-[#2C5640] transition-colors" id="submit-review-btn" type="button">
+                    Post Curated Review
+                  </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Verified Customer Reviews List -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between pb-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Recent Thoughts from Collectors</h4>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sort by:</span>
+<select class="bg-surface-container-low font-label-md text-label-md text-on-surface rounded-lg px-2.5 py-1 focus:outline-none cursor-pointer">
+<option>Most Helpful &amp; Detailed</option>
+<option>Most Recent</option>
+<option>Highest Rated (5★)</option>
+</select>
+</div>
+</div>
+<!-- Review Card 1 -->
+<div class="p-6 rounded-[16px] bg-surface-container-low flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">
+                    TA
+                  </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Tola Adeleke</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary bg-[#E6EEE8] px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">verified</span> Verified Collector
+                      </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ikoyi, Lagos • Matte Sage Finish</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center text-[#D99A2B]">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">3 days ago</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<h5 class="font-headline-sm text-[18px] leading-[24px] text-on-surface font-semibold">
+                  A sculpture that happens to pour water perfectly.
+                </h5>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  I was hesitant to spend this on a pitcher until it arrived at our dining room. The heft is calibrated precisely—even when completely filled with iced hibiscus water, the architectural handle supports the wrist effortlessly. Zero table dribbles. Truly artisanal perfection.
+                </p>
+</div>
+<div class="flex items-center gap-4 pt-1 text-on-surface-variant text-body-sm">
+<button class="flex items-center gap-1 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span>
+<span>Helpful (28)</span>
+</button>
+<span>•</span>
+<span class="text-on-surface-variant">Purchased in Batch 03</span>
+</div>
+</div>
+<!-- Review Card 2 -->
+<div class="p-6 rounded-[16px] bg-surface-container-low flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold">
+                    DO
+                  </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Dr. David O.</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary bg-[#E6EEE8] px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">verified</span> Verified Collector
+                      </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Maitama, Abuja • Smoked Sand Finish</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center text-[#D99A2B]">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">2 weeks ago</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<h5 class="font-headline-sm text-[18px] leading-[24px] text-on-surface font-semibold">
+                  The reactive glaze texture is breathtaking in natural sunlight.
+                </h5>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  The packaging alone was an experience with cotton protective wrapping and a signed studio note. We keep it permanently on our open kitchen shelving. The smoked sand mineral glaze catches morning shadows so beautifully.
+                </p>
+</div>
+<div class="flex items-center gap-4 pt-1 text-on-surface-variant text-body-sm">
+<button class="flex items-center gap-1 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span>
+<span>Helpful (14)</span>
+</button>
+<span>•</span>
+<span class="text-on-surface-variant">Purchased in Batch 02</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab Content 3: Care & Dimensions (Hidden initially) -->
+<div class="hidden flex-col gap-6" id="tab-content-care">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 rounded-[16px] bg-surface-container-low flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[28px]">straighten</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Dimensions</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Height: 24.5 cm (9.6 in)<br>
+                Base Diameter: 14 cm (5.5 in)<br>
+                Rim to Handle Width: 18 cm (7.1 in)<br>
+                Liquid Capacity: 1.8 Litres (60 fl oz)
+              </p>
+</div>
+<div class="p-6 rounded-[16px] bg-surface-container-low flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[28px]">local_cafe</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Temperature Safety</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Suitable for chilled infusions, cold brew, room-temp botanical arrangements, and warm mulled tisanes up to 85°C. Do not expose directly to open range flame or rapid thermal shock.
+              </p>
+</div>
+<div class="p-6 rounded-[16px] bg-surface-container-low flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[28px]">soap</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Washing Protocol</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Hand washing with gentle plant-based soap and a soft linen cloth is highly recommended to preserve the matte surface mineral luster for decades. Dishwasher safe on gentle cycle.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Complementary Products -->
+<section class="w-full max-w-[1440px] mx-auto px-6 lg:px-12 pt-8 pb-24">
+<div class="flex flex-col gap-8">
+<div class="flex items-end justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps tracking-widest uppercase text-primary font-bold">
+            Curated Complements
+          </span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface" style="font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; font-optical-sizing: auto;">
+            Complete the Ritual Table
+          </h2>
+</div>
+<a class="hidden sm:inline-flex items-center gap-1 font-label-md text-label-md text-primary font-semibold hover:opacity-80 transition-opacity" href="#">
+<span>Explore Living Collection</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- 4-Column Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Related Item 1 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[16px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative aspect-square bg-[#F3F0EA] overflow-hidden">
+<span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-caps text-label-caps text-on-surface uppercase">
+              Set of 2
+            </span>
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Pair of handcrafted ceramic stoneware mugs with rustic natural glaze sitting next to each other on clean travertine surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJZcOPUNtSi64_T9xt1vhTwdSYjcYNtnYsEV0QM62FOoruU5r6GDTidxMNSUnJh1tg2nuWagRa5bu1AgvHq8AVYbmRUQNvVEYhZCYNmgorpDVax1dwz300TzyJx3y7zcBTqLyjqahlfI4wwXS2b92QMkcJqIWRfdKpXE1gKD3bjjYKMz9kk9ZAuBadBp_7BaaYemacBt1gdeHDSb5lditTboR8LhLOYN6cTiwQGak">
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Tableware</span>
+<h3 class="font-headline-sm text-[18px] leading-[24px] text-on-surface font-semibold group-hover:text-primary transition-colors">
+                Stoneware Mug Set
+              </h3>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-price-md text-price-md text-primary font-bold">₦26,000</span>
+<button aria-label="Add Stoneware Mug Set" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-[#1F3D2B] hover:text-white flex items-center justify-center text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Item 2 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[16px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative aspect-square bg-[#F3F0EA] overflow-hidden">
+<span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-caps text-label-caps text-on-surface uppercase">
+              Pure Flax
+            </span>
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Folded textural raw Belgian linen placemats in organic oat color on minimalist wooden surface with subtle wrinkles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHku8br1GuEmdqCwbnfZMiQv84IL8fv7gkmSmq4hLM9h8MMM3LIde2M2IUSstyQBTRekq3Y5GESVp-ndrHoZik4-tFowiderHnkT32oB0t6URFFfaBLZVwiD2zC0nAJNJHNf-D49pnGU-tFAXskdDV-rotCSMcJuKgntF54WdoAsXJV9TybHtzWLiz4dQ7Z-1Dsmm4X07GKQXvX_EI9vq65gyfA4NG8vW_iDm2vzs">
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Linens</span>
+<h3 class="font-headline-sm text-[18px] leading-[24px] text-on-surface font-semibold group-hover:text-primary transition-colors">
+                Linen Placemat Duo
+              </h3>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-price-md text-price-md text-primary font-bold">₦18,500</span>
+<button aria-label="Add Linen Placemat Duo" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-[#1F3D2B] hover:text-white flex items-center justify-center text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Item 3 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[16px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative aspect-square bg-[#F3F0EA] overflow-hidden">
+<span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-caps text-label-caps text-on-surface uppercase">
+              Iroko Wood
+            </span>
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Hand carved African hard wood serving spoon with sculpted ergonomic handle displayed on white stone backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH6z01Hfe6FLrXrGKeGWF2U0-kJiFOVWcKEfSOlM72h0TpWkTAcrK2hl-hangeEQc8mP79L_tzJfmsNJYWfX4Zi0rgIRlLI8s9DFMmjqh2HTz2cg5Iw5BWKk0OnaibJQwR5Bf_ZYiL9il6edqZYfDv5L69qy2iuwH3FAXO4m2_iM0fK71PiCOjcLy5rGmC-GG6n22eXGBMP9rMY727UQ_FGEl_BpFOXDdp_lBYPYc">
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Utensils</span>
+<h3 class="font-headline-sm text-[18px] leading-[24px] text-on-surface font-semibold group-hover:text-primary transition-colors">
+                Hand-carved Spoon
+              </h3>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-price-md text-price-md text-primary font-bold">₦12,000</span>
+<button aria-label="Add Hand-carved Spoon" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-[#1F3D2B] hover:text-white flex items-center justify-center text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Item 4 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[16px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+<div class="relative aspect-square bg-[#F3F0EA] overflow-hidden">
+<span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-caps text-label-caps text-on-surface uppercase">
+              Cedar &amp; Vetiver
+            </span>
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Earthy soy wax candle hand-poured into heavy frosted amber vessel burning with serene flame on an evening dining table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOSrFkQahgElAj-bJWUyGfzU6GTW-_exoSc9kzSpkOPsf5B-EweJCYI8A9Pv9Rx_HPvz8IDBSOhPBVblACTT-2x9Fj0s5811yIpkWhDAF8tZToYT4rufK2XzeOeU-36h0uwlOvL4zor6TTP3jOBgqaoNgxEuonzBfr29xN1ilH-Do--MtOL_Q5oZsYKa8o8C3sh8RAcSHpDpx6VoWlPQV8rf-ujaerlYYhZ7YUG_w">
+</div>
+<div class="p-5 flex flex-col flex-1 justify-between gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Atmosphere</span>
+<h3 class="font-headline-sm text-[18px] leading-[24px] text-on-surface font-semibold group-hover:text-primary transition-colors">
+                Organic Soy Candle
+              </h3>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-price-md text-price-md text-primary font-bold">₦22,000</span>
+<button aria-label="Add Organic Soy Candle" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-[#1F3D2B] hover:text-white flex items-center justify-center text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mobile Sticky Bottom Buy Bar (visible only < lg screens) -->
+<aside aria-label="Quick mobile checkout" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md p-4 shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
+<div class="flex items-center justify-between gap-4 max-w-md mx-auto">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Aura Ceramic Pitcher</span>
+<div class="flex items-baseline gap-2">
+<span class="font-price-md text-price-md text-primary font-bold">₦48,500</span>
+<span class="text-[12px] line-through text-on-surface-variant">₦58,000</span>
+</div>
+</div>
+<button class="flex-1 h-12 px-6 rounded-[8px] bg-[#1F3D2B] text-white font-label-md text-label-md font-medium flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform" id="mobile-add-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</aside>
+<!-- High-Res Zoom Lightbox Overlay (Hidden initially) -->
+<div class="fixed inset-0 z-50 bg-[#1C2320]/80 backdrop-blur-md hidden items-center justify-center p-4" id="zoom-modal">
+<div class="relative max-w-4xl w-full bg-surface-container-lowest rounded-[20px] overflow-hidden p-3 shadow-2xl">
+<button aria-label="Close zoom preview" class="absolute top-6 right-6 z-20 w-11 h-11 rounded-full bg-surface-container-lowest/90 text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-md" id="close-zoom-btn" type="button">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+<div class="aspect-square w-full rounded-[14px] overflow-hidden bg-[#F3F0EA]">
+<img class="w-full h-full object-contain" data-alt="High resolution macro detail view of the hand-thrown ceramic pitcher surface showing reactive mineral speckles, fine clay grain, and velvety matte finish." id="zoom-modal-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuHJ1eiwEA_PjUQRUVp2VrTDpbW6ihmmUXR5kGldAxhMR-Uzr2IUwcgGcuN0PoV9UmzroLr_swZDavKJ6niKT8LTK7K2mVoaabCtUFEWaWPe_GFXxOH_GZZxFvKDJetBr37jJ5dnfUl8uVNKJ_w1LvDbG-HeFdavhhKs6W_O56oivKTVPqrFX6wHJ0DZOLYECY8zubeMLPGFb06KnQ4pxRGZq3ZREntfJQaHOAqDQ">
+</div>
+<div class="p-4 text-center">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">Ondo Stoneware • High Resolution Texture View</span>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      // 1. Gallery Thumbnail Switching
+      const thumbnails = document.querySelectorAll('.gallery-thumb');
+      const mainImg = document.getElementById('main-product-image');
+      const zoomImg = document.getElementById('zoom-modal-img');
+
+      thumbnails.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          thumbnails.forEach((t) => {
+            t.classList.remove('outline', 'outline-2', 'outline-primary', 'outline-offset-2');
+          });
+          thumb.classList.add('outline', 'outline-2', 'outline-primary', 'outline-offset-2');
+          const thumbImg = thumb.querySelector('img');
+          if (thumbImg && mainImg) {
+            mainImg.src = thumbImg.src;
+            if (thumbImg.dataset.alt) {
+              mainImg.setAttribute('data-alt', thumbImg.dataset.alt);
+              if (zoomImg) zoomImg.setAttribute('data-alt', thumbImg.dataset.alt);
+            }
+          }
+        });
+      });
+
+      // 2. Quantity Stepper
+      const qtyInput = document.getElementById('qty-input');
+      const qtyMinus = document.getElementById('qty-minus');
+      const qtyPlus = document.getElementById('qty-plus');
+
+      if (qtyMinus && qtyPlus && qtyInput) {
+        qtyMinus.addEventListener('click', () => {
+          let current = parseInt(qtyInput.value, 10) || 1;
+          if (current > 1) {
+            qtyInput.value = current - 1;
+          }
+        });
+        qtyPlus.addEventListener('click', () => {
+          let current = parseInt(qtyInput.value, 10) || 1;
+          if (current < 4) {
+            qtyInput.value = current + 1;
+          }
+        });
+      }
+
+      // 3. Variant Pills Selection
+      const finishPills = document.querySelectorAll('.finish-pill');
+      const finishLabel = document.getElementById('current-finish-label');
+
+      finishPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          finishPills.forEach((p) => {
+            p.className = 'finish-pill flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container-high transition-all';
+          });
+          pill.className = 'finish-pill flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#E6EEE8] text-[#1F3D2B] font-label-md text-label-md font-semibold shadow-sm transition-all';
+          const variantName = pill.getAttribute('data-variant');
+          if (finishLabel && variantName) {
+            finishLabel.textContent = variantName;
+          }
+        });
+      });
+
+      // 4. Add to Cart Animation & Success Toast
+      const addCartBtn = document.getElementById('add-to-cart-btn');
+      const mobileAddBtn = document.getElementById('mobile-add-btn');
+      const cartIcon = document.getElementById('btn-cart-icon');
+      const cartText = document.getElementById('btn-cart-text');
+      const toast = document.getElementById('action-toast');
+      const headerCartBadge = document.getElementById('cart-count');
+
+      function triggerAddToCart() {
+        if (!addCartBtn) return;
+        addCartBtn.disabled = true;
+        const originalText = cartText ? cartText.innerHTML : '';
+
+        if (cartText) cartText.textContent = 'Adding to Bag...';
+        if (cartIcon) cartIcon.textContent = 'hourglass_empty';
+
+        setTimeout(() => {
+          if (cartIcon) cartIcon.textContent = 'check';
+          if (cartText) cartText.textContent = 'Added to Bag';
+          addCartBtn.classList.remove('bg-[#1F3D2B]');
+          addCartBtn.classList.add('bg-primary-container', 'text-on-primary-fixed');
+
+          // Increment global cart pill if available
+          if (headerCartBadge) {
+            const currentBadgeVal = parseInt(headerCartBadge.textContent, 10) || 0;
+            headerCartBadge.textContent = currentBadgeVal + 1;
+            headerCartBadge.classList.remove('animate-scale-bump');
+            void headerCartBadge.offsetWidth;
+            headerCartBadge.classList.add('animate-scale-bump');
+          }
+
+          // Show Toast
+          if (toast) {
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+              toast.classList.remove('opacity-0', 'translate-y-2');
+              toast.classList.add('opacity-100', 'translate-y-0');
+            }, 20);
+
+            setTimeout(() => {
+              toast.classList.remove('opacity-100', 'translate-y-0');
+              toast.classList.add('opacity-0', 'translate-y-2');
+              setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 4000);
+          }
+
+          // Revert Button State
+          setTimeout(() => {
+            if (cartIcon) cartIcon.textContent = 'shopping_bag';
+            if (cartText) cartText.innerHTML = originalText;
+            addCartBtn.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+            addCartBtn.classList.add('bg-[#1F3D2B]');
+            addCartBtn.disabled = false;
+          }, 2400);
+        }, 600);
+      }
+
+      if (addCartBtn) addCartBtn.addEventListener('click', triggerAddToCart);
+      if (mobileAddBtn) mobileAddBtn.addEventListener('click', triggerAddToCart);
+
+      // 5. Wishlist Heart Toggle
+      const wishlistBtn = document.getElementById('wishlist-btn');
+      const wishlistIcon = document.getElementById('wishlist-icon');
+      let isWishlisted = false;
+
+      if (wishlistBtn && wishlistIcon) {
+        wishlistBtn.addEventListener('click', () => {
+          isWishlisted = !isWishlisted;
+          if (isWishlisted) {
+            wishlistIcon.style.fontVariationSettings = "'FILL' 1";
+            wishlistIcon.classList.add('text-error');
+          } else {
+            wishlistIcon.style.fontVariationSettings = "'FILL' 0";
+            wishlistIcon.classList.remove('text-error');
+          }
+        });
+      }
+
+      // 6. Tabs Handling
+      const tabs = [
+        { btn: document.getElementById('tab-btn-craft'), content: document.getElementById('tab-content-craft') },
+        { btn: document.getElementById('tab-btn-reviews'), content: document.getElementById('tab-content-reviews') },
+        { btn: document.getElementById('tab-btn-care'), content: document.getElementById('tab-content-care') },
+      ];
+
+      tabs.forEach((tab) => {
+        if (!tab.btn) return;
+        tab.btn.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            if (!t.btn || !t.content) return;
+            t.btn.classList.remove('text-primary', 'font-bold');
+            t.btn.classList.add('text-on-surface-variant');
+            t.btn.setAttribute('aria-selected', 'false');
+            const indicator = t.btn.querySelector('.tab-indicator');
+            if (indicator) indicator.remove();
+            t.content.classList.add('hidden');
+            t.content.classList.remove('flex');
+          });
+
+          tab.btn.classList.add('text-primary', 'font-bold');
+          tab.btn.classList.remove('text-on-surface-variant');
+          tab.btn.setAttribute('aria-selected', 'true');
+          
+          const ind = document.createElement('span');
+          ind.className = 'tab-indicator absolute bottom-0 left-0 right-0 h-0.5 bg-[#1F3D2B] rounded-full';
+          tab.btn.appendChild(ind);
+
+          if (tab.content) {
+            tab.content.classList.remove('hidden');
+            tab.content.classList.add('flex');
+          }
+        });
+      });
+
+      // 7. Lightbox Zoom Modal
+      const zoomBtn = document.getElementById('zoom-toggle-btn');
+      const zoomModal = document.getElementById('zoom-modal');
+      const closeZoom = document.getElementById('close-zoom-btn');
+      const mainImgContainer = document.getElementById('main-product-image');
+
+      if (zoomBtn && zoomModal && closeZoom) {
+        const openModal = () => {
+          zoomModal.classList.remove('hidden');
+          zoomModal.classList.add('flex');
+        };
+        const closeModal = () => {
+          zoomModal.classList.add('hidden');
+          zoomModal.classList.remove('flex');
+        };
+
+        zoomBtn.addEventListener('click', openModal);
+        if (mainImgContainer) mainImgContainer.addEventListener('click', openModal);
+        closeZoom.addEventListener('click', closeModal);
+        zoomModal.addEventListener('click', (e) => {
+          if (e.target === zoomModal) closeModal();
+        });
+      }
+
+      // 8. Review Form Feedback
+      const reviewSubmit = document.getElementById('submit-review-btn');
+      if (reviewSubmit) {
+        reviewSubmit.addEventListener('click', () => {
+          reviewSubmit.textContent = 'Sent for Moderation ✓';
+          reviewSubmit.disabled = true;
+          reviewSubmit.classList.add('opacity-75');
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="site-footer w-full bg-[#F3F0EA] border-t border-surface-variant pt-16 px-6 pb-8"><div class="max-w-[1280px] mx-auto flex flex-col gap-14"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8"><div class="lg:col-span-4 flex flex-col items-start gap-4 pr-0 lg:pr-8"><a class="font-headline-md text-headline-md tracking-[-0.02em] font-bold text-primary" data-path="home" href="#">STORE_NAME</a><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed max-w-sm">A curated house of timeless silhouettes, tactile essentials, and artisanal craftsmanship. Made for unhurried living and deliberate choices.</p><div class="pt-2"><label class="sr-only" for="footer-currency">Select Currency</label><div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-surface-variant bg-surface-container-lowest text-on-surface shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Currency</span><select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-1" id="footer-currency"><option value="NGN">₦ NGN</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select></div></div></div><div class="lg:col-span-3 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Shop</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="new-arrivals" href="#">New Arrivals</a></li><li><a class="hover:text-primary transition-colors" data-path="best-sellers" href="#">Best Sellers</a></li><li><a class="hover:text-primary transition-colors" data-path="apparel" href="#">Apparel</a></li><li><a class="hover:text-primary transition-colors" data-path="living" href="#">Living</a></li><li><a class="hover:text-primary transition-colors" data-path="objects" href="#">Objects</a></li><li><a class="hover:text-primary transition-colors" data-path="gift-cards" href="#">Gift Cards</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Support</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="shipping-and-delivery" href="#">Shipping &amp; Delivery</a></li><li><a class="hover:text-primary transition-colors" data-path="order-status" href="#">Order Status</a></li><li><a class="hover:text-primary transition-colors" data-path="returns-and-exchanges" href="#">Returns &amp; Exchanges</a></li><li><a class="hover:text-primary transition-colors" data-path="faqs" href="#">FAQs</a></li><li><a class="hover:text-primary transition-colors" data-path="contact" href="#">Contact Us</a></li></ul></div><div class="lg:col-span-2 flex flex-col gap-3.5"><h4 class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold">Account</h4><ul class="flex flex-col gap-2.5 font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-primary transition-colors" data-path="my-profile" href="#">My Profile</a></li><li><a class="hover:text-primary transition-colors" data-path="order-history" href="#">Order History</a></li><li><a class="hover:text-primary transition-colors" data-path="saved-addresses" href="#">Saved Addresses</a></li><li><a class="hover:text-primary transition-colors" data-path="wishlist" href="#">Wishlist</a></li></ul></div></div><div class="pt-8 border-t border-surface-variant flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 STORE_NAME. All rights reserved.</p><div class="flex items-center gap-6"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></div></div></div></footer>
+
+</body></html>

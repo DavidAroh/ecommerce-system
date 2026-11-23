@@ -1,0 +1,15 @@
+{
+  "name": "artisan-boutique",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.21.0" },
+  "scripts": {
+    "start": "npm --prefix server start",
+    "dev": "npm --prefix server run dev",
+    "serve:client": "node scripts/serve-client.js",
+    "test": "npm --prefix server test",
+    "check": "node scripts/check.js",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:seed": "npm --prefix server run db:seed"
+  }
+}
