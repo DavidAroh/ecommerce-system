@@ -19,5 +19,3 @@ Quiet boutique commerce with an editorial serif, warm surfaces, forest-green act
 ## Scope and verification
 
 The home preview implements the first three reference sections to make shared CSS reviewable. Full home sections and page bodies remain for their milestones. No mini-cart drawer, live chat, dark mode, currency conversion or extra business feature is inferred from reference artifacts. Buttons beyond the current milestone have an explicit notice or point to a labelled scaffold. Keyboard focus, a skip link, native dialog dismissal, mobile navigation, reduced motion and readable text contrast are part of the shared foundation.
-
-Antislop mode selected by user: **after implementation**. Audit only the delivered milestone; do not treat deliberately deferred feature pages as completed UI.
