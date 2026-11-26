@@ -1,3 +1,5 @@
+> Subsequent backend update: public catalogue GET endpoints are now implemented against the existing academic migration draft. See [backend-catalog-handoff.md](backend-catalog-handoff.md) for the contract and teammate split. This frontend handoff otherwise records the earlier preview delivery; fixtures are not yet connected to the API.
+
 # Frontend team handoff: RSU redesign
 
 The update is limited to the **19 HTML pages already in the repository**, following the user's clarified request on 26 November 2026. No new seller, rep, hub, directory or tracking routes were added. The supplied product definition informs the academic metadata and information architecture; proposed operations in that document are not implemented as live services.

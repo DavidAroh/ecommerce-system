@@ -2,7 +2,7 @@
 
 A group project following the Waterfall methodology. The existing frontend now follows the updated [Stitch design](https://stitch.google.com/projects/9428015375373372035) and the supplied RSU product definition.
 
-**Current scope: redesign the existing 19 pages only.** New seller, course-representative and hub screens are reserved for the frontend team. The Express/Supabase milestone 1 foundation is unchanged. The frontend catalogue, cart and checkout operate on clearly marked fictional fixtures; authentication, payments and database-backed commerce are not connected.
+**Current scope: redesign the existing 19 pages only.** New seller, course-representative and hub screens are reserved for the frontend team. The frontend redesign retains the original backend foundation. A subsequent limited backend slice now adds public academic catalogue reads; see [the backend handoff](docs/backend-catalog-handoff.md). The frontend catalogue, cart and checkout operate on clearly marked fictional fixtures; authentication, payments and database-backed commerce are not connected.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ In a second terminal:
 npm run serve:client
 ```
 
-Open [the client](http://localhost:5500) and [API health](http://localhost:3000/api/health). The API starts without external credentials and truthfully reports that Supabase has not been configured. The health endpoint is process liveness, not a database connectivity check. It always reports `database_verified: false` at this milestone.
+Open [the client](http://localhost:5500) and [API health](http://localhost:3000/api/health). The API starts without external credentials and truthfully reports that Supabase has not been configured. Public catalogue endpoints return `503 DATABASE_NOT_CONFIGURED` until the database is configured; they never return the frontend fixtures. The health endpoint is process liveness, not a database connectivity check. It always reports `database_verified: false` at this milestone.
 
 Alternatively serve **the `client/` directory** with any static server, including VS Code Live Server or `npx serve client`. Use the origin printed by that server in `FRONTEND_ORIGIN`, and set `client/js/config.js` to the actual API URL. Do not open the HTML with `file://`; browser ES modules require HTTP(S). The included development server binds only to loopback, exposes only `client/`, and does not serve secrets or the original export.
 
@@ -53,7 +53,7 @@ npm run db:migrate
 
 The runner applies pending files in order inside a transaction, records checksums, rejects changes to applied migrations, and serializes concurrent migration runs with an advisory lock. It requires the Supabase database owner connection, because the migration installs an Auth trigger and creates a Storage bucket. It does not reset an existing database.
 
-The schema contains all 13 requested business tables (including wishlist), constraints, foreign keys, indexes, RLS, an Auth-to-profile/cart trigger, and the public-read `product-images` Storage bucket (5 MB; JPEG, PNG, WebP). Writes are denied to `anon`/`authenticated` at the table privilege layer. All writes must use validated server endpoints. RLS additionally limits permitted reads to the caller's own data or active admins. The service role bypasses RLS, so later controllers must enforce ownership and role checks on every service-role operation. JWT and backend role middleware are milestone 2; they are not present yet. See the [Supabase RLS documentation](https://supabase.com/docs/guides/database/postgres/row-level-security).
+The initial migration contains all 13 original business tables (including wishlist), constraints, foreign keys, indexes, RLS, an Auth-to-profile/cart trigger, and the public-read `product-images` Storage bucket (5 MB; JPEG, PNG, WebP). Writes are denied to `anon`/`authenticated` at the table privilege layer. All writes must use validated server endpoints. RLS additionally limits permitted reads to the caller's own data or active admins. The service role bypasses RLS, so later controllers must enforce ownership and role checks on every service-role operation. JWT and backend role middleware are milestone 2; they are not present yet. See the [Supabase RLS documentation](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
 ### Development seed
 
@@ -106,9 +106,9 @@ The required cart-total, coupon-service, status-transition and checkout-transact
 
 ## Backend foundation roadmap
 
-The original milestone 1 Express/Supabase foundation is retained. Authentication, JWT/role enforcement, academic catalogue endpoints, server cart, transactional checkout, payment verification, seller workflows, private order history, moderation, reports and notifications still require implementation.
+The original milestone 1 Express/Supabase foundation is retained. Public `GET /api/departments`, `/api/courses`, `/api/books` and `/api/books/:id` now provide academic catalogue discovery against the existing academic migration draft. Authentication, JWT/role enforcement, server cart, transactional checkout, payment verification, seller workflows, private order history, moderation, reports and notifications still require implementation. The agreed teammate split reserves authentication, orders and payments for them.
 
-The frontend redesign does not claim those services are complete. Its local catalogue search, sample cart totals and session summary are preview interactions. See [the current handoff](docs/frontend-handoff.md) and [RSU redesign verification](docs/verification/rsu-redesign.md). The earlier [milestone 1 verification](docs/verification/milestone-1.md) and [traceability](docs/traceability.md) remain historical backend evidence.
+The frontend redesign does not claim those services are complete, and its fixtures have not yet been replaced with the catalogue API. Its local catalogue search, sample cart totals and session summary are preview interactions. See [the current handoff](docs/frontend-handoff.md) and [RSU redesign verification](docs/verification/rsu-redesign.md). The earlier [milestone 1 verification](docs/verification/milestone-1.md) and [traceability](docs/traceability.md) remain historical backend evidence.
 
 ## Current assumptions and boundaries
 
@@ -117,7 +117,7 @@ The frontend redesign does not claim those services are complete. Its local cata
 3. All visible books, prices, stock, identities and order examples are fictional and marked as samples. Image provenance is included locally.
 4. NGN is the display currency. Existing server money constraints remain intact. The older seed's tax/shipping values are archival development assumptions, not confirmed marketplace pricing rules.
 5. Seller verification, multi-seller order splitting, payment/settlement, fees, pickup locations/hours, cancellation/refund and material eligibility remain product decisions.
-6. No new permissions, database writes, payment transactions, emails, live logins, production deployments or backend APIs are introduced by this redesign.
+6. The frontend redesign introduced no permissions, database writes, transactions, emails or live logins. The subsequent backend slice adds only public catalogue GET endpoints. The academic migration is included as a shared schema prerequisite; unfinished auth drafts remain local. No live database was migrated or seeded.
 7. No live performance target or full cross-browser compatibility claim is made. Responsive checks cover the widths recorded in the verification notes.
 
 ## Team

@@ -26,7 +26,7 @@ describe('milestone 1 HTTP boundary', () => {
     expect(response.body.error.code).toBe('NOT_FOUND');
   });
   it('requires trusted HTTPS in production', async () => {
-    const production = createApp(parseConfig({NODE_ENV:'production',FRONTEND_ORIGIN:'https://shop.example',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-only-placeholder'}));
+    const production = createApp(parseConfig({NODE_ENV:'production',FRONTEND_ORIGIN:'https://shop.example',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-only-placeholder',SUPABASE_PUBLISHABLE_KEY:'test-only-placeholder',DATABASE_URL:'postgres://test-only:placeholder@localhost/test'}));
     expect((await request(production).get('/api/health').set('X-Forwarded-Proto','https')).status).toBe(426);
   });
   it('rejects unsafe production configuration', () => {

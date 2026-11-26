@@ -33,7 +33,7 @@ describe('migration and seed on isolated PostgreSQL',()=>{
       (SELECT count(*)::int FROM public.orders) orders`);
     expect(counts.rows[0]).toEqual({users:3,products:30,categories:6,orders:3});
     const policies = await db.query("SELECT count(*)::int count FROM pg_tables WHERE schemaname='public' AND rowsecurity");
-    expect(policies.rows[0].count).toBe(13);
+    expect(policies.rows[0].count).toBe(21);
   });
   it('can rerun migration and seed without duplicating orders or deducting stock twice',async()=>{
     const before = await db.query('SELECT id,stock_qty FROM public.products ORDER BY id');
@@ -49,10 +49,10 @@ describe('migration and seed on isolated PostgreSQL',()=>{
     await expect(db.exec("UPDATE public.payments SET gateway_ref='fixture-only-1' WHERE gateway_ref='fixture-only-2'")).rejects.toThrow();
     await expect(db.exec("UPDATE public.coupons SET discount_value=101 WHERE discount_type='percent'")).rejects.toThrow();
   });
-  it('defaults new identities to customers regardless of metadata',async()=>{
+  it('defaults new identities to students regardless of metadata',async()=>{
     const id = '90000000-0000-4000-8000-000000000099';
     await db.query('INSERT INTO auth.users(id,raw_user_meta_data) VALUES ($1,$2)',[id,JSON.stringify({full_name:'Fixture',role:'admin'})]);
-    expect((await db.query('SELECT role FROM public.users WHERE id=$1',[id])).rows[0].role).toBe('customer');
+    expect((await db.query('SELECT role FROM public.users WHERE id=$1',[id])).rows[0].role).toBe('student');
     await db.query('DELETE FROM auth.users WHERE id=$1',[id]);
   });
   it('isolates customer order data and denies direct role escalation',async()=>{
@@ -66,10 +66,10 @@ describe('migration and seed on isolated PostgreSQL',()=>{
       await expect(db.query("UPDATE public.users SET role='admin' WHERE id=$1",[people[1].id])).rejects.toThrow();
     } finally {await db.exec('RESET ROLE');}
   });
-  it('hides private data from guests and inactive products from public catalog reads',async()=>{
+  it('hides private data and legacy boutique inventory from public catalog reads',async()=>{
     await db.exec("UPDATE public.products SET is_active=false WHERE sku='AT-01-001'; SET ROLE anon");
     try {
-      expect((await db.query('SELECT * FROM public.products')).rows.length).toBe(29);
+      expect((await db.query('SELECT * FROM public.products')).rows.length).toBe(0);
       await expect(db.query('SELECT * FROM public.orders')).rejects.toThrow();
     } finally {await db.exec("RESET ROLE; UPDATE public.products SET is_active=true WHERE sku='AT-01-001'");}
   });

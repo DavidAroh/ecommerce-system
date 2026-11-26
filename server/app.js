@@ -7,9 +7,12 @@ import { parseConfig } from './config.js';
 import { apiRoutes } from './routes/index.js';
 import { errorHandler, notFound } from './middleware/error-handler.js';
 import { HttpError } from './utils/http-error.js';
+import { createCatalog } from './services/catalog.js';
 
-export function createApp(config = parseConfig()) {
+export function createApp(config = parseConfig(), { catalogDatabase } = {}) {
   const app = express();
+  const catalog=createCatalog(config,catalogDatabase);
+  app.locals.catalog=catalog;
   app.disable('x-powered-by');
   app.set('trust proxy', config.TRUST_PROXY === '1' ? 1 : false);
   app.use((req, res, next) => {
@@ -42,7 +45,7 @@ export function createApp(config = parseConfig()) {
   app.use(express.json({ limit: '100kb', verify(req, res, buffer) {
     if (req.originalUrl.split('?')[0] === '/api/payments/webhook') req.rawBody = Buffer.from(buffer);
   } }));
-  app.use('/api', apiRoutes(config));
+  app.use('/api', apiRoutes(config,catalog));
   app.use(notFound);
   app.use(errorHandler);
   return app;
