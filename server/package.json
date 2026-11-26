@@ -2,7 +2,9 @@
   "name": "artisan-boutique-server",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.21.0" },
+  "engines": {
+    "node": ">=22.21.0"
+  },
   "scripts": {
     "start": "node --env-file-if-exists=.env index.js",
     "dev": "node --env-file-if-exists=.env --watch index.js",
