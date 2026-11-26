@@ -1,1 +1,217 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Account | Artisan Boutique</title><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><script type="module" src="js/account.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header" data-header></header><main id="main" class="container page-main"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/ My Account</span></nav><div class="page-heading"><p class="overline">Milestones 2, 5 &amp; 6 · Account</p><h1>Your private atelier</h1></div><section class="empty-state"><h2>Account foundation</h2><p data-scaffold></p><p>Profile, saved addresses, orders, and wishlist will be connected in their respective milestones.</p><a class="btn btn--secondary" href="index.html">Return to storefront</a></section></main><footer class="site-footer" data-footer></footer></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+    />
+    <title>Student Account | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script type="module" src="js/account.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <div class="preview-strip">
+      Design preview · Fictional sample books and profiles · Accounts, payments
+      and collection services are not connected
+    </div>
+    <main id="main" class="container page-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span
+        ><span>Student Account</span>
+      </nav>
+      <div class="page-heading">
+        <div>
+          <p class="overline">Student workspace</p>
+          <h1>My Academic Account</h1>
+          <p>
+            Your course books, order history and account information in one
+            place.
+          </p>
+        </div>
+      </div>
+      <div class="account-layout">
+        <aside class="account-sidebar">
+          <span class="avatar">ST</span>
+          <h2>Sample Student</h2>
+          <p>Student account · Design preview</p>
+          <nav aria-label="Account sections">
+            <a href="#overview" aria-current="page"
+              ><span data-icon="grid" aria-hidden="true"></span> Overview</a
+            ><a href="#orders"
+              ><span data-icon="receipt" aria-hidden="true"></span> My Orders</a
+            ><a href="#profile"
+              ><span data-icon="user" aria-hidden="true"></span> Profile &
+              Settings</a
+            ><a href="#wishlist"
+              ><span data-icon="heart" aria-hidden="true"></span> Saved Books</a
+            ><a href="login.html"
+              ><span data-icon="lock" aria-hidden="true"></span> Sign In</a
+            >
+          </nav>
+        </aside>
+        <div class="stack">
+          <section id="overview">
+            <div class="notice">
+              <span data-icon="info" aria-hidden="true"></span>
+              <p>
+                This is a public account layout preview with fictional
+                information. No student identity or private order data has been
+                loaded.
+              </p>
+            </div>
+            <div class="stats-grid account-stats mt-24">
+              <article class="stat-card">
+                <p>Sample Orders</p>
+                <strong>1</strong><small>Illustrative layout record</small>
+              </article>
+              <article class="stat-card">
+                <p>Ready for Collection</p>
+                <strong>—</strong
+                ><small>Collection service not connected</small>
+              </article>
+              <article class="stat-card">
+                <p>Saved Books</p>
+                <strong>0</strong><small>Wishlist integration pending</small>
+              </article>
+            </div>
+          </section>
+          <section id="orders">
+            <div class="section-heading">
+              <div>
+                <h2>My Course Book Orders</h2>
+                <p>Sample record for the order history layout.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order Reference</th>
+                    <th>Books</th>
+                    <th>Payment</th>
+                    <th>Collection</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>RSU-DEMO-EXAMPLE</strong
+                      ><small>Fictional sample</small>
+                    </td>
+                    <td>Academic book selection</td>
+                    <td>
+                      <span class="badge badge--warning">Not started</span>
+                    </td>
+                    <td>
+                      <span class="badge badge--neutral">Not scheduled</span>
+                    </td>
+                    <td>
+                      <a class="text-link" href="order-detail.html"
+                        >View layout</a
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section id="profile" class="panel">
+            <div class="panel-title">
+              <span data-icon="user" aria-hidden="true"></span>
+              <h2>Profile & Academic Information</h2>
+            </div>
+            <form
+              inert
+              data-preview-form="Profile changes are not connected. No personal information has been saved."
+            >
+              <div class="form-grid">
+                <div class="field">
+                  <label for="profile-name">Full name</label
+                  ><input
+                    id="profile-name"
+                    name="profile-name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Sample Student"
+                    maxlength="150"
+                  />
+                </div>
+                <div class="field">
+                  <label for="profile-email">Email</label
+                  ><input
+                    id="profile-email"
+                    name="profile-email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="student@example.com"
+                    maxlength="254"
+                  />
+                </div>
+                <div class="field">
+                  <label for="profile-department">Department</label
+                  ><input
+                    id="profile-department"
+                    name="profile-department"
+                    type="text"
+                    placeholder="e.g. Mechanical Engineering"
+                    maxlength="150"
+                  />
+                </div>
+                <div class="field">
+                  <label for="profile-level">Academic level</label
+                  ><select id="profile-level">
+                    <option value="">Choose level</option>
+                    <option>100 Level</option>
+                    <option>200 Level</option>
+                    <option>300 Level</option>
+                    <option>400 Level</option>
+                    <option>500 Level</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn--primary mt-24">
+                Save Changes · Preview
+              </button>
+              <p class="field-hint mt-24">
+                Fictional input only. Profile persistence is not connected.
+              </p>
+            </form>
+          </section>
+          <section id="wishlist" class="empty-state">
+            <span data-icon="heart" aria-hidden="true"></span>
+            <h2>Your Saved Reading List</h2>
+            <p>
+              Wishlist support is planned. Explore the sample catalogue while
+              the frontend team connects account features.
+            </p>
+            <a class="btn btn--secondary" href="products.html"
+              >Browse Academic Books</a
+            >
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

@@ -1,2 +1,2 @@
-import { initAdminShell } from './admin.js';
+import { initAdminShell } from "./admin.js";
 initAdminShell();

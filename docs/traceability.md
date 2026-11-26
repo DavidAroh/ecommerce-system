@@ -1,3 +1,5 @@
+> Historical milestone 1 traceability. The current frontend redesign and scope are documented in [frontend-handoff.md](frontend-handoff.md). Backend requirements in this file are not newly implemented by the redesign.
+
 # Requirement traceability
 
 Status is milestone 1, not completion of the full specification. FR ranges are retained exactly because the brief defines grouped IDs rather than assigning a unique sentence to every ID. NFR IDs below are local labels for the six unnumbered NFR groups in the brief.

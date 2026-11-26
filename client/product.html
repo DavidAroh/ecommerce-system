@@ -1,1 +1,217 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product | Artisan Boutique</title><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><script type="module" src="js/product.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header" data-header></header><main id="main" class="container page-main"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/ Product</span></nav><div class="page-heading"><p class="overline">Milestone 3 · Product details</p><h1>Objects of intention</h1></div><section class="empty-state"><h2>Product detail foundation</h2><p data-scaffold></p><a class="btn btn--secondary" href="index.html">Return to storefront</a></section></main><footer class="site-footer" data-footer></footer></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+    />
+    <title>Book Details | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script type="module" src="js/product.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <div class="preview-strip">
+      Design preview · Fictional sample books and profiles · Accounts, payments
+      and collection services are not connected
+    </div>
+    <main id="main" class="container page-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span
+        ><span
+          ><a href="products.html">Browse Books</a> /
+          <span data-book-breadcrumb>Book details</span></span
+        >
+      </nav>
+      <div class="product-layout" data-product-layout>
+        <div class="product-gallery">
+          <div class="product-main-image">
+            <img
+              data-book-cover
+              src="assets/books/detail-01.jpg"
+              alt="Sample academic book cover"
+              width="640"
+              height="720"
+            /><span class="badge badge--teal">Sample physical book</span>
+          </div>
+          <div class="product-thumbs" data-book-gallery></div>
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>
+              Review the edition and condition against your reading list. No
+              faculty endorsement or verification is implied by this sample
+              listing.
+            </p>
+          </div>
+        </div>
+        <section class="product-info">
+          <div class="row between wrap">
+            <span class="overline" data-book-course>ENG 204 · Engineering</span
+            ><span class="badge" data-book-level>300 Level</span>
+          </div>
+          <h1 data-book-title>
+            Applied Fluid Mechanics &amp; Hydraulics (Sample)
+          </h1>
+          <p class="byline" data-book-author>By Prof. K. A. Sample</p>
+          <dl class="details-list" data-book-details></dl>
+          <div class="buy-price">
+            <div class="price" data-book-price>₦8,500</div>
+            <span class="badge badge--teal" data-book-stock
+              >4 sample copies available</span
+            >
+          </div>
+          <div class="seller-card" data-book-seller></div>
+          <h2 style="font-size: 15px" class="mb-24">Collection Method</h2>
+          <div class="stack-sm">
+            <label class="choice"
+              ><input
+                type="radio"
+                name="collection"
+                value="campus"
+                checked
+              /><span
+                ><strong
+                  >Campus Collection <span class="badge">Concept</span></strong
+                >
+                <p>
+                  Collection point and schedule to be confirmed before launch.
+                </p></span
+              ></label
+            ><label class="choice"
+              ><input type="radio" name="collection" value="seller" /><span
+                ><strong
+                  >Arrange with Seller
+                  <span class="badge">Concept</span></strong
+                >
+                <p>
+                  Seller contact and collection coordination are not connected.
+                </p></span
+              ></label
+            >
+          </div>
+          <div class="buy-actions">
+            <div data-book-quantity></div>
+            <button class="btn btn--primary" data-book-add>
+              <span data-icon="bag" aria-hidden="true"></span> Add Sample to
+              Cart
+            </button>
+          </div>
+          <p class="field-hint mt-24">
+            Preview cart only. Adding a copy does not reserve stock or contact
+            the seller.
+          </p>
+        </section>
+      </div>
+      <section class="product-sections" data-product-sections>
+        <div class="tabs" role="tablist" aria-label="Book information">
+          <button
+            role="tab"
+            id="tab-description"
+            data-tab="description"
+            aria-selected="true"
+            aria-controls="panel-description"
+          >
+            Book & Course Details</button
+          ><button
+            role="tab"
+            id="tab-condition"
+            data-tab="condition"
+            aria-selected="false"
+            aria-controls="panel-condition"
+            tabindex="-1"
+          >
+            Edition & Condition</button
+          ><button
+            role="tab"
+            id="tab-collection"
+            data-tab="collection"
+            aria-selected="false"
+            aria-controls="panel-collection"
+            tabindex="-1"
+          >
+            Collection Information
+          </button>
+        </div>
+        <div
+          role="tabpanel"
+          id="panel-description"
+          aria-labelledby="tab-description"
+          tabindex="0"
+        >
+          <div class="section-heading">
+            <div>
+              <h2>Academic Book Information</h2>
+              <p data-book-description></p>
+            </div>
+          </div>
+          <div class="module-grid" data-book-modules></div>
+        </div>
+        <div
+          role="tabpanel"
+          id="panel-condition"
+          aria-labelledby="tab-condition"
+          tabindex="0"
+          hidden
+        >
+          <div class="panel">
+            <h2>Check the Copy Before You Buy</h2>
+            <p class="muted mt-24" data-condition-description></p>
+            <p class="muted mt-24">
+              Ask for the contents page, publication page and any marked or
+              damaged areas. An edition number alone does not establish course
+              compatibility.
+            </p>
+          </div>
+        </div>
+        <div
+          role="tabpanel"
+          id="panel-collection"
+          aria-labelledby="tab-collection"
+          tabindex="0"
+          hidden
+        >
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>
+              Campus collection is a design concept. Official locations,
+              staffing, payment protection, inspection and refund policies have
+              not been established.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section" data-related-section>
+        <div class="section-heading">
+          <div>
+            <h2>More Academic Books</h2>
+            <p>Other sample titles in the marketplace.</p>
+          </div>
+          <a href="products.html"
+            >View catalogue <span data-icon="arrow" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="book-grid" data-related-books></div>
+      </section>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

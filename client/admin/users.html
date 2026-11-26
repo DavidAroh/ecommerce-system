@@ -1,1 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Users | Artisan Boutique</title><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/admin.css"><script type="module" src="../js/admin-users.js"></script></head><body class="admin-shell"><a class="skip-link" href="#main">Skip to content</a><aside class="admin-sidebar" data-admin-sidebar></aside><main id="main" class="admin-workspace"><header class="admin-topbar"><span>Portal / Users</span><a href="../index.html">View storefront</a></header><h1>Customer Directory</h1><section class="empty-state"><h2>Milestone 7 · User management</h2><p>This is a public layout scaffold with no administrative data or actions. Customer suspension and deletion will be connected in milestone 7.</p></section></main></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+    />
+    <title>Students & Seller Requests | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="../assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <script type="module" src="../js/admin-users.js"></script>
+  </head>
+  <body class="admin-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div>
+          <strong>RSU Academic Book Marketplace</strong
+          ><span>Administrator · Design preview</span>
+        </div>
+        <a class="btn btn--secondary btn--small" href="../index.html"
+          >View marketplace</a
+        >
+      </header>
+      <main id="main" class="admin-main" data-admin-page="users">
+        <div class="page-heading">
+          <div>
+            <p class="overline">Community management</p>
+            <h1>Students & Seller Requests</h1>
+            <p>
+              Preview student accounts, seller requests and role review
+              information.
+            </p>
+          </div>
+          <span class="badge badge--warning"
+            >Verification workflow pending</span
+          >
+        </div>
+        <div class="mb-24">
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>
+              Public layout preview · All books, metrics, profiles and order
+              records are fictional samples. No administrative access or backend
+              mutation is available.
+            </p>
+          </div>
+        </div>
+        <div class="tabs">
+          <span class="badge mb-24"
+            >Students & seller requests · Sample records</span
+          >
+        </div>
+        <div data-admin-table></div>
+        <section class="panel mt-32">
+          <h2>Seller Access Requires Review</h2>
+          <p class="muted mt-24">
+            A registration request is separate from approval, lecturer identity
+            and publishing permission. Verification criteria and the responsible
+            authority are unresolved in the product definition.
+          </p>
+        </section>
+      </main>
+      <footer class="admin-footer">
+        A student project serving the RSU community. Not an official university
+        service.
+      </footer>
+    </div>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

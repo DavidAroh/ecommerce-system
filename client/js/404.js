@@ -1,2 +1,2 @@
-import { initUI } from './ui.js';
-initUI();
+import { initMarketplace } from "./marketplace.js";
+initMarketplace();

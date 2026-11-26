@@ -1,1 +1,127 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Confirmation | Artisan Boutique</title><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><script type="module" src="js/order-confirmation.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header" data-header></header><main id="main" class="container page-main"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/ Order Confirmation</span></nav><div class="page-heading"><p class="overline">Milestone 5 · Orders</p><h1>Order confirmation</h1></div><section class="empty-state"><h2>No order has been placed</h2><p data-scaffold></p><a class="btn btn--secondary" href="index.html">Return to storefront</a></section></main><footer class="site-footer" data-footer></footer></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+    />
+    <title>Order Summary Preview | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script type="module" src="js/order-confirmation.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <div class="preview-strip">
+      Design preview · Fictional sample books and profiles · Accounts, payments
+      and collection services are not connected
+    </div>
+    <main id="main" class="container page-main">
+      <div class="confirmation">
+        <div class="confirmation-heading">
+          <div class="confirmation-symbol">
+            <span data-icon="receipt" aria-hidden="true"></span>
+          </div>
+          <span class="badge badge--warning">Payment not started</span>
+          <h1 class="mt-24">Order Summary Preview</h1>
+          <p>
+            This is a sample review of the proposed ordering experience. No real
+            order has been placed, no stock is reserved, and no payment has been
+            received.
+          </p>
+        </div>
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-title">
+              <span data-icon="receipt" aria-hidden="true"></span>
+              <h2>Sample Order Reference</h2>
+            </div>
+            <div class="reference-box">
+              <div>
+                <p>For this browser preview only</p>
+                <strong data-order-reference>RSU-DEMO-EXAMPLE</strong>
+              </div>
+              <button class="btn btn--secondary" data-copy-reference>
+                Copy Reference
+              </button>
+            </div>
+            <div class="notice mt-24">
+              <span data-icon="lock" aria-hidden="true"></span>
+              <p>
+                Payment gateway, bank transfer details, settlement and refunds
+                remain unconfigured. Do not send money based on this preview.
+              </p>
+            </div>
+          </section>
+          <section>
+            <div class="section-heading">
+              <div>
+                <h2>Proposed Order Journey</h2>
+                <p>
+                  Illustrative stages, not the status of a real transaction.
+                </p>
+              </div>
+            </div>
+            <div class="order-milestones">
+              <article class="milestone">
+                <span>01 · PREVIEW</span>
+                <h3>Review Selection</h3>
+                <p>Check books, editions and quantities.</p>
+              </article>
+              <article class="milestone">
+                <span>02 · NOT STARTED</span>
+                <h3>Payment</h3>
+                <p>Await a configured payment service.</p>
+              </article>
+              <article class="milestone">
+                <span>03 · CONCEPT</span>
+                <h3>Seller Preparation</h3>
+                <p>Confirm stock and collection details.</p>
+              </article>
+              <article class="milestone">
+                <span>04 · CONCEPT</span>
+                <h3>Book Collection</h3>
+                <p>Inspect and collect the agreed copy.</p>
+              </article>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-title">
+              <span data-icon="book" aria-hidden="true"></span>
+              <h2>Sample Book Manifest</h2>
+            </div>
+            <div data-order-manifest></div>
+            <div data-order-summary></div>
+          </section>
+          <div class="row wrap">
+            <a class="btn btn--primary" href="order-detail.html"
+              >View Order Layout
+              <span data-icon="arrow" aria-hidden="true"></span></a
+            ><a class="btn btn--secondary" href="products.html"
+              >Continue Browsing</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

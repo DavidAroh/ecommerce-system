@@ -1,1 +1,105 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Products | Artisan Boutique</title><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/admin.css"><script type="module" src="../js/admin-products.js"></script></head><body class="admin-shell"><a class="skip-link" href="#main">Skip to content</a><aside class="admin-sidebar" data-admin-sidebar></aside><main id="main" class="admin-workspace"><header class="admin-topbar"><span>Portal / Products</span><a href="../index.html">View storefront</a></header><h1>The Atelier Inventory</h1><section class="empty-state"><h2>Milestone 7 · Product management</h2><p>This is a public layout scaffold with no administrative data or actions. Product editing, stock, prices and image uploads will be connected in milestone 7.</p></section></main></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+    />
+    <title>Academic Book Listings | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="../assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <script type="module" src="../js/admin-products.js"></script>
+  </head>
+  <body class="admin-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div>
+          <strong>RSU Academic Book Marketplace</strong
+          ><span>Administrator · Design preview</span>
+        </div>
+        <a class="btn btn--secondary btn--small" href="../index.html"
+          >View marketplace</a
+        >
+      </header>
+      <main id="main" class="admin-main" data-admin-page="products">
+        <div class="page-heading">
+          <div>
+            <p class="overline">Catalogue oversight</p>
+            <h1>Academic Book Listings</h1>
+            <p>
+              Review physical book metadata, course associations, availability
+              and listing status.
+            </p>
+          </div>
+          <button
+            class="btn btn--primary"
+            data-preview-action="Listing creation and moderation will be implemented by the frontend team."
+          >
+            + Add Book
+          </button>
+        </div>
+        <div class="mb-24">
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>
+              Public layout preview · All books, metrics, profiles and order
+              records are fictional samples. No administrative access or backend
+              mutation is available.
+            </p>
+          </div>
+        </div>
+        <div class="tabs" aria-label="Listing status">
+          <button data-admin-filter="all" aria-pressed="true">
+            All Sample Listings</button
+          ><button data-admin-filter="New" aria-pressed="false">
+            New Copies</button
+          ><button data-admin-filter="used" aria-pressed="false">
+            Used Copies</button
+          ><button data-admin-filter="low" aria-pressed="false">
+            Low Stock
+          </button>
+        </div>
+        <div class="toolbar">
+          <div class="search-input">
+            <span data-icon="search" aria-hidden="true"></span
+            ><label class="sr-only" for="admin-search"
+              >Search academic book listings</label
+            ><input
+              id="admin-search"
+              data-admin-search
+              type="search"
+              placeholder="Title, course code, author or seller…"
+              maxlength="100"
+            />
+          </div>
+          <span class="badge">Sample catalogue</span>
+        </div>
+        <div data-admin-table></div>
+      </main>
+      <footer class="admin-footer">
+        A student project serving the RSU community. Not an official university
+        service.
+      </footer>
+    </div>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

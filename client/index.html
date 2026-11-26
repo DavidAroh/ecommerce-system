@@ -1,62 +1,286 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A curated house of thoughtful essentials, tactile objects and artisanal craftsmanship.">
-  <title>Artisan Boutique | Thoughtful essentials</title>
-  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
-  <script type="module" src="js/index.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" data-header></header>
-  <div class="preview-strip">Milestone 1 · Design foundation preview · Sample collection</div>
-  <main id="main">
-    <!-- FR-06: static visual foundation from the supplied Stitch home; catalog behavior is milestone 3. -->
-    <section class="home-hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="overline">Autumn / Winter 2025</p>
-          <h1 id="hero-heading">Thoughtful essentials for modern living</h1>
-          <p class="hero-description">Curated objects, fine tailoring, and bespoke craftsmanship crafted sustainably for timeless presence.</p>
-          <div class="hero-actions"><a class="btn btn--primary" href="products.html">Shop Now <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn btn--secondary" href="#categories">Browse Categories</a></div>
-          <div class="hero-notes" aria-label="Design reference merchandising notes">
-            <div><strong>100%</strong><span>Natural Fibers</span></div><div><strong>Lagos &amp; London</strong><span>Design Studios</span></div><div><strong>Artisanal</strong><span>Numbered Batches</span></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+    />
+    <title>Academic Book Hub | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script type="module" src="js/index.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <div class="preview-strip">
+      Design preview · Fictional sample books and profiles · Accounts, payments
+      and collection services are not connected
+    </div>
+    <main id="main">
+      <section class="home-hero">
+        <div class="hero-inner">
+          <span class="badge badge--teal"
+            ><span data-icon="book" aria-hidden="true"></span> Built for the RSU
+            academic community</span
+          >
+          <h1>Rivers State University Academic Book Hub</h1>
+          <p>
+            Find academic books and learning materials by department, course
+            code, edition, or lecturer. A clearer way to find your next course
+            text.
+          </p>
+          <form class="hero-search" action="products.html" role="search">
+            <span data-icon="search" aria-hidden="true"></span
+            ><label class="sr-only" for="hero-query"
+              >Search books, course codes, or lecturers</label
+            ><input
+              id="hero-query"
+              type="search"
+              name="search"
+              placeholder="Title, department, course code (e.g. ENG 201), or lecturer…"
+              maxlength="100"
+            /><button class="btn btn--primary">Search Books</button>
+          </form>
+          <div class="hero-hints">
+            <span>Course-specific discovery</span
+            ><span>Clear editions & conditions</span
+            ><span>Prices in ₦ NGN</span>
           </div>
         </div>
-        <div class="hero-media">
-          <img src="assets/images/home-01.jpg" alt="Handwoven cashmere throw draped over a sculpted stone bench in warm architectural light" width="1120" height="1400" fetchpriority="high">
-          <div class="hero-product"><div class="hero-product-main"><span class="texture-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 9 6-6M3 15 15 3M3 21 21 3M9 21 21 9M15 21l6-6"/></svg></span><div><p class="overline">New Arrival</p><h2>Handwoven Cashmere Throw</h2></div></div><p class="price">₦84,500</p></div>
+      </section>
+      <section class="section container" id="departments">
+        <div class="section-heading">
+          <div>
+            <p class="overline">Curriculum collections</p>
+            <h2>Browse by Academic Department</h2>
+          </div>
+          <a href="products.html"
+            >Browse all materials
+            <span data-icon="arrow" aria-hidden="true"></span
+          ></a>
         </div>
-      </div>
-    </section>
-    <section id="categories" class="section category-section" aria-labelledby="category-heading">
-      <div class="container">
-        <div class="section-heading"><div><p class="overline">Archetypes</p><h2 id="category-heading">Explore Curated Categories</h2></div><p>6 Dedicated Ateliers</p></div>
-        <div class="category-grid">
-          <a class="category-card" href="products.html?category=10000000-0000-4000-8000-000000000001"><div class="category-image"><img src="assets/images/home-02.jpg" alt="Sculptural wool trench coat in an architectural gallery" width="480" height="640" loading="lazy"></div><div><h3>Outerwear</h3><p>5 sample pieces</p></div></a>
-          <a class="category-card" href="products.html?category=10000000-0000-4000-8000-000000000002"><div class="category-image"><img src="assets/images/home-03.jpg" alt="Linen cushions and handcrafted wooden furniture" width="480" height="640" loading="lazy"></div><div><h3>Living &amp; Home</h3><p>5 sample pieces</p></div></a>
-          <a class="category-card" href="products.html?category=10000000-0000-4000-8000-000000000003"><div class="category-image"><img src="assets/images/home-04.jpg" alt="Organic ceramic vessels on a limestone surface" width="480" height="640" loading="lazy"></div><div><h3>Ceramics &amp; Craft</h3><p>5 sample pieces</p></div></a>
-          <a class="category-card" href="products.html?category=10000000-0000-4000-8000-000000000004"><div class="category-image"><img src="assets/images/home-05.jpg" alt="Hand-stitched espresso leather tote on a workbench" width="480" height="640" loading="lazy"></div><div><h3>Leather Goods</h3><p>5 sample pieces</p></div></a>
-          <a class="category-card" href="products.html?category=10000000-0000-4000-8000-000000000005"><div class="category-image"><img src="assets/images/home-06.jpg" alt="Glass perfume flacon with botanical leaves" width="480" height="640" loading="lazy"></div><div><h3>Fine Fragrance</h3><p>5 sample pieces</p></div></a>
-          <a class="category-card" href="products.html?category=10000000-0000-4000-8000-000000000006"><div class="category-image"><img src="assets/images/home-07.jpg" alt="Sand-colored nubuck loafers on travertine" width="480" height="640" loading="lazy"></div><div><h3>Footwear</h3><p>5 sample pieces</p></div></a>
+        <div class="department-grid" data-departments></div>
+      </section>
+      <section class="section how-section" id="how-it-works">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="overline">From discovery to collection</p>
+              <h2>How it Works in 3 Clear Steps</h2>
+              <p>
+                The proposed student journey. Payment and collection
+                arrangements still need to be confirmed.
+              </p>
+            </div>
+          </div>
+          <div class="step-grid">
+            <article class="step-card">
+              <span class="number" aria-hidden="true">01</span
+              ><span class="department-icon"
+                ><span data-icon="search" aria-hidden="true"></span
+              ></span>
+              <h3>Find Your Course Material</h3>
+              <p>
+                Search by department, course code or lecturer. Compare editions
+                and condition notes before choosing a copy.
+              </p>
+              <span class="badge badge--teal">Course & edition details</span>
+            </article>
+            <article class="step-card">
+              <span class="number" aria-hidden="true">02</span
+              ><span class="department-icon"
+                ><span data-icon="receipt" aria-hidden="true"></span
+              ></span>
+              <h3>Review Your Order</h3>
+              <p>
+                Check the seller, number of copies and book total. Explore
+                checkout without making a payment.
+              </p>
+              <span class="badge">Payment integration pending</span>
+            </article>
+            <article class="step-card">
+              <span class="number" aria-hidden="true">03</span
+              ><span class="department-icon"
+                ><span data-icon="pin" aria-hidden="true"></span
+              ></span>
+              <h3>Arrange Collection</h3>
+              <p>
+                The intended flow supports campus collection and book
+                inspection. Locations and schedules are not yet confirmed.
+              </p>
+              <span class="badge badge--neutral">Collection concept</span>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="featured-heading">
-      <div class="container"><div class="section-heading"><div><p class="overline">Seasonal Selection</p><h2 id="featured-heading">Featured Objects</h2></div><a class="text-button" href="products.html">View all</a></div>
-        <div class="product-grid">
-          <article class="product-card"><a class="product-image" href="product.html?id=20000000-0000-4000-8000-000000000011"><img src="assets/images/home-08.jpg" alt="Matte sand sculptural stoneware carafe" width="600" height="750" loading="lazy"></a><div class="product-info"><p class="overline">Ceramics</p><h3><a href="product.html?id=20000000-0000-4000-8000-000000000011">Sculptural Stoneware Carafe</a></h3><p class="price">₦54,000</p></div></article>
-          <article class="product-card"><a class="product-image" href="product.html?id=20000000-0000-4000-8000-000000000007"><img src="assets/images/home-09.jpg" alt="Forest green wool felt cushion on a light oak chair" width="600" height="750" loading="lazy"></a><div class="product-info"><p class="overline">Living &amp; Home</p><h3><a href="product.html?id=20000000-0000-4000-8000-000000000007">Architectural Wool Felt Cushion</a></h3><p class="price">₦32,500</p></div></article>
-          <article class="product-card"><a class="product-image" href="product.html?id=20000000-0000-4000-8000-000000000016"><img src="assets/images/home-10.jpg" alt="Cognac pebbled calfskin folio case" width="600" height="750" loading="lazy"></a><div class="product-info"><p class="overline">Leather Goods</p><h3><a href="product.html?id=20000000-0000-4000-8000-000000000016">Pebbled Calfskin Folio Case</a></h3><p class="price">₦78,000</p></div></article>
-          <article class="product-card"><a class="product-image" href="product.html?id=20000000-0000-4000-8000-000000000021"><img src="assets/images/home-11.jpg" alt="Amber fragrance with cedar shavings" width="600" height="750" loading="lazy"></a><div class="product-info"><p class="overline">Fragrance</p><h3><a href="product.html?id=20000000-0000-4000-8000-000000000021">Smoked Vetiver Botanical Perfume</a></h3><p class="price">₦62,000</p></div></article>
-        </div><p class="preview-caption">Sample pieces from the design reference. Live product details, stock, reviews, and cart actions are scheduled for the catalog and cart milestones.</p>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer" data-footer></footer>
-  <noscript><p>This preview uses JavaScript for shared navigation. Enable JavaScript to use the storefront.</p></noscript>
-</body>
+      </section>
+      <section class="section container">
+        <div class="section-heading">
+          <div>
+            <p class="overline">Explore course reading</p>
+            <h2>Featured Academic Books</h2>
+          </div>
+          <a href="products.html"
+            >View catalogue <span data-icon="arrow" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="book-grid" data-featured></div>
+        <div class="mt-24">
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>
+              Listings marked <strong>(Sample)</strong> illustrate academic book
+              information. Prices, availability, course associations and seller
+              profiles are fictional preview data.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section container">
+        <div class="section-heading">
+          <div>
+            <p class="overline">Academic details that matter</p>
+            <h2>Know the Copy You’re Choosing</h2>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-item">
+            <span data-icon="receipt" aria-hidden="true"></span>
+            <h3>Clear Prices in Naira</h3>
+            <p>
+              Compare the listed book price before requesting a copy. Any future
+              service fees must be shown separately.
+            </p>
+          </article>
+          <article class="trust-item">
+            <span data-icon="book" aria-hidden="true"></span>
+            <h3>Edition & Format Details</h3>
+            <p>
+              Check the edition, publication notes, format and ISBN against your
+              course reading list.
+            </p>
+          </article>
+          <article class="trust-item">
+            <span data-icon="user" aria-hidden="true"></span>
+            <h3>Seller Information</h3>
+            <p>
+              See who is listing each book. Verification badges will require an
+              approved verification process.
+            </p>
+          </article>
+          <article class="trust-item">
+            <span data-icon="shield" aria-hidden="true"></span>
+            <h3>Condition Before Collection</h3>
+            <p>
+              Review condition notes and inspect the physical copy when an
+              agreed collection service is available.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="section container" id="lecturers">
+        <div class="lecturer-cta">
+          <div>
+            <p class="overline">Lecturer & faculty access</p>
+            <h2>Are you a Lecturer or Department Representative?</h2>
+            <p>
+              Help students discover your prescribed texts, monographs and
+              laboratory guides with clear course references and edition
+              information.
+            </p>
+            <ul>
+              <li>
+                <span data-icon="check" aria-hidden="true"></span> Course-linked
+                book listings
+              </li>
+              <li>
+                <span data-icon="check" aria-hidden="true"></span> Clear
+                inventory information
+              </li>
+              <li>
+                <span data-icon="check" aria-hidden="true"></span> Authorship &
+                edition details
+              </li>
+              <li>
+                <span data-icon="check" aria-hidden="true"></span> Dedicated
+                seller tools planned
+              </li>
+            </ul>
+            <a class="btn" href="register.html?role=seller"
+              >Explore Seller Registration
+              <span data-icon="arrow" aria-hidden="true"></span
+            ></a>
+          </div>
+          <aside class="concept-box">
+            <span class="badge badge--teal">Proposed collection network</span>
+            <h3>Campus Pickup Concepts</h3>
+            <p>
+              The Stitch concept suggests the Central Library Annex, Engineering
+              Quad and Student Union Building.
+            </p>
+            <p class="mt-24">
+              These are illustrative locations. No official desks, opening
+              hours, escrow arrangements or university partnerships are
+              confirmed.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section class="section container" id="faq">
+        <div class="faq-grid">
+          <div>
+            <p class="overline">Frequent questions</p>
+            <h2>Before You Choose a Book</h2>
+            <p>
+              Make sure the title, edition and condition fit your course needs.
+            </p>
+          </div>
+          <div>
+            <details open>
+              <summary>How do I check the textbook edition?</summary>
+              <p>
+                Compare the edition, author and ISBN with the reading list
+                supplied by your lecturer. Course tags in this preview are
+                illustrative, not official syllabus endorsements.
+              </p>
+            </details>
+            <details>
+              <summary>Can I place a real order or pay now?</summary>
+              <p>
+                No. This is a frontend design preview. Checkout creates a
+                temporary sample summary in your browser. It does not reserve
+                inventory, collect money, or notify a seller.
+              </p>
+            </details>
+            <details>
+              <summary>Are campus pickup hubs already operating?</summary>
+              <p>
+                The locations in the reference are concepts. Locations, hours,
+                responsibilities, verification and refund policies require
+                confirmation before launch.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
 </html>

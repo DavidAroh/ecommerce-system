@@ -1,2 +1,1 @@
-import { initScaffold } from './scaffold.js';
-initScaffold();
+import "./order-confirmation.js";

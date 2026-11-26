@@ -1,1 +1,195 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Collection | Artisan Boutique</title><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><script type="module" src="js/products.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header" data-header></header><main id="main" class="container page-main"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/ Collection</span></nav><div class="page-heading"><p class="overline">Milestone 3 · Catalog</p><h1>The Collection</h1></div><section class="empty-state"><h2>Catalog foundation</h2><p data-scaffold></p><a class="btn btn--secondary" href="index.html#categories">Return to collections preview</a></section></main><footer class="site-footer" data-footer></footer></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+    />
+    <title>Browse Books | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script type="module" src="js/products.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <div class="preview-strip">
+      Design preview · Fictional sample books and profiles · Accounts, payments
+      and collection services are not connected
+    </div>
+    <main id="main" class="container page-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span
+        ><span>Browse Books & Learning Materials</span>
+      </nav>
+      <div class="page-heading">
+        <div>
+          <p class="overline">Course catalogue</p>
+          <h1>Browse Books & Learning Materials</h1>
+          <p>Find the right title, edition and condition for your course.</p>
+        </div>
+      </div>
+      <form data-catalog-form>
+        <div class="catalog-top">
+          <div class="toolbar">
+            <div class="search-input">
+              <span data-icon="search" aria-hidden="true"></span
+              ><label for="catalog-query" class="sr-only"
+                >Search the sample catalogue</label
+              ><input
+                id="catalog-query"
+                name="search"
+                type="search"
+                maxlength="100"
+                placeholder="Search title, course code, author or lecturer"
+              /><button class="btn btn--primary" type="submit">Search</button>
+            </div>
+            <label class="row" for="catalog-sort"
+              ><span class="field-hint">Sort by</span
+              ><select id="catalog-sort" name="sort">
+                <option value="relevance">Relevance</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="title">Title: A–Z</option>
+              </select></label
+            ><button
+              type="button"
+              class="btn btn--secondary filter-toggle"
+              data-filter-toggle
+              aria-expanded="false"
+              aria-controls="catalog-filters"
+            >
+              <span data-icon="filter" aria-hidden="true"></span> Filters
+            </button>
+          </div>
+          <p data-results-heading role="status" tabindex="-1" class="muted">
+            Loading sample catalogue…
+          </p>
+          <div class="row wrap mt-24" data-active-filters></div>
+        </div>
+        <div class="catalog-layout">
+          <aside
+            class="filters"
+            id="catalog-filters"
+            data-filters
+            aria-label="Catalogue filters"
+          >
+            <div class="row between">
+              <h2 style="font-size: 16px">Filters</h2>
+              <button class="text-button" type="button" data-reset>
+                Reset
+              </button>
+            </div>
+            <fieldset class="filter-group">
+              <legend>Academic Department</legend>
+              <label class="sr-only" for="department">Department</label
+              ><select id="department" name="department">
+                <option value="">All departments</option>
+              </select>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend>Academic Level</legend>
+              <label class="sr-only" for="level">Level</label
+              ><select id="level" name="level">
+                <option value="">All levels</option>
+                <option value="100">100 Level</option>
+                <option value="200">200 Level</option>
+                <option value="300">300 Level</option>
+                <option value="400">400 Level</option>
+                <option value="500">500 Level</option>
+              </select>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend>Price Maximum</legend>
+              <output data-price-label for="max-price">₦25,000</output
+              ><label class="sr-only" for="max-price"
+                >Maximum price in Naira</label
+              ><input
+                id="max-price"
+                name="maxPrice"
+                type="range"
+                min="1000"
+                max="25000"
+                step="100"
+                value="25000"
+              />
+              <div class="filter-range">
+                <span>₦1,000</span><span>₦25,000</span>
+              </div>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend>Book Format</legend>
+              <label class="sr-only" for="format">Format</label
+              ><select id="format" name="format">
+                <option value="">All formats</option>
+                <option>Paperback</option>
+                <option>Hardcover</option>
+                <option>Spiral Bound</option>
+              </select>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend>Book Condition</legend>
+              <label class="check"
+                ><input type="checkbox" name="condition" value="New" /><span
+                  >New</span
+                ></label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="condition"
+                  value="Like New"
+                /><span>Like New</span></label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="condition"
+                  value="Very Good"
+                /><span>Very Good</span></label
+              ><label class="check"
+                ><input type="checkbox" name="condition" value="Good" /><span
+                  >Good</span
+                ></label
+              >
+            </fieldset>
+            <div class="notice mt-24">
+              <p>
+                Sample listings only. Availability and course associations are
+                illustrative.
+              </p>
+            </div>
+          </aside>
+          <div>
+            <div
+              class="book-grid catalog-grid"
+              data-catalog-grid
+              aria-label="Sample books"
+            ></div>
+            <nav
+              class="pagination"
+              aria-label="Catalogue pages"
+              data-pagination
+            ></nav>
+          </div>
+        </div>
+      </form>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

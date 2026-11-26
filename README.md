@@ -1,10 +1,8 @@
-# E-Commerce System
+# RSU Academic Book Marketplace
 
-A group project to design and build an e-commerce system using the **Waterfall** methodology: requirements, system design, implementation, testing, deployment, and maintenance. The current storefront uses the Artisan Boutique design reference.
+A group project following the Waterfall methodology. The existing frontend now follows the updated [Stitch design](https://stitch.google.com/projects/9428015375373372035) and the supplied RSU product definition.
 
-Phase 3 implementation of the frozen specification, using the supplied [Stitch project](https://stitch.google.com/projects/9428015375373372035).
-
-**Current delivery: milestone 1 only.** The Express foundation, complete initial schema, development seed, shared frontend helpers, design tokens, page skeletons, and a recognizable home preview are ready for review. Authentication, live catalog, cart, checkout, payments, reviews, wishlist, administrative workflows, and email are not implemented yet. Do not deploy this milestone as a working shop.
+**Current scope: redesign the existing 19 pages only.** New seller, course-representative and hub screens are reserved for the frontend team. The Express/Supabase milestone 1 foundation is unchanged. The frontend catalogue, cart and checkout operate on clearly marked fictional fixtures; authentication, payments and database-backed commerce are not connected.
 
 ## Run locally
 
@@ -59,6 +57,8 @@ The schema contains all 13 requested business tables (including wishlist), const
 
 ### Development seed
 
+The existing seed is an **archival boutique fixture set** for backend foundation tests. It has not been rewritten to academic inventory or applied to a live database in this redesign. Do not treat it as the new marketplace catalogue.
+
 Set `NODE_ENV=development`, `SEED_ENABLED=true`, and a **new development-only `SEED_PASSWORD` of at least 16 characters** in `server/.env`, then run:
 
 ```powershell
@@ -79,21 +79,19 @@ Catalog/order inserts run in one database transaction and can be rerun without d
 
 ## Frontend and design reference
 
-`client/index.html` reproduces the reference hero, six-category strip, and a four-card product preview using the original supplied image URLs downloaded locally. This is the start of the replica, not the complete home page or complete site. All other required pages exist as clearly labelled skeletons; their full Stitch layouts are implemented in subsequent milestones.
+The redesign updates the existing URLs, without adding HTML pages. `products.html` maps to Stitch's browse screen, `product.html` to its book detail screen, and `order-detail.html` carries the order progress layout. Account/auth/admin pages follow the RSU product structure and shared visual system where no new Stitch counterpart exists.
 
-- `client/css/base.css`: reset, frozen colors, spacing, Fraunces/Inter typography, focus and reduced-motion defaults.
-- `layout.css`, `components.css`, `pages.css`, `admin.css`: shared storefront, reusable controls, home layout and admin skeleton.
-- `client/js/ui.js`: single header/footer implementation, mobile navigation, native search dialog, toasts, loading/empty/error rendering, safe escaping and inline field messages.
-- `api.js`: fetch wrapper, timeout, bearer token, JSON errors, 401 redirect and API-origin checks.
-- `auth.js`: local session/guard primitives, ready for milestone 2. A client-side role check is only for UX and is never authorization. Logout currently clears the local session only; server token handling belongs to milestone 2.
-- `cart.js`: server-cart transport helpers and header count event; not connected to a cart endpoint until milestone 4. The header shows no fabricated cart quantity.
-- `client/js/config.js`: public configuration, with `config.example.js` as its template. The placeholder brand lives here once; shared UI reads it. The example intentionally mirrors it. Only a Paystack **public** key may be added.
-- `docs/reference/`: untouched local Stitch export, including HTML and screenshots, retained as reference only. Its Tailwind scripts and demo logic are not application code.
-- `client/assets/images/sources.json`: original image provenance. These are generated sample images from the supplied design, not photos of an actual inventory.
+- `client/css/base.css`, `layout.css`, `components.css`, `pages.css`, `admin.css`: navy/teal tokens, Inter, responsive layouts and shared components.
+- `client/js/ui.js`: header, footer, mobile navigation, inline SVG icons, focus-friendly controls, messages and escaping.
+- `catalog-data.js`: fictional academic books, departments and metadata. Replace fixtures with API responses when implementing live catalogue services.
+- `book-components.js`: shared book cards, seller rows, quantity controls and totals.
+- `preview-state.js`: browser-only sample cart and temporary order summary. Contact details and passwords are never persisted or sent by preview forms.
+- Existing per-page JavaScript files own catalogue filtering, book tabs/gallery, preview cart and form behaviour.
+- `api.js`, `auth.js`, `cart.js`: retained transport/session primitives; the redesign does not introduce backend endpoints or grant roles.
+- `client/assets/books/sources.json`: provenance for locally saved new Stitch book images. Original boutique references remain archival in `docs/reference/`.
 
-The reference introduced extra features outside the frozen requirements (for example concierge services, live dispatch telemetry, currency conversion, VIP tiers and invoice downloads). They are not implemented. Editorial/about/policy/support controls retain their visual positions where useful and display an explicit preview notice when clicked. Currency is fixed to NGN. Do not interpret sample merchandising claims as verified business claims.
+See [the frontend handoff](docs/frontend-handoff.md) for route mappings, integration boundaries and deferred screens. See [the design specification](docs/design.md) for visual tokens and source decisions.
 
-The asset import script is optional: `node scripts/import-reference-assets.js`. Assets are already included, so running the app needs no network. Font licenses accompany the local fonts.
 
 ## Verification
 
@@ -106,33 +104,21 @@ The checks cover JavaScript syntax, client asset links, headings, forbidden fron
 
 The required cart-total, coupon-service, status-transition and checkout-transaction test suites belong to milestones 4 and 5, when those implementations exist. The milestone 1 constraint tests do **not** claim to verify the future checkout transaction.
 
-## Milestones
+## Backend foundation roadmap
 
-1. **Review now:** repository, environment, schema/seed, shared styling/helpers and visual foundation.
-2. Auth endpoints, verification/reset flows, JWT/role middleware, page guards, profile/addresses.
-3. Catalog endpoints, search/filter/sort/pagination and full catalog screens.
-4. Server cart, totals, stock checks and coupons.
-5. Four-step checkout, verified test payments, transactional/idempotent order creation, order history/status/cancel/refund.
-6. Verified-purchase reviews and wishlist.
-7. Full admin workflows, image upload, reports and audit writes.
-8. Emails, full UI verification and final documentation.
+The original milestone 1 Express/Supabase foundation is retained. Authentication, JWT/role enforcement, academic catalogue endpoints, server cart, transactional checkout, payment verification, seller workflows, private order history, moderation, reports and notifications still require implementation.
 
-See [traceability](docs/traceability.md), [design contract](docs/design.md), and [milestone verification](docs/verification/milestone-1.md).
+The frontend redesign does not claim those services are complete. Its local catalogue search, sample cart totals and session summary are preview interactions. See [the current handoff](docs/frontend-handoff.md) and [RSU redesign verification](docs/verification/rsu-redesign.md). The earlier [milestone 1 verification](docs/verification/milestone-1.md) and [traceability](docs/traceability.md) remain historical backend evidence.
 
-## Assumptions
+## Current assumptions and boundaries
 
-1. The instruction to stop after milestone 1 governs this delivery. Page skeletons are route placeholders and intentionally contain no private data, forms or business actions. They become guarded pages during the relevant milestone.
-2. The later Fraunces/Inter update in Stitch supersedes its older Playfair design notes. Keep the latest warm canvas `#FBF9F5`, forest-green `#1F3D2B` actions and responsive type scale. Legacy aliases are retained where helpful for future components.
-3. `STORE_NAME` stays a placeholder. No logo or business identity is invented. The six homepage categories determine the six fixture categories; other reference screens use different sample category names.
-4. NGN is the sole currency. Amounts are stored in Naira as `numeric(10,2)`; future gateway requests convert to integer kobo on the server. The `0.075` tax and shipping environment defaults are **development assumptions**, not a statement of applicable tax law or a confirmed commercial policy. Seed tax is additive. Actual business values require confirmation before checkout implementation.
-5. Seed products not explicitly present in the reference are clearly labelled development fixtures. Their stock, prices and sample histories are not production inventory. Placeholder images are used for seed records; the home preview uses the original reference photography.
-6. Order prices/totals are immutable purchase snapshots as required. Referenced addresses should be versioned by inserting a new row on edit once used by an order, so order delivery history stays intact. User deletion with retained order history requires a retention/anonymization decision in milestone 7.
-7. HTTPS is mandatory in production; loopback HTTP is allowed for local development. A trusted reverse proxy terminates TLS. Restrict direct access to the backend when enabling proxy trust.
-8. No live performance target or cross-browser compatibility claim is made at this foundation stage. These need measurements against the completed functionality.
-
-## Not implemented in this delivery
-
-All feature milestones 2–8 listed above are intentionally deferred for the requested milestone 1 review. There are no Paystack transactions, real emails, live logins, administrative mutations or production deployments in this delivery. Paystack test keys and Resend variables are reserved in `.env.example`; no payment or email SDK is loaded prematurely.
+1. The user authorized updates to the existing 19 frontend pages only. New role-specific pages are left for the team.
+2. The new RSU Stitch design and product definition supersede the previous boutique frontend identity. Inter, navy, teal and academic metadata now define the UI.
+3. All visible books, prices, stock, identities and order examples are fictional and marked as samples. Image provenance is included locally.
+4. NGN is the display currency. Existing server money constraints remain intact. The older seed's tax/shipping values are archival development assumptions, not confirmed marketplace pricing rules.
+5. Seller verification, multi-seller order splitting, payment/settlement, fees, pickup locations/hours, cancellation/refund and material eligibility remain product decisions.
+6. No new permissions, database writes, payment transactions, emails, live logins, production deployments or backend APIs are introduced by this redesign.
+7. No live performance target or full cross-browser compatibility claim is made. Responsive checks cover the widths recorded in the verification notes.
 
 ## Team
 
