@@ -40,7 +40,10 @@ for (const pathname of [
   if (response.status !== 404) throw new Error(`Expected 404 for ${pathname}`);
 }
 const health = await fetch("http://localhost:3000/api/health");
-if (health.status !== 200 || (await health.json()).data.milestone !== 1)
+if (
+  health.status !== 200 ||
+  (await health.json()).data.service !== "rsu-academic-marketplace"
+)
   throw new Error("API health failed.");
 const rejected = await fetch("http://localhost:3000/api/health", {
   headers: { Origin: "https://unapproved.example" },

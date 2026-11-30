@@ -56,7 +56,7 @@ describe("migration and seed on isolated PostgreSQL", () => {
     const policies = await db.query(
       "SELECT count(*)::int count FROM pg_tables WHERE schemaname='public' AND rowsecurity",
     );
-    expect(policies.rows[0].count).toBe(21);
+    expect(policies.rows[0].count).toBe(28);
   });
   it("can rerun migration and seed without duplicating orders or deducting stock twice", async () => {
     const before = await db.query(
@@ -138,7 +138,7 @@ describe("migration and seed on isolated PostgreSQL", () => {
     );
     try {
       expect(
-        (await db.query("SELECT * FROM public.products")).rows.length,
+        (await db.query("SELECT id FROM public.products")).rows.length,
       ).toBe(0);
       await expect(db.query("SELECT * FROM public.orders")).rejects.toThrow();
     } finally {

@@ -5,13 +5,14 @@ import { parseConfig } from "../config.js";
 
 const config = parseConfig({ NODE_ENV: "test" });
 const app = createApp(config);
-describe("milestone 1 HTTP boundary", () => {
+describe("HTTP configuration boundary", () => {
   it("reports configuration honestly without a database or secrets", async () => {
     const response = await request(app).get("/api/health");
     expect(response.status).toBe(200);
     expect(response.body.data).toMatchObject({
       status: "ok",
-      milestone: 1,
+      service: "rsu-academic-marketplace",
+      api_version: "1",
       supabase_configured: false,
       database_verified: false,
     });

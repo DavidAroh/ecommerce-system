@@ -1,7 +1,7 @@
 import { parseConfig } from "../../config.js";
 import { createDatabase } from "../connection.js";
 import { createSupabaseAdmin } from "../../services/supabase.js";
-import { seedPeople, seedCatalogAndOrders } from "./data.js";
+import { academicPeople, seedAcademic } from "./academic.js";
 
 const config = parseConfig();
 let database;
@@ -18,7 +18,7 @@ try {
   if (!preflight.rows[0].ready)
     throw new Error("Apply migrations before seeding.");
   const people = [];
-  for (const fixture of seedPeople) {
+  for (const fixture of academicPeople) {
     let existing;
     for (let page = 1; ; page++) {
       const { data, error } = await supabase.auth.admin.listUsers({
@@ -31,7 +31,7 @@ try {
       );
       if (existing || data.users.length < 100) break;
     }
-    if (existing && existing.app_metadata?.atelier_seed !== true)
+    if (existing && existing.app_metadata?.rsu_seed !== true)
       throw new Error("A fixture email belongs to a non-fixture identity.");
     if (!existing) {
       const { data, error } = await supabase.auth.admin.createUser({
@@ -39,7 +39,7 @@ try {
         password: config.SEED_PASSWORD,
         email_confirm: true,
         user_metadata: { full_name: fixture.full_name },
-        app_metadata: { atelier_seed: true },
+        app_metadata: { rsu_seed: true },
       });
       if (error)
         throw new Error(
@@ -53,7 +53,7 @@ try {
   try {
     await client.query("BEGIN");
     await client.query("SELECT pg_advisory_xact_lock(942801538)");
-    await seedCatalogAndOrders(client, people);
+    await seedAcademic(client, people);
     await client.query("COMMIT");
   } catch (error) {
     await client.query("ROLLBACK");
@@ -62,7 +62,7 @@ try {
     client.release();
   }
   console.log(
-    "Seed complete: 1 admin, 2 customers, 6 categories, 30 products, 3 orders, 1 coupon.",
+    "Academic fixtures ready: 1 admin, 2 sellers, 2 students, 6 departments and 11 sample books. No real payments or official hubs were created.",
   );
 } catch (error) {
   console.error(

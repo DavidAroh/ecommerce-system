@@ -9,6 +9,7 @@ const joins = `FROM public.products p
 // The server connection may bypass RLS: never omit the publication and seller checks here.
 const publicBook = `p.is_active AND p.moderation_status='published' AND d.is_active AND sd.is_active
   AND s.verification_status='approved' AND u.role='seller' AND u.status='active'`;
+export { joins as publicBookJoins, publicBook as publicBookCondition };
 const fields = `p.id,p.name AS title,p.description,p.author,p.edition,p.isbn,p.academic_level,
   p.format,p.condition,p.condition_notes,p.price::text AS price,p.stock_qty,p.image_url,p.created_at,p.updated_at,
   jsonb_build_object('id',d.id,'slug',d.slug,'name',d.name) AS department,
@@ -189,7 +190,12 @@ export function createCatalog(config, suppliedDatabase) {
       );
       if (!result.rows[0])
         throw new HttpError(404, "BOOK_NOT_FOUND", "This book is unavailable.");
-      return { data: result.rows[0] };
+      const options = await run(
+        `SELECT id,kind,title FROM public.fulfilment_options WHERE seller_id=$1 AND is_active
+        AND (kind='seller_pickup' OR $2::boolean) ORDER BY title,id`,
+        [result.rows[0].seller.id, config.CAMPUS_PICKUP_ENABLED === "true"],
+      );
+      return { data: { ...result.rows[0], fulfilment_options: options.rows } };
     },
     async close() {
       await pool?.end();

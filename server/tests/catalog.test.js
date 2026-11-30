@@ -321,14 +321,14 @@ describe("public academic catalogue", () => {
       expect(response.body.error.code).toBe("VALIDATION_ERROR");
     }
   });
-  it("does not enable catalogue mutations, authentication, orders or payment routes", async () => {
-    for (const path of [
-      "/api/books",
-      "/api/auth/register",
-      "/api/orders",
-      "/api/payments/initialize",
+  it("keeps catalogue mutations private and validates or authenticates new workflow routes", async () => {
+    for (const [path, status] of [
+      ["/api/books", 404],
+      ["/api/auth/register", 400],
+      ["/api/orders", 401],
+      ["/api/payments/initialize", 401],
     ]) {
-      expect((await request(app).post(path).send({})).status).toBe(404);
+      expect((await request(app).post(path).send({})).status).toBe(status);
     }
     expect(
       (
