@@ -8,6 +8,8 @@ See [the backend API contract](docs/backend-api.md) for endpoints, bodies, state
 
 Frontend teammates should start with the [beginner frontend-to-backend guide](docs/frontend-backend-guide.md). It explains local setup, existing helper gaps, authentication, catalogue reads, cart/checkout integration, seller/admin screens and troubleshooting with copyable examples.
 
+The `zion` and `pages-13-14` contributor work is integrated locally with corrected routes, assets and shared preview state. See the [merge review and verification](docs/verification/contributor-merge.md) for findings, route mapping and repeatable browser checks. The additional layouts remain design previews.
+
 ## Run locally
 
 Requires Node.js 22.21+ and npm.

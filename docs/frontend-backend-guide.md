@@ -1055,6 +1055,13 @@ npm run check
 npm test
 ```
 
-These checks complement your browser testing. `scripts/smoke.js` currently assumes API port 3000, so its API probe does not match this checkout's port 3001 without an intentional adjustment. Use the `/health` and `/ready` URLs above for the current local connection check.
+These checks complement your browser testing. The HTTP smoke script defaults to API port 3000 and supports a configurable base URL. With both local servers running on this checkout's ports:
+
+```powershell
+$env:API_BASE_URL = "http://localhost:3001/api"
+node scripts/smoke.js
+```
+
+Contributor integration keeps `products.html` as the catalogue and `product.html?id=...` as book detail. `browse.html` redirects to the catalogue while preserving its query. Their updated designs still use the shared fictional catalogue and preview cart; connect real API data using the steps in this guide. `Home.html`, `page13.html` and `page14.html` are additional design previews. The tracking designs do not implement OTP verification, escrow, desk notifications or seller payouts.
 
 Use [backend-api.md](backend-api.md) when adding endpoints not demonstrated here. Use [backend-completion.md](verification/backend-completion.md) to distinguish automated/local connection checks from provider transactions and external end-to-end checks that still need controlled testing.

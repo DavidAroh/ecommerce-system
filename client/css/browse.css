@@ -836,16 +836,33 @@
   animation: shimmer 1.4s linear infinite;
 }
 
-.sk-img { aspect-ratio: 3 / 3.9; }
-.sk-line { height: 14px; }
-.sk-box { height: 48px; margin-top: 6px; }
-.w40 { width: 40%; }
-.w60 { width: 60%; }
-.w70 { width: 70%; }
-.w90 { width: 90%; }
+.sk-img {
+  aspect-ratio: 3 / 3.9;
+}
+.sk-line {
+  height: 14px;
+}
+.sk-box {
+  height: 48px;
+  margin-top: 6px;
+}
+.w40 {
+  width: 40%;
+}
+.w60 {
+  width: 60%;
+}
+.w70 {
+  width: 70%;
+}
+.w90 {
+  width: 90%;
+}
 
 @keyframes shimmer {
-  to { background-position: -200% 0; }
+  to {
+    background-position: -200% 0;
+  }
 }
 
 .empty {

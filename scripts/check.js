@@ -56,6 +56,23 @@ for (const filename of all.filter(
       }
     }
   }
+  const references = filename.endsWith(".css")
+    ? [...content.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)]
+    : filename.endsWith(".js")
+      ? [...content.matchAll(/(?:from\s+|import\s*)["'](\.[^"']+)["']/g)]
+      : [];
+  for (const match of references) {
+    const value = match[1];
+    if (/^(?:[a-z]+:|#)/i.test(value)) continue;
+    const target = value.startsWith("/")
+      ? path.join(clientRoot, value)
+      : path.resolve(path.dirname(filename), value);
+    try {
+      await stat(target.split(/[?#]/)[0]);
+    } catch {
+      problems.push(`Missing ${value} in ${filename}`);
+    }
+  }
 }
 if (problems.length) {
   console.error(problems.join("\n"));

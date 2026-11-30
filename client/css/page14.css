@@ -4,16 +4,8 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("assets/fonts/Inter.woff2") format("woff2");
+  src: url("../assets/fonts/inter.woff2") format("woff2");
   font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("assets/fonts/JetBrainsMono.woff2") format("woff2");
-  font-weight: 100 800;
   font-style: normal;
   font-display: swap;
 }
@@ -39,7 +31,8 @@
   --footer-bg: #edf4ff;
   --white: #ffffff;
   --radius: 16px;
-  --shadow: 0 8px 24px rgba(23, 54, 93, 0.045), 0 2px 4px rgba(23, 54, 93, 0.03);
+  --shadow:
+    0 8px 24px rgba(23, 54, 93, 0.045), 0 2px 4px rgba(23, 54, 93, 0.03);
 }
 
 *,
@@ -56,7 +49,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--body);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
   font-size: 13px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -251,7 +250,8 @@ img {
 }
 
 .order-id {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -356,7 +356,9 @@ img {
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
 }
 
 .track-btn .icon {
@@ -585,7 +587,9 @@ img {
   border-radius: 4px;
   background: transparent;
   color: var(--teal);
-  transition: background 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
 }
 
 .copy-btn .icon {
@@ -611,7 +615,7 @@ img {
 .otp-locker {
   display: flex;
   align-items: center;
-  gap: 6x;
+  gap: 6px;
   margin-top: 12px;
   color: var(--slate);
   font-size: 12px;
@@ -912,7 +916,9 @@ img {
   font-size: 10.5px;
   font-weight: 600;
   box-shadow: 0 1px 2px rgba(23, 54, 93, 0.06);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .mini-btn .icon {
@@ -1032,7 +1038,9 @@ img {
   font-size: 10.5px;
   font-weight: 600;
   white-space: nowrap;
-  transition: filter 0.15s ease, transform 0.15s ease;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease;
 }
 
 .btn .icon {
@@ -1070,7 +1078,7 @@ img {
 .hub-title {
   display: flex;
   align-items: center;
-  gap: 8x;
+  gap: 8px;
   margin-top: 0;
 }
 
@@ -1091,7 +1099,7 @@ img {
 .location-title {
   display: flex;
   align-items: flex-start;
-  gap: 8x;
+  gap: 8px;
   color: var(--ink);
   font-size: 14px;
   font-weight: 700;
@@ -1116,53 +1124,53 @@ img {
 .location-walk {
   display: flex;
   align-items: center;
-  gap: 6x;
-  margin: 7x 0 0;
+  gap: 6px;
+  margin: 7px 0 0;
   color: var(--teal);
-  font-size: 11.5x;
+  font-size: 11.5px;
   line-height: 1.4;
 }
 
 .location-walk .icon {
-  width: 14x;
-  height: 14x;
+  width: 14px;
+  height: 14px;
   stroke-width: 2;
 }
 
 .walk-dot {
-  margin: 0 2x;
+  margin: 0 2px;
 }
 
 .hours-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16x;
-  margin-top: 17x;
+  gap: 16px;
+  margin-top: 17px;
 }
 
 .hours-box {
-  padding: 8x 14x 10x;
-  border-radius: 8x;
+  padding: 8px 14px 10px;
+  border-radius: 8px;
   background: var(--panel);
 }
 
 .hours-label {
   display: block;
   color: var(--slate);
-  font-size: 9.5x;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.07x;
+  letter-spacing: 0.07px;
   line-height: 1.3;
   text-transform: uppercase;
 }
 
 .hours-value {
   display: block;
-  margin-top: 4x;
+  margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 11.5x;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.01x;
+  letter-spacing: 0.01px;
   line-height: 1.3;
 }
 
@@ -1170,33 +1178,33 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12x;
-  margin-top: 18x;
+  gap: 12px;
+  margin-top: 18px;
 }
 
 .section-label {
   color: #43474e;
-  font-size: 10x;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.06x;
+  letter-spacing: 0.06px;
   text-transform: uppercase;
 }
 
 .verified-label {
   color: var(--teal);
-  font-size: 10x;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.05x;
+  letter-spacing: 0.05px;
   text-transform: uppercase;
 }
 
 .attendant-row {
   display: flex;
   align-items: center;
-  gap: 10x;
-  margin-top: 5x;
-  padding: 7.5x 12x;
-  border-radius: 12x;
+  gap: 10px;
+  margin-top: 5px;
+  padding: 7.5px 12px;
+  border-radius: 12px;
   background: var(--panel);
 }
 
@@ -1205,12 +1213,12 @@ img {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 36x;
-  height: 36x;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--ink-soft);
   color: var(--white);
-  font-size: 11x;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -1224,7 +1232,7 @@ img {
 .attendant-info strong {
   overflow: hidden;
   color: var(--ink);
-  font-size: 12.5x;
+  font-size: 12.5px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1232,29 +1240,29 @@ img {
 
 .attendant-info span {
   color: var(--slate);
-  font-size: 11x;
+  font-size: 11px;
 }
 
 .call-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5x;
+  gap: 5px;
   flex: none;
-  height: 30x;
+  height: 30px;
   margin-left: auto;
-  padding: 0 10x;
+  padding: 0 10px;
   border: 0;
-  border-radius: 8x;
+  border-radius: 8px;
   background: var(--panel-strong);
   color: var(--teal);
-  font-size: 10.5x;
+  font-size: 10.5px;
   font-weight: 700;
-  transition: background 0.15x ease;
+  transition: background 0.15px ease;
 }
 
 .call-btn .icon {
-  width: 13x;
-  height: 13x;
+  width: 13px;
+  height: 13px;
   stroke-width: 2;
 }
 
@@ -1270,24 +1278,24 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12x;
-  margin-top: 19x;
+  gap: 12px;
+  margin-top: 19px;
 }
 
 .map-code {
   color: var(--ink-soft);
   font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  font-size: 10x;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: -0.02x;
+  letter-spacing: -0.02px;
 }
 
 .map-wrap {
   position: relative;
-  height: 194x;
-  margin-top: 3x;
+  height: 194px;
+  margin-top: 3px;
   overflow: hidden;
-  border-radius: 10x;
+  border-radius: 10px;
   background: #edf7ee;
 }
 
@@ -1298,41 +1306,41 @@ img {
 }
 
 .map-wrap.is-highlighted {
-  box-shadow: 0 0 0 3x rgba(0, 111, 106, 0.35);
-  transition: box-shadow 0.25x ease;
+  box-shadow: 0 0 0 3px rgba(0, 111, 106, 0.35);
+  transition: box-shadow 0.25px ease;
 }
 
 .map-overlay {
   position: absolute;
-  right: 6x;
-  bottom: 6x;
-  left: 6x;
+  right: 6px;
+  bottom: 6px;
+  left: 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12x;
-  height: 24x;
-  padding: 0 8x;
-  border-radius: 6x;
+  gap: 12px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
   background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 1x 3x rgba(15, 23, 42, 0.1);
-  backdrop-filter: blur(3x);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(3px);
 }
 
 .map-overlay-left {
   display: flex;
   align-items: center;
-  gap: 6x;
+  gap: 6px;
   min-width: 0;
   color: var(--ink);
-  font-size: 10x;
+  font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .map-overlay-left .icon {
-  width: 13x;
-  height: 13x;
+  width: 13px;
+  height: 13px;
   color: var(--teal);
   stroke-width: 2.1;
 }
@@ -1340,7 +1348,7 @@ img {
 .map-link {
   flex: none;
   color: var(--teal);
-  font-size: 10x;
+  font-size: 10px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -1354,7 +1362,7 @@ img {
    ============================================================ */
 
 .manifest-card .card-inner {
-  padding-top: 27x;
+  padding-top: 27px;
 }
 
 .manifest-card .card-head {
@@ -1370,29 +1378,29 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16x;
-  margin-top: 5x;
+  gap: 16px;
+  margin-top: 5px;
 }
 
 .manifest-heading-row .card-title {
   margin-top: 0;
-  font-size: 22x;
-  letter-spacing: -0.008x;
+  font-size: 22px;
+  letter-spacing: -0.008px;
 }
 
 .manifest-items {
   display: flex;
   flex-direction: column;
-  gap: 8x;
-  margin-top: 19x;
+  gap: 8px;
+  margin-top: 19px;
 }
 
 .manifest-item {
   display: flex;
   align-items: flex-start;
-  gap: 10x;
-  padding: 7x 12x 7x 8x;
-  border-radius: 10x;
+  gap: 10px;
+  padding: 7px 12px 7px 8px;
+  border-radius: 10px;
   background: var(--panel);
 }
 
@@ -1401,50 +1409,50 @@ img {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 63x;
-  height: 38x;
+  width: 63px;
+  height: 38px;
   overflow: hidden;
-  border-radius: 8x;
+  border-radius: 8px;
   background: #f7f6f3;
 }
 
 .book-thumb svg {
   display: block;
-  width: 26x;
-  height: 32x;
+  width: 26px;
+  height: 32px;
 }
 
 .book-thumb-alt {
-  width: 56x;
-  height: 86x;
+  width: 56px;
+  height: 86px;
   background: #e9dcc3;
 }
 
 .book-thumb-alt svg {
-  width: 44x;
-  height: 66x;
+  width: 44px;
+  height: 66px;
 }
 
 .manifest-info {
   flex: 1;
   min-width: 0;
-  padding-top: 2x;
+  padding-top: 2px;
 }
 
 .manifest-title-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12x;
+  gap: 12px;
 }
 
 .manifest-title-row h3 {
   overflow: hidden;
   margin: 0;
   color: var(--ink);
-  font-size: 14x;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.01x;
+  letter-spacing: -0.01px;
   line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1454,17 +1462,17 @@ img {
   flex: none;
   color: var(--ink);
   font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  font-size: 12x;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: -0.03x;
+  letter-spacing: -0.03px;
   line-height: 1.35;
 }
 
 .manifest-sub {
   overflow: hidden;
-  margin: 7x 0 0;
+  margin: 7px 0 0;
   color: var(--slate);
-  font-size: 11x;
+  font-size: 11px;
   line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1473,17 +1481,17 @@ img {
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6x;
-  margin-top: 12x;
+  gap: 6px;
+  margin-top: 12px;
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
-  height: 24x;
-  padding: 0 5x;
-  border-radius: 3x;
-  font-size: 9x;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1;
@@ -1503,16 +1511,16 @@ img {
 }
 
 .totals {
-  margin-top: 18x;
+  margin-top: 18px;
 }
 
 .total-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16x;
+  gap: 16px;
   color: var(--slate);
-  font-size: 11.5x;
+  font-size: 11.5px;
   line-height: 2.05;
 }
 
@@ -1520,9 +1528,9 @@ img {
   flex: none;
   color: var(--ink-soft);
   font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  font-size: 10.5x;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: -0.03x;
+  letter-spacing: -0.03px;
   white-space: nowrap;
 }
 
@@ -1538,20 +1546,20 @@ img {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16x;
-  margin-top: 10x;
+  gap: 16px;
+  margin-top: 10px;
   color: var(--ink);
-  font-size: 17x;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.02x;
+  letter-spacing: -0.02px;
   line-height: 1.35;
 }
 
 .grand-value {
   font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  font-size: 17x;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.04x;
+  letter-spacing: -0.04px;
 }
 
 /* ============================================================
@@ -1562,22 +1570,24 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8x;
+  gap: 8px;
   width: 100%;
-  height: 44x;
-  margin-top: 26x;
+  height: 44px;
+  margin-top: 26px;
   border: 0;
-  border-radius: 8x;
+  border-radius: 8px;
   background: var(--teal-deep);
   color: var(--white);
-  font-size: 12.5x;
+  font-size: 12.5px;
   font-weight: 600;
-  transition: background 0.15x ease, transform 0.15x ease;
+  transition:
+    background 0.15px ease,
+    transform 0.15px ease;
 }
 
 .confirm-btn .icon {
-  width: 16x;
-  height: 16x;
+  width: 16px;
+  height: 16px;
   stroke-width: 2;
 }
 
@@ -1586,13 +1596,13 @@ img {
 }
 
 .confirm-btn:active {
-  transform: translateY(1x);
+  transform: translateY(1px);
 }
 
 .confirm-note {
-  margin: 10x 0 0;
+  margin: 10px 0 0;
   color: var(--muted);
-  font-size: 10.5x;
+  font-size: 10.5px;
   line-height: 1.4;
   text-align: center;
 }
@@ -1605,23 +1615,23 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16x;
-  padding: 18x 16x;
-  border-radius: 12x;
+  gap: 16px;
+  padding: 18px 16px;
+  border-radius: 12px;
   background: var(--panel);
 }
 
 .help-copy {
   display: flex;
   align-items: flex-start;
-  gap: 8x;
+  gap: 8px;
   min-width: 0;
 }
 
 .help-icon {
-  width: 18x;
-  height: 18x;
-  margin-top: 1x;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
   color: var(--ink-soft);
   stroke-width: 2;
 }
@@ -1629,7 +1639,7 @@ img {
 .help-copy strong {
   display: block;
   color: var(--ink-soft);
-  font-size: 11.5x;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -1637,21 +1647,21 @@ img {
 .help-copy span {
   display: block;
   color: var(--slate);
-  font-size: 11x;
+  font-size: 11px;
   line-height: 1.4;
 }
 
 .help-btn {
   flex: none;
-  height: 30x;
-  padding: 0 12x;
+  height: 30px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 6x;
+  border-radius: 6px;
   background: var(--white);
   color: var(--ink-soft);
-  font-size: 10.5x;
+  font-size: 10.5px;
   font-weight: 700;
-  box-shadow: 0 1x 2x rgba(23, 54, 93, 0.06);
+  box-shadow: 0 1px 2px rgba(23, 54, 93, 0.06);
 }
 
 .help-btn:hover {
@@ -1663,7 +1673,7 @@ img {
    ============================================================ */
 
 .site-footer {
-  padding: 32x 0 26x;
+  padding: 32px 0 26px;
   background: var(--footer-bg);
 }
 
@@ -1671,18 +1681,18 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20x;
-  height: 70x;
-  padding: 0 20x;
-  border-radius: 12x;
+  gap: 20px;
+  height: 70px;
+  padding: 0 20px;
+  border-radius: 12px;
   background: var(--white);
-  box-shadow: 0 1x 2x rgba(23, 54, 93, 0.03);
+  box-shadow: 0 1px 2px rgba(23, 54, 93, 0.03);
 }
 
 .hub-banner-left {
   display: flex;
   align-items: center;
-  gap: 12x;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -1691,14 +1701,14 @@ img {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 28x;
-  height: 28x;
+  width: 28px;
+  height: 28px;
   color: var(--teal);
 }
 
 .hub-badge .icon {
-  width: 28x;
-  height: 28x;
+  width: 28px;
+  height: 28px;
   stroke-width: 1.8;
 }
 
@@ -1711,17 +1721,17 @@ img {
 
 .hub-banner-copy strong {
   color: var(--ink-soft);
-  font-size: 13x;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .hub-banner-copy span {
   color: var(--slate);
-  font-size: 11.5x;
+  font-size: 11.5px;
 }
 
 .foot-dot {
-  margin: 0 3x;
+  margin: 0 3px;
   color: #94a3b8;
 }
 
@@ -1729,14 +1739,14 @@ img {
   display: inline-flex;
   align-items: center;
   flex: none;
-  height: 26x;
-  padding: 0 12x;
-  border-radius: 999x;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
   background: #dcebfb;
   color: var(--teal);
-  font-size: 8.5x;
+  font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 0.08x;
+  letter-spacing: 0.08px;
   text-transform: uppercase;
 }
 
@@ -1744,25 +1754,25 @@ img {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0;
-  margin-top: 36x;
+  margin-top: 36px;
 }
 
 .footer-col h4 {
-  margin: 0 0 9x;
+  margin: 0 0 9px;
   color: var(--muted);
-  font-size: 10x;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.055x;
+  letter-spacing: 0.055px;
   text-transform: uppercase;
 }
 
 .footer-col a {
   display: block;
   color: #334155;
-  font-size: 12x;
-  line-height: 22x;
+  font-size: 12px;
+  line-height: 22px;
   text-decoration: none;
-  transition: color 0.15x ease;
+  transition: color 0.15px ease;
 }
 
 .footer-col a:hover {
@@ -1773,19 +1783,19 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24x;
-  margin-top: 42x;
+  gap: 24px;
+  margin-top: 42px;
 }
 
 .footer-claim {
   color: #334155;
-  font-size: 10.5x;
+  font-size: 10.5px;
   font-weight: 600;
 }
 
 .footer-copy {
   color: var(--muted);
-  font-size: 10.5x;
+  font-size: 10.5px;
 }
 
 /* ============================================================
@@ -1794,21 +1804,23 @@ img {
 
 .toast {
   position: fixed;
-  bottom: 24x;
+  bottom: 24px;
   left: 50%;
   z-index: 50;
-  max-width: calc(100vw - 32x);
-  padding: 10x 16x;
-  border-radius: 8x;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 8px;
   background: var(--ink);
   color: var(--white);
-  font-size: 12x;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, 10x);
-  transition: opacity 0.2x ease, transform 0.2x ease;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.2px ease,
+    transform 0.2px ease;
 }
 
 .toast.is-visible {
@@ -1820,16 +1832,16 @@ img {
    Responsive
    ============================================================ */
 
-@media (max-width: 1240x) {
+@media (max-width: 1240px) {
   .dashboard {
     grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
   }
 }
 
-@media (max-width: 1080x) {
+@media (max-width: 1080px) {
   .hero-inner {
     flex-direction: column;
-    gap: 18x;
+    gap: 18px;
   }
 
   .track-form {
@@ -1850,21 +1862,21 @@ img {
 
   .footer-columns {
     grid-template-columns: repeat(3, 1fr);
-    gap: 26x 20x;
+    gap: 26px 20px;
   }
 }
 
-@media (max-width: 760x) {
+@media (max-width: 760px) {
   .container {
-    width: calc(100% - 32x);
+    width: calc(100% - 32px);
   }
 
   .top-gap {
-    height: 24x;
+    height: 24px;
   }
 
   .utility-inner {
-    gap: 12x;
+    gap: 12px;
   }
 
   .vault-note {
@@ -1872,8 +1884,8 @@ img {
   }
 
   .breadcrumbs {
-    gap: 6x;
-    font-size: 11x;
+    gap: 6px;
+    font-size: 11px;
     overflow: hidden;
   }
 
@@ -1883,20 +1895,20 @@ img {
   }
 
   .hero {
-    padding: 16x 0 24x;
+    padding: 16px 0 24px;
   }
 
   .hero h1 {
-    gap: 4x 10x;
-    font-size: 24x;
+    gap: 4px 10px;
+    font-size: 24px;
   }
 
   .order-id {
-    font-size: 14x;
+    font-size: 14px;
   }
 
   .hero-meta {
-    font-size: 11.5x;
+    font-size: 11.5px;
   }
 
   .badges {
@@ -1904,12 +1916,12 @@ img {
   }
 
   .dashboard {
-    padding-top: 20x;
-    padding-bottom: 24x;
+    padding-top: 20px;
+    padding-bottom: 24px;
   }
 
   .card-inner {
-    padding: 18x;
+    padding: 18px;
   }
 
   .otp-panel {
@@ -1919,49 +1931,49 @@ img {
 
   .qr-card {
     align-self: flex-start;
-    width: 142x;
+    width: 142px;
   }
 
   .otp-code {
-    font-size: 36x;
+    font-size: 36px;
   }
 
   .timeline-item {
-    grid-template-columns: 28x minmax(0, 1fr);
-    gap: 12x;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .timeline-marker {
-    width: 28x;
-    height: 28x;
+    width: 28px;
+    height: 28px;
   }
 
   .is-current .timeline-marker {
-    width: 36x;
-    height: 36x;
-    margin-left: -4x;
+    width: 36px;
+    height: 36px;
+    margin-left: -4px;
   }
 
   .timeline::before {
-    left: 13x;
+    left: 13px;
   }
 
   .timeline-panel {
-    padding: 13x 14x 14x;
+    padding: 13px 14px 14px;
   }
 
   .timeline-title-row {
     flex-direction: column;
-    gap: 2x;
+    gap: 2px;
   }
 
   .notice-card {
-    padding: 18x;
+    padding: 18px;
   }
 
   .notice-head {
     flex-direction: column;
-    gap: 14x;
+    gap: 14px;
   }
 
   .notice-footer {
@@ -1974,12 +1986,26 @@ img {
   }
 
   .hours-grid {
-    gap: 10x;
+    gap: 10px;
   }
 
   .hub-banner {
     height: auto;
-    padding: 14x 16x;
+    padding: 14px 16px;
   }
 
   .hub-banner-copy span {
+    display: block;
+  }
+  .free-pill {
+    display: none;
+  }
+  .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

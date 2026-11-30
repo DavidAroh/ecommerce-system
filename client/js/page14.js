@@ -1,5 +1,8 @@
+import { initContributorUI } from "./contributor-ui.js";
+initContributorUI();
+
 /* ============================================================
-   RSU Academic Book Marketplace -- Page 13 interactions
+   RSU Academic Book Marketplace -- Page 14 interactions
    ============================================================ */
 
 (function () {
@@ -28,7 +31,7 @@
 
       try {
         await navigator.clipboard.writeText(token);
-        showToast("Verification token copied");
+        showToast("Sample code copied; not valid for a real handover");
       } catch (error) {
         const helper = document.createElement("textarea");
         helper.value = token;
@@ -39,8 +42,9 @@
         helper.select();
 
         try {
-          document.execCommand("copy");
-          showToast("Verification token copied");
+          if (!document.execCommand("copy"))
+            throw new Error("Copy unavailable");
+          showToast("Sample code copied; not valid for a real handover");
         } catch (fallbackError) {
           showToast("Unable to copy the token");
         }
@@ -67,7 +71,7 @@
         return;
       }
 
-      showToast("Tracking " + value);
+      showToast("Preview only — no order lookup was made for " + value);
     });
   }
 
@@ -78,7 +82,12 @@
   if (directionsButton) {
     directionsButton.addEventListener("click", function () {
       if (!mapWrap) return;
-      mapWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+      mapWrap.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "center",
+      });
       mapWrap.classList.add("is-highlighted");
       window.setTimeout(function () {
         mapWrap.classList.remove("is-highlighted");
@@ -90,7 +99,7 @@
   const notifyButton = document.getElementById("notifyBtn");
   if (notifyButton) {
     notifyButton.addEventListener("click", function () {
-      showToast("Pickup desk notified");
+      showToast("Preview only — no pickup desk was notified");
     });
   }
 
@@ -98,7 +107,7 @@
   const callButton = document.getElementById("callDeskBtn");
   if (callButton) {
     callButton.addEventListener("click", function () {
-      showToast("Calling the pickup desk");
+      showToast("Preview only — no phone call was started");
     });
   }
 
@@ -106,7 +115,7 @@
   const freezeButton = document.getElementById("freezeBtn");
   if (freezeButton) {
     freezeButton.addEventListener("click", function () {
-      showToast("Escrow freeze request opened");
+      showToast("Escrow is not enabled; no freeze request was made");
     });
   }
 
@@ -114,7 +123,7 @@
   const downloadButton = document.getElementById("downloadBtn");
   if (downloadButton) {
     downloadButton.addEventListener("click", function () {
-      showToast("Preparing your escrow slip");
+      showToast("PDF download is not implemented; no file was created");
     });
   }
 
@@ -122,7 +131,9 @@
   const confirmButton = document.getElementById("confirmBtn");
   if (confirmButton) {
     confirmButton.addEventListener("click", function () {
-      showToast("Book receipt confirmation recorded");
+      showToast(
+        "Preview only — no receipt was recorded and no funds were released",
+      );
     });
   }
 
@@ -130,7 +141,7 @@
   const helpButton = document.getElementById("helpBtn");
   if (helpButton) {
     helpButton.addEventListener("click", function () {
-      showToast("Escrow help is on the way");
+      showToast("Preview only — no support request was sent");
     });
   }
 

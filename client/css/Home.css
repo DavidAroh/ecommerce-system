@@ -4,15 +4,15 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --ink: #0b2545;          /* headings */
-  --navy: #16375f;         /* buttons, dark surfaces */
-  --navy-deep: #163a63;    /* trust strip */
-  --teal: #0b7a6e;         /* accents, links */
-  --teal-soft: #cfe8ea;    /* teal chips */
-  --sky: #e1ecfc;          /* chips, icon tiles */
-  --sky-2: #eaf1fd;        /* section backgrounds */
-  --page: #f8faff;         /* page background */
-  --text: #4b5563;         /* body copy */
+  --ink: #0b2545; /* headings */
+  --navy: #16375f; /* buttons, dark surfaces */
+  --navy-deep: #163a63; /* trust strip */
+  --teal: #0b7a6e; /* accents, links */
+  --teal-soft: #cfe8ea; /* teal chips */
+  --sky: #e1ecfc; /* chips, icon tiles */
+  --sky-2: #eaf1fd; /* section backgrounds */
+  --page: #f8faff; /* page background */
+  --text: #4b5563; /* body copy */
   --muted: #6b7280;
   --white: #ffffff;
   --danger: #c0392b;
@@ -41,7 +41,12 @@ html {
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   font-size: 14px;
   line-height: 1.5;
   color: var(--text);
@@ -49,11 +54,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6, p, ul {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul {
   margin: 0;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--ink);
   line-height: 1.15;
 }
@@ -456,7 +473,9 @@ input[type="search"] {
   background: var(--white);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
 
 .dept-card:hover {
