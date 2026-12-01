@@ -1535,6 +1535,12 @@ footer {
 }
 
 @media (max-width: 760px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 14px;
+  }
+
   .crumbs {
     align-items: flex-start;
     gap: 12px;

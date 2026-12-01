@@ -965,10 +965,10 @@ footer {
   .grid,
   .two,
   .fc {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .steps {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   header {
     flex-wrap: wrap;
@@ -1120,4 +1120,280 @@ button:disabled {
 .my {
   background: var(--navy);
   color: #fff;
+}
+@media (max-width: 760px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  header {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .brand b {
+    font-size: 17px;
+  }
+  .brand span {
+    font-size: 11.5px;
+  }
+  nav {
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 14px;
+  }
+  .bag,
+  .avatar {
+    margin-left: 0;
+  }
+  .hero {
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+    padding: 20px 16px;
+  }
+  .hero h1 {
+    font-size: 25px;
+  }
+  .hero p {
+    font-size: 14.5px;
+  }
+  .meta {
+    font-size: 11.5px;
+  }
+  .pills {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .pill {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+  .grid {
+    gap: 22px;
+    margin-top: 22px;
+  }
+  .pay {
+    padding: 20px 16px;
+  }
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+  }
+  .bar h2 {
+    flex: 1 1 100%;
+    font-size: 18px;
+  }
+  .bar svg {
+    font-size: 22px;
+  }
+  .tag {
+    font-size: 11.5px;
+    padding: 4px 10px;
+  }
+  .total {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
+  }
+  .total b {
+    text-align: left;
+    font-size: 24px;
+  }
+  .two {
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .box {
+    padding: 16px;
+  }
+  .box .nm {
+    font-size: 15px;
+  }
+  .copy {
+    height: auto;
+    min-height: 56px;
+    gap: 8px;
+    font-size: 17px;
+  }
+  .cbtn {
+    height: auto;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .box.n .acct {
+    margin-top: 24px;
+  }
+  .safe {
+    gap: 12px;
+    padding: 16px;
+  }
+  .safe p {
+    font-size: 13px;
+  }
+  .act {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .act span {
+    font-size: 13px;
+  }
+  .main {
+    width: 100%;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  .tl {
+    padding: 20px 16px;
+  }
+  .tl h2 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 18px;
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .st {
+    height: auto;
+    min-height: 150px;
+    padding: 16px;
+  }
+  .st h4 {
+    font-size: 16px;
+    margin-top: 14px;
+  }
+  .sup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 22px;
+    padding: 20px 16px;
+  }
+  .sup .tx {
+    width: auto;
+  }
+  .sbtn {
+    width: 100%;
+    margin-left: 0;
+  }
+  .sbtn .g,
+  .sbtn .w {
+    width: 100%;
+    max-width: 240px;
+    justify-content: center;
+  }
+  .links {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .rh h2 {
+    font-size: 18px;
+  }
+  .rh span {
+    font-size: 11.5px;
+    padding: 3px 10px;
+  }
+  .sub {
+    margin-top: 18px;
+  }
+  .sh {
+    height: auto;
+    padding: 16px;
+  }
+  .sh .fp {
+    position: static;
+    display: inline-block;
+    margin-top: 6px;
+  }
+  .sb {
+    padding: 18px 16px;
+  }
+  .it {
+    gap: 12px;
+  }
+  .cv {
+    width: 56px;
+    height: 70px;
+  }
+  .it h4 {
+    font-size: 15.5px;
+  }
+  .pr b {
+    font-size: 17px;
+  }
+  .sbt {
+    padding: 0 12px;
+  }
+  .hub {
+    margin-top: 18px;
+    padding: 16px;
+  }
+  .tok {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tok span {
+    width: auto;
+  }
+  .tok code {
+    flex: 1 1 100%;
+    font-size: 11px;
+  }
+  .faq {
+    margin-top: 22px;
+    padding: 20px 16px;
+  }
+  .faq p {
+    font-size: 13.5px;
+  }
+  .disc {
+    height: auto;
+    margin-top: 24px;
+    padding: 20px 16px;
+  }
+  .hubs {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+    padding: 14px;
+  }
+  .hubs div {
+    flex: 1 1 100%;
+  }
+  .fc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+    margin-top: 24px;
+  }
+  .fb {
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 24px;
+    font-size: 12.5px;
+  }
+  .bg2 {
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+  .modal {
+    padding: 20px;
+  }
+  .mb {
+    flex-wrap: wrap;
+  }
 }
