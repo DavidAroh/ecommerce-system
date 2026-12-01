@@ -59,6 +59,8 @@ export function initContributorUI() {
     ["Account", "account.html"],
     ["Tracker 13", "page13.html"],
     ["Tracker 14", "page14.html"],
+    ["Tracker 13 v2", "page13-v2.html"],
+    ["Tracker 14 v2", "page14-v2.html"],
   ]) {
     const link = document.createElement("a");
     link.textContent = label;
