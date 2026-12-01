@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Seller order manifest and escrow handover for the RSU Academic Book Marketplace (design preview)." />
+    <title>Order Manifest | RSU Academic Book Marketplace</title>
+    <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/seller.css" />
+    <link rel="stylesheet" href="../css/seller-order.css" />
+    <script type="module" src="../js/seller-order-detail.js"></script>
+  </head>
+  <body class="admin-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="admin-sidebar" data-seller-sidebar></aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar" data-seller-topbar></header>
+
+      <main id="main" class="admin-main seller-main" data-seller-page="orders">
+        <div data-not-found></div>
+
+        <div class="seller-main" data-order-root>
+          <nav class="order-crumbs" aria-label="Breadcrumb">
+            <a href="listings.html">Listings</a> / <a href="orders.html">Lecturer Orders</a> / <strong id="crumb-id"></strong>
+          </nav>
+
+          <div class="seller-heading">
+            <div class="page-heading">
+              <div>
+                <h1>Order Manifest</h1>
+                <div class="order-badges" data-order-badges></div>
+              </div>
+            </div>
+            <div class="seller-actions">
+              <button type="button" class="btn btn--secondary" data-print="docket"><span data-seller-icon="print"></span>Print Custody Docket</button>
+              <span class="order-chip" data-escrow-chip></span>
+            </div>
+          </div>
+
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>Frontend preview · Escrow, SMS alerts and student verification are simulated. Status changes live in memory only.
+              <button type="button" class="text-button" data-reset>Reset demo</button></p>
+          </div>
+
+          <div class="order-layout">
+            <div class="order-col">
+              <section class="order-card order-card--escrow" aria-labelledby="protocol-title">
+                <div class="order-card__head">
+                  <span class="order-icon"><span data-seller-icon="key"></span></span>
+                  <div>
+                    <p class="overline">Custody handover verification</p>
+                    <h2 id="protocol-title">Physical Handover &amp; Escrow Release Protocol</h2>
+                  </div>
+                  <span class="order-pill order-pill--idle" data-protocol-pill></span>
+                </div>
+
+                <div class="order-explain">
+                  <div>
+                    <h3><span data-icon="info"></span>How Escrow Release Works</h3>
+                    <p>When the student buyer arrives at <strong>Central Library Desk B</strong> (or your faculty office), they present their confidential 6-digit handover token. Entering it releases the escrowed funds to your faculty wallet.</p>
+                  </div>
+                  <div class="order-yield">
+                    <small>Settlement yield</small>
+                    <strong data-yield></strong>
+                    <span>Instant transfer to Faculty Wallet (simulated)</span>
+                  </div>
+                </div>
+
+                <form class="order-token" data-token-form novalidate>
+                  <div class="field">
+                    <label for="handover-token">Enter 6-Digit Student Handover Token</label>
+                    <div class="order-token__row">
+                      <div class="order-token__input">
+                        <span data-seller-icon="key"></span>
+                        <input id="handover-token" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="E.G. 882104" aria-describedby="token-hint" />
+                      </div>
+                      <button type="submit" class="btn btn--primary order-verify" data-verify><span data-icon="check"></span>Verify &amp; Release Escrow Funds</button>
+                    </div>
+                    <p class="seller-hint" id="token-hint" data-token-hint></p>
+                  </div>
+                  <p class="order-lock"><span data-icon="lock"></span>Check the student's official SMS / app receipt. Token expires in 48 hours.</p>
+                </form>
+                <div data-token-result aria-live="polite"></div>
+              </section>
+
+              <section class="order-card" aria-labelledby="manifest-title">
+                <div class="order-card__head order-card__head--plain">
+                  <h2 id="manifest-title"><span data-seller-icon="book"></span>Learning Materials Manifest</h2>
+                  <span class="seller-chip" data-copy-count></span>
+                </div>
+                <div data-manifest></div>
+                <div class="order-custody" data-custody></div>
+              </section>
+
+              <section class="order-card" aria-labelledby="actions-title">
+                <div class="order-card__head order-card__head--plain">
+                  <h2 id="actions-title"><span data-seller-icon="check"></span>Fulfilment Control Actions</h2>
+                  <small class="order-muted">Lecturer Action Authority Level 2</small>
+                </div>
+                <p class="order-muted">Follow the university handover protocol. In production each status change would send an SMS to the student; here it only updates this page.</p>
+                <div class="order-stages" data-stages role="group" aria-label="Fulfilment stages"></div>
+                <p class="seller-hint" data-stage-summary aria-live="polite"></p>
+              </section>
+
+              <section class="order-card" aria-labelledby="logistics-title">
+                <div class="order-card__head order-card__head--plain">
+                  <h2 id="logistics-title"><span data-seller-icon="pin"></span>Campus Logistics &amp; Hub Custody</h2>
+                  <small class="order-teal">Verified Exchange Node</small>
+                </div>
+                <div class="order-two">
+                  <div><h3>Location Protocol: Central Library</h3><p class="order-muted">The exchange hub is situated on the Ground Floor, Western Wing, Rivers State University Main Campus, Nkpolu-Oroworukwo, Port Harcourt.</p></div>
+                  <div><h3>Locker Security Confirmation</h3><p class="order-muted">The shelf locker is sealed with dual tamper-evident RSU seals. Both student and lecturer receive digital receipts matching this order reference.</p></div>
+                </div>
+                <div class="order-two">
+                  <div class="order-hours"><span data-icon="clock"></span>Operating Hours: Mon - Fri: 09:00 - 16:00 WAT</div>
+                  <div><button type="button" class="btn btn--secondary btn--small" data-print="pdf"><span data-seller-icon="download"></span>Download Custody Docket PDF</button></div>
+                </div>
+                <div class="notice">
+                  <span data-icon="shield"></span>
+                  <p><strong>RSU Faculty Anti-Piracy &amp; Fair Academic Trade Guarantee:</strong> all payment funds remain locked in campus escrow until student token redemption. Academic copyright protection enforced. (Design preview: no real escrow is connected.)</p>
+                </div>
+              </section>
+            </div>
+
+            <aside class="order-col" aria-label="Order information">
+              <section class="order-card order-side" data-transaction></section>
+              <section class="order-card order-side" data-buyer></section>
+              <section class="order-card order-side" aria-labelledby="timeline-title">
+                <div class="order-side-head"><h3 id="timeline-title"><span data-seller-icon="truck"></span>Fulfilment Progression</h3><small class="order-teal" data-timeline-stage></small></div>
+                <ol class="order-timeline" data-timeline></ol>
+              </section>
+              <section class="order-card order-staff">
+                <span class="order-round order-round--navy" data-seller-icon="book"></span>
+                <div><strong id="staff-name"></strong><small class="order-teal">Faculty of Engineering • RSU Academic Staff</small></div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </main>
+
+      <footer class="seller-footer">
+        <p>A student project serving the RSU community. Not an official university service.</p>
+        <p>© 2024 RSU Academic Book Marketplace · Port Harcourt, Nigeria</p>
+      </footer>
+    </div>
+  </body>
+</html>

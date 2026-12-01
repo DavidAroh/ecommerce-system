@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Faculty book inventory and catalogue management for the RSU Academic Book Marketplace (design preview)." />
+    <title>Course Books &amp; Learning Materials | RSU Academic Book Marketplace</title>
+    <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/seller.css" />
+    <script type="module" src="../js/seller-listings.js"></script>
+  </head>
+  <body class="admin-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="admin-sidebar" data-seller-sidebar></aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar" data-seller-topbar></header>
+
+      <main id="main" class="admin-main seller-main" data-seller-page="listings">
+        <div class="seller-heading">
+          <div class="page-heading">
+            <div>
+              <p class="overline">Curriculum catalog / Department of Mechanical Engineering</p>
+              <h1>Course Books &amp; Learning Materials</h1>
+              <p>Manage your authored textbooks, prescribed departmental reading lists, and syllabus monograph inventory across academic levels.</p>
+            </div>
+          </div>
+          <div class="seller-actions">
+            <button type="button" class="btn btn--secondary" data-export-syllabus><span data-seller-icon="download"></span>Download Syllabus Manifest</button>
+            <button type="button" class="btn btn--primary" data-add-book><span data-seller-icon="plus"></span>Add New Book</button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <span data-icon="info" aria-hidden="true"></span>
+          <p>Frontend preview · All books, prices and stock levels are fictional samples. Changes live in memory only and reset on refresh. No escrow, database or notification service is connected.</p>
+        </div>
+
+        <section class="seller-stats" aria-label="Catalogue summary" data-seller-stats></section>
+
+        <section class="seller-card" aria-label="Catalogue">
+          <div class="seller-tabbar">
+            <div role="tablist" aria-label="Catalogue status" class="seller-tabs" data-seller-tabs></div>
+            <span class="seller-session"><span data-icon="shield" aria-hidden="true"></span>RSU Academic Session 2024/2025</span>
+          </div>
+
+          <div class="seller-filters">
+            <label class="seller-search">
+              <span class="sr-only">Filter by title, course code or ISBN</span>
+              <span data-icon="search" aria-hidden="true"></span>
+              <input type="search" data-filter-search maxlength="100" placeholder="Filter by title, course code (e.g. ENG 201), or ISBN" autocomplete="off" />
+            </label>
+            <select class="seller-input" data-filter-course aria-label="Filter by prescribed course"></select>
+            <select class="seller-input" data-filter-level aria-label="Filter by academic level">
+              <option value="all">All Levels</option>
+              <option value="100">100 Level</option>
+              <option value="200">200 Level</option>
+              <option value="300">300 Level</option>
+              <option value="400">400 Level</option>
+              <option value="500">500 Level</option>
+            </select>
+            <select class="seller-input" data-filter-stock aria-label="Filter by stock status">
+              <option value="all">All Stock Statuses</option>
+              <option value="in">In stock</option>
+              <option value="low">Low stock</option>
+              <option value="out">Out of stock</option>
+            </select>
+          </div>
+
+          <div class="seller-bulkbar">
+            <label class="seller-check">
+              <input type="checkbox" class="seller-checkbox" data-select-all />
+              <span data-select-all-label>Select All</span>
+            </label>
+            <span class="seller-selected" data-selected-label aria-live="polite"></span>
+            <div class="seller-bulk-actions">
+              <button type="button" class="btn btn--secondary btn--small" data-bulk-open disabled><span data-seller-icon="swap"></span>Bulk Update Hub Allocation</button>
+              <button type="button" class="btn btn--secondary btn--small" data-export-csv><span data-seller-icon="download"></span>Export Inventory (CSV)</button>
+            </div>
+          </div>
+
+          <div data-book-table></div>
+          <div class="seller-pagination" data-pagination></div>
+        </section>
+
+        <aside class="seller-guidelines" aria-labelledby="guidelines-title">
+          <span class="seller-guidelines__icon" data-seller-icon="truck" aria-hidden="true"></span>
+          <div>
+            <h2 id="guidelines-title">RSU Campus Physical Custody &amp; Handover Guidelines</h2>
+            <p>When stocking new monographs or authorized print compendiums, drop copies at <strong>Central Library Annex Desk B</strong> between 09:00 and 15:00 WAT. The verification clerk will stamp your Lecturer Academic ID manifest to validate active status in the marketplace.</p>
+            <p class="seller-guidelines__note">Collection times and locations are proposals pending confirmation.</p>
+          </div>
+          <button type="button" class="btn btn--secondary" data-preview-action="The clerk shift schedule is not connected in this preview."><span data-icon="shield"></span>View Clerk Shift Schedule</button>
+        </aside>
+      </main>
+
+      <footer class="seller-footer">
+        <p>A student project serving the RSU community. Not an official university service.</p>
+        <p>© 2024 RSU Academic Book Marketplace · Port Harcourt, Nigeria</p>
+      </footer>
+    </div>
+
+    <!-- Add New Book -->
+    <dialog class="seller-dialog" data-dialog="add" aria-labelledby="add-heading">
+      <form class="seller-dialog__body" data-add-form novalidate>
+        <div class="dialog-heading">
+          <h2 id="add-heading">Add New Book</h2>
+          <button type="button" class="icon-button" data-dialog-close aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+        <p class="seller-hint">Frontend simulation: new titles are kept in memory only and disappear on refresh.</p>
+        <div class="seller-form-grid">
+          <div class="field seller-span-2"><label for="add-title">Book title</label><input class="seller-input" id="add-title" name="title" maxlength="140" required /></div>
+          <div class="field"><label for="add-course">Course code</label><input class="seller-input" id="add-course" name="course" placeholder="ENG 201" maxlength="8" required /></div>
+          <div class="field"><label for="add-author">Author</label><input class="seller-input" id="add-author" name="author" maxlength="100" required /></div>
+          <div class="field"><label for="add-edition">Edition</label><input class="seller-input" id="add-edition" name="edition" placeholder="6th Edition" maxlength="60" required /></div>
+          <div class="field"><label for="add-isbn">ISBN-13 (optional)</label><input class="seller-input" id="add-isbn" name="isbn" placeholder="978-978-0000-00-0" maxlength="20" /></div>
+          <div class="field"><label for="add-format">Format</label><select class="seller-input" id="add-format" name="format"></select></div>
+          <div class="field"><label for="add-condition">Condition</label><select class="seller-input" id="add-condition" name="condition"></select></div>
+          <div class="field"><label for="add-price">Price (₦)</label><input class="seller-input" id="add-price" name="price" type="number" min="100" step="1" inputmode="numeric" required /></div>
+          <div class="field"><label for="add-copies">Copies available</label><input class="seller-input" id="add-copies" name="copies" type="number" min="0" max="500" step="1" inputmode="numeric" required /></div>
+          <div class="field seller-span-2"><label for="add-hub">Hub custody location</label><select class="seller-input" id="add-hub" name="hub"></select></div>
+        </div>
+        <div class="seller-dialog__actions">
+          <button type="button" class="btn btn--secondary" data-dialog-close>Cancel</button>
+          <button type="submit" class="btn btn--secondary" value="draft">Save as Draft</button>
+          <button type="submit" class="btn btn--primary" value="pending">Submit for Review</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Bulk hub allocation -->
+    <dialog class="seller-dialog seller-dialog--narrow" data-dialog="bulk" aria-labelledby="bulk-heading">
+      <form class="seller-dialog__body" data-bulk-form novalidate>
+        <div class="dialog-heading">
+          <h2 id="bulk-heading">Bulk Update Hub Allocation</h2>
+          <button type="button" class="icon-button" data-dialog-close aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+        <p class="seller-hint" data-bulk-summary></p>
+        <div class="field"><label for="bulk-hub">New hub custody location</label><select class="seller-input" id="bulk-hub" name="hub"></select></div>
+        <div class="field"><label for="bulk-copies">Set available copies (optional)</label><input class="seller-input" id="bulk-copies" name="copies" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="Leave blank to keep current" /></div>
+        <p class="seller-hint">Frontend simulation: no inventory system is updated.</p>
+        <div class="seller-dialog__actions">
+          <button type="button" class="btn btn--secondary" data-dialog-close>Cancel</button>
+          <button type="submit" class="btn btn--primary">Apply to selected</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
