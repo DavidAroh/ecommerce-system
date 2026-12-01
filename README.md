@@ -2,13 +2,13 @@
 
 A plain HTML/CSS/JavaScript frontend with an Express, Supabase Auth, PostgreSQL and Supabase Storage backend.
 
-The backend now implements the confirmed student, seller and administrator workflows. The agreed checkout model is **one seller per order**, **Paystack test payments** and **pay-on-collection**, with no escrow, commissions or automatic seller payouts. The existing 19 frontend pages remain a design preview; connecting their sample data/forms to the API is a separate frontend task.
+The backend now implements the confirmed student, seller and administrator workflows. The agreed checkout model is **one seller per order**, **Paystack test payments** and **pay-on-collection**, with no escrow, commissions or automatic seller payouts. The existing 21 frontend pages remain a design preview; connecting their sample data/forms to the API is a separate frontend task.
 
 See [the backend API contract](docs/backend-api.md) for endpoints, bodies, states, errors and integration guidance. [Backend verification](docs/verification/backend-completion.md) records what was tested and the external checks still needed.
 
 Frontend teammates should start with the [beginner frontend-to-backend guide](docs/frontend-backend-guide.md). It explains local setup, existing helper gaps, authentication, catalogue reads, cart/checkout integration, seller/admin screens and troubleshooting with copyable examples.
 
-The `zion`, `pages-13-14` and `blessing-cart` contributor work is integrated with corrected routes, assets and shared preview state. The `blessing-cart` cart, checkout and order-confirmation designs are served as `/cart-preview.html`, `/checkout-preview.html` and `/order-confirmation-preview.html`, so the existing cart and checkout routes keep their current behaviour. See the [merge review and verification](docs/verification/contributor-merge.md) for findings, route mapping and repeatable browser checks. Every additional layout remains a design preview: no escrow, payment, notification or handover service is provided.
+The `zion`, `pages-13-14` (including its `feat/pages-13-14` second pass), `blessing-cart` and `Amaewhule_Chiburuoma` contributor work is integrated with corrected routes, assets and shared preview state. The `blessing-cart` cart, checkout and order-confirmation designs are served as `/cart-preview.html`, `/checkout-preview.html` and `/order-confirmation-preview.html`, so the existing cart and checkout routes keep their current behaviour. See the [merge review and verification](docs/verification/contributor-merge.md) for findings, route mapping and repeatable browser checks. Every additional layout remains a design preview: no escrow, payment, notification or handover service is provided.
 
 ## Run locally
 

@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Academic Book Marketplace — Page 14</title>
     <link rel="stylesheet" href="css/page14-v2.css" />
+    <link rel="stylesheet" href="css/contributor-integration.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/placeholder.svg"
+    />
   </head>
   <body>
     <!-- Icon sprite -->
@@ -1264,5 +1270,9 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="js/page14-v2.js"></script>
+    <script type="module">
+      import { initContributorUI } from "./js/contributor-ui.js";
+      initContributorUI();
+    </script>
   </body>
 </html>
