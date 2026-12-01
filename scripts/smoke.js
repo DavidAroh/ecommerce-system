@@ -1,4 +1,6 @@
-// Milestone 1 local HTTP smoke check. Start the API and static server first.
+// Start the API and static server before this read-only HTTP smoke check.
+const clientBase = process.env.CLIENT_BASE_URL || "http://localhost:5500";
+const apiBase = process.env.API_BASE_URL || "http://localhost:3000/api";
 const pages = [
   "index",
   "products",
@@ -12,6 +14,10 @@ const pages = [
   "account",
   "order-detail",
   "404",
+  "browse",
+  "Home",
+  "page13",
+  "page14",
   ...[
     "dashboard",
     "products",
@@ -23,7 +29,7 @@ const pages = [
   ].map((page) => `admin/${page}`),
 ];
 for (const page of pages) {
-  const response = await fetch(`http://localhost:5500/${page}.html`);
+  const response = await fetch(`${clientBase}/${page}.html`);
   if (
     response.status !== 200 ||
     !response.headers.get("content-type")?.startsWith("text/html")
@@ -36,16 +42,19 @@ for (const pathname of [
   "/.env",
   "/docs/reference/",
 ]) {
-  const response = await fetch(`http://localhost:5500${pathname}`);
+  const response = await fetch(`${clientBase}${pathname}`);
   if (response.status !== 404) throw new Error(`Expected 404 for ${pathname}`);
 }
-const health = await fetch("http://localhost:3000/api/health");
-if (health.status !== 200 || (await health.json()).data.milestone !== 1)
+const health = await fetch(`${apiBase}/health`);
+if (
+  health.status !== 200 ||
+  (await health.json()).data.service !== "rsu-academic-marketplace"
+)
   throw new Error("API health failed.");
-const rejected = await fetch("http://localhost:3000/api/health", {
+const rejected = await fetch(`${apiBase}/health`, {
   headers: { Origin: "https://unapproved.example" },
 });
 if (rejected.status !== 403) throw new Error("CORS boundary failed.");
 console.log(
-  "19 pages served; nested 404/private path checks, live API health and CORS rejection passed.",
+  `${pages.length} pages served; nested 404/private path checks, live API health and CORS rejection passed.`,
 );

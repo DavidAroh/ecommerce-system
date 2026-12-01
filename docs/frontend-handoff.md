@@ -1,3 +1,5 @@
+> 30 November 2026: the user expanded the scope to finish the backend. The earlier teammate split/catalogue-only limits below are historical. Start with the [beginner integration guide](frontend-backend-guide.md) and [current API contract](backend-api.md); frontend preview data is still not connected.
+
 > Subsequent backend update: public catalogue GET endpoints are now implemented against the existing academic migration draft. See [backend-catalog-handoff.md](backend-catalog-handoff.md) for the contract and teammate split. This frontend handoff otherwise records the earlier preview delivery; fixtures are not yet connected to the API.
 
 # Frontend team handoff: RSU redesign
@@ -6,25 +8,25 @@ The update is limited to the **19 HTML pages already in the repository**, follow
 
 ## Existing page map
 
-| Existing URL | Updated purpose / reference |
-| --- | --- |
-| `index.html` | RSU home: search hero, departments, journey, featured academic books, lecturer section, FAQs |
-| `products.html` | Stitch browse catalogue, using existing URL |
-| `product.html?id=…` | Stitch book detail, using existing URL; default sample is Applied Fluid Mechanics |
-| `cart.html` | Seller-grouped academic cart and summary |
-| `checkout.html` | Contact, collection concept, payment-pending and order review |
-| `order-confirmation.html` | Sample reference, payment-not-started state and book manifest |
-| `order-detail.html` | Existing order route with separate payment/fulfilment states and progress |
-| `login.html`, `register.html`, `forgot-password.html` | Academic account form layouts; no authentication requests |
-| `account.html` | Student overview, orders, profile and saved-book sections |
-| `404.html` | Academic marketplace recovery links |
-| `admin/dashboard.html` | Marketplace overview and pending operating decisions |
-| `admin/products.html` | Book/course listing table; local sample search and filters |
-| `admin/categories.html` | Department collections and course taxonomy |
-| `admin/orders.html` | Sample book order oversight |
-| `admin/users.html` | Fictional student profiles and seller requests, no access grants |
-| `admin/coupons.html` | Existing route retained with explicit unconfigured state |
-| `admin/reports.html` | Fixture-derived catalogue counts, no invented live revenue |
+| Existing URL                                          | Updated purpose / reference                                                                  |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `index.html`                                          | RSU home: search hero, departments, journey, featured academic books, lecturer section, FAQs |
+| `products.html`                                       | Stitch browse catalogue, using existing URL                                                  |
+| `product.html?id=…`                                   | Stitch book detail, using existing URL; default sample is Applied Fluid Mechanics            |
+| `cart.html`                                           | Seller-grouped academic cart and summary                                                     |
+| `checkout.html`                                       | Contact, collection concept, payment-pending and order review                                |
+| `order-confirmation.html`                             | Sample reference, payment-not-started state and book manifest                                |
+| `order-detail.html`                                   | Existing order route with separate payment/fulfilment states and progress                    |
+| `login.html`, `register.html`, `forgot-password.html` | Academic account form layouts; no authentication requests                                    |
+| `account.html`                                        | Student overview, orders, profile and saved-book sections                                    |
+| `404.html`                                            | Academic marketplace recovery links                                                          |
+| `admin/dashboard.html`                                | Marketplace overview and pending operating decisions                                         |
+| `admin/products.html`                                 | Book/course listing table; local sample search and filters                                   |
+| `admin/categories.html`                               | Department collections and course taxonomy                                                   |
+| `admin/orders.html`                                   | Sample book order oversight                                                                  |
+| `admin/users.html`                                    | Fictional student profiles and seller requests, no access grants                             |
+| `admin/coupons.html`                                  | Existing route retained with explicit unconfigured state                                     |
+| `admin/reports.html`                                  | Fixture-derived catalogue counts, no invented live revenue                                   |
 
 ## Shared implementation
 

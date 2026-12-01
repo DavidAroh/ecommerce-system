@@ -8,11 +8,29 @@ import { apiRoutes } from "./routes/index.js";
 import { errorHandler, notFound } from "./middleware/error-handler.js";
 import { HttpError } from "./utils/http-error.js";
 import { createCatalog } from "./services/catalog.js";
+import { createServices } from "./services/context.js";
+import { payments } from "./services/payments.js";
+import { jobs } from "./services/jobs.js";
 
-export function createApp(config = parseConfig(), { catalogDatabase } = {}) {
+export function createApp(config = parseConfig(), dependencies = {}) {
   const app = express();
-  const catalog = createCatalog(config, catalogDatabase);
+  const services = createServices(config, {
+    ...dependencies,
+    database: dependencies.database || dependencies.catalogDatabase,
+  });
+  const catalog = createCatalog(config, {
+    query: (...args) => services.query(...args),
+  });
   app.locals.catalog = catalog;
+  app.locals.services = services;
+  const payment = payments(services, config);
+  app.locals.payment = payment;
+  app.locals.jobs = jobs(services, config, payment);
+  services.runJobs = () => app.locals.jobs.run();
+  app.locals.close = async () => {
+    await catalog.close();
+    await services.close();
+  };
   app.disable("x-powered-by");
   app.set("trust proxy", config.TRUST_PROXY === "1" ? 1 : false);
   app.use((req, res, next) => {
@@ -41,8 +59,8 @@ export function createApp(config = parseConfig(), { catalogDatabase } = {}) {
           ),
         );
       },
-      methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-      allowedHeaders: ["Authorization", "Content-Type"],
+      methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Authorization", "Content-Type", "Idempotency-Key"],
       maxAge: 600,
     }),
   );
@@ -67,12 +85,15 @@ export function createApp(config = parseConfig(), { catalogDatabase } = {}) {
     express.json({
       limit: "100kb",
       verify(req, res, buffer) {
-        if (req.originalUrl.split("?")[0] === "/api/payments/webhook")
+        if (
+          req.originalUrl.split("?")[0].replace(/\/$/, "") ===
+          "/api/payments/webhook"
+        )
           req.rawBody = Buffer.from(buffer);
       },
     }),
   );
-  app.use("/api", apiRoutes(config, catalog));
+  app.use("/api", apiRoutes(config, catalog, services, payment));
   app.use(notFound);
   app.use(errorHandler);
   return app;

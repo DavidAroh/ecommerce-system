@@ -1,125 +1,126 @@
 # RSU Academic Book Marketplace
 
-A group project following the Waterfall methodology. The existing frontend now follows the updated [Stitch design](https://stitch.google.com/projects/9428015375373372035) and the supplied RSU product definition.
+A plain HTML/CSS/JavaScript frontend with an Express, Supabase Auth, PostgreSQL and Supabase Storage backend.
 
-**Current scope: redesign the existing 19 pages only.** New seller, course-representative and hub screens are reserved for the frontend team. The frontend redesign retains the original backend foundation. A subsequent limited backend slice now adds public academic catalogue reads; see [the backend handoff](docs/backend-catalog-handoff.md). The frontend catalogue, cart and checkout operate on clearly marked fictional fixtures; authentication, payments and database-backed commerce are not connected.
+The backend now implements the confirmed student, seller and administrator workflows. The agreed checkout model is **one seller per order**, **Paystack test payments** and **pay-on-collection**, with no escrow, commissions or automatic seller payouts. The existing 19 frontend pages remain a design preview; connecting their sample data/forms to the API is a separate frontend task.
+
+See [the backend API contract](docs/backend-api.md) for endpoints, bodies, states, errors and integration guidance. [Backend verification](docs/verification/backend-completion.md) records what was tested and the external checks still needed.
+
+Frontend teammates should start with the [beginner frontend-to-backend guide](docs/frontend-backend-guide.md). It explains local setup, existing helper gaps, authentication, catalogue reads, cart/checkout integration, seller/admin screens and troubleshooting with copyable examples.
+
+The `zion`, `pages-13-14` and `blessing-cart` contributor work is integrated with corrected routes, assets and shared preview state. The `blessing-cart` cart, checkout and order-confirmation designs are served as `/cart-preview.html`, `/checkout-preview.html` and `/order-confirmation-preview.html`, so the existing cart and checkout routes keep their current behaviour. See the [merge review and verification](docs/verification/contributor-merge.md) for findings, route mapping and repeatable browser checks. Every additional layout remains a design preview: no escrow, payment, notification or handover service is provided.
 
 ## Run locally
 
-Requires Node.js 22.21+ and npm. No frontend framework, build step, or frontend npm dependencies.
-
-From the repository root:
+Requires Node.js 22.21+ and npm.
 
 ```powershell
+npm ci
 npm --prefix server ci
 Copy-Item server/.env.example server/.env
+```
+
+Fill in the server configuration below, then:
+
+```powershell
+npm run db:migrate
 npm start
 ```
 
-In a second terminal:
+Serve the existing frontend in a second terminal:
 
 ```powershell
 npm run serve:client
 ```
 
-Open [the client](http://localhost:5500) and [API health](http://localhost:3000/api/health). The API starts without external credentials and truthfully reports that Supabase has not been configured. Public catalogue endpoints return `503 DATABASE_NOT_CONFIGURED` until the database is configured; they never return the frontend fixtures. The health endpoint is process liveness, not a database connectivity check. It always reports `database_verified: false` at this milestone.
+Frontend: [localhost:5500](http://localhost:5500). API liveness: [localhost:3000/api/health](http://localhost:3000/api/health). Database readiness: [localhost:3000/api/ready](http://localhost:3000/api/ready).
 
-Alternatively serve **the `client/` directory** with any static server, including VS Code Live Server or `npx serve client`. Use the origin printed by that server in `FRONTEND_ORIGIN`, and set `client/js/config.js` to the actual API URL. Do not open the HTML with `file://`; browser ES modules require HTTP(S). The included development server binds only to loopback, exposes only `client/`, and does not serve secrets or the original export.
+The API can start without credentials. It reports missing configuration with 503 responses; it never substitutes the frontend fixtures for database data. Health is process liveness, while readiness checks the academic schema. The static server exposes only `client/` and binds to loopback.
 
-`npm run dev` starts the API with Node's file watcher. `CLIENT_PORT=...` changes the preview port; on PowerShell set `$env:CLIENT_PORT = '5501'` before `npm run serve:client`.
+## Service configuration
 
-## Supabase setup
+Keep every secret in `server/.env`; never copy server credentials into `client/`.
 
-Use a dedicated development Supabase project. In `server/.env`, set:
+| Setting                        | Purpose                                                                           |
+| ------------------------------ | --------------------------------------------------------------------------------- |
+| `SUPABASE_URL`                 | Supabase project HTTPS URL                                                        |
+| `SUPABASE_SERVICE_ROLE_KEY`    | Server-only Auth/Storage administration                                           |
+| `SUPABASE_PUBLISHABLE_KEY`     | Supabase public Auth key; `SUPABASE_ANON_KEY` is a legacy alias                   |
+| `DATABASE_URL`                 | PostgreSQL direct or session-pooler server connection                             |
+| `DATABASE_SSL`                 | `true` for Supabase and production; local development Postgres can use `false`    |
+| `DATABASE_SSL_CA_PATH`         | Optional database CA certificate path; verification stays enabled                 |
+| `FRONTEND_ORIGIN`              | Exact browser origin, default `http://localhost:5500`                             |
+| `PAYSTACK_ENABLED`             | Enables test checkout; default `false`                                            |
+| `PAYSTACK_SECRET_KEY`          | Only `sk_test_…` keys are accepted                                                |
+| `PAYSTACK_WEBHOOK_SECRET`      | Current `whsec_…` webhook signing secret; optional previous key supports rotation |
+| `PAY_ON_COLLECTION_ENABLED`    | Default `true`; collection payment is explicitly recorded by the seller/admin     |
+| `ORDER_REQUESTS_ENABLED`       | Enables ordering; default `true`                                                  |
+| `CHECKOUT_EXPIRY_MINUTES`      | Stock reservation lifetime, default 30, allowed 5–60                              |
+| `CAMPUS_PICKUP_ENABLED`        | Default `false`; enable only for confirmed operating arrangements                 |
+| `JOBS_ENABLED`                 | Runs queue and expiration jobs every 15 seconds; default `true`                   |
+| `EMAIL_ENABLED`                | Enables Resend receipts/status notices; default `false`                           |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Verified Resend sending configuration                                             |
 
-| Variable | Purpose |
-| --- | --- |
-| `SUPABASE_URL` | HTTPS project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only service-role key |
-| `DATABASE_URL` | Postgres direct connection or session-pooler connection for migrations/seed |
-| `DATABASE_SSL` | `true` for Supabase; `false` is only for a local development database |
-| `DATABASE_SSL_CA_PATH` | Optional absolute path to the database CA certificate if the host needs it |
-| `FRONTEND_ORIGIN` | Exact allowed browser origin, default `http://localhost:5500` |
-| `HOST`, `PORT` | API bind address and port, default `127.0.0.1:3000` |
-| `TRUST_PROXY` | `0` by default; `1` only behind one trusted reverse proxy |
+Enable email confirmation and configure SMTP and allowed redirects in Supabase Auth. Allow the frontend login and password recovery URLs. Supabase sends verification/recovery messages; Resend sends transactional order/status messages. Passwords are managed by Supabase Auth, never stored in profile tables.
 
-Remove SSL query parameters from `DATABASE_URL`; configure TLS through the separate variables above. Certificate verification stays enabled. Use the Supabase session pooler on networks that cannot reach the direct IPv6 connection. Never use the transaction pooler for the migration runner's session-oriented work.
+Use a dedicated **test** Paystack integration. Configure its webhook URL as `https://YOUR_API/api/payments/webhook`. Current timestamped signing is supported; without a configured signing secret the legacy `x-paystack-signature` is checked using the test secret key. The provider response must confirm the expected reference, test domain, currency and exact amount before an online order is created.
 
-Apply the migration:
+Do not place SSL parameters such as `sslmode` in `DATABASE_URL`; use the dedicated TLS settings. The migration runner requires an owner-capable connection and a direct/session pooler, not a transaction pooler. Production requires HTTPS and TLS. Set `TRUST_PROXY=1` only behind one trusted reverse proxy.
 
-```powershell
-npm run db:migrate
-```
+## Database and development fixtures
 
-The runner applies pending files in order inside a transaction, records checksums, rejects changes to applied migrations, and serializes concurrent migration runs with an advisory lock. It requires the Supabase database owner connection, because the migration installs an Auth trigger and creates a Storage bucket. It does not reset an existing database.
+Four additive migrations create the original tables, academic taxonomy/roles, marketplace workflows and payment reservations. The runner records checksums, applies pending files transactionally and serializes migration runs. **Do not edit already-applied migrations.** Migrations `001` and `002` were preserved byte-for-byte in this implementation.
 
-The initial migration contains all 13 original business tables (including wishlist), constraints, foreign keys, indexes, RLS, an Auth-to-profile/cart trigger, and the public-read `product-images` Storage bucket (5 MB; JPEG, PNG, WebP). Writes are denied to `anon`/`authenticated` at the table privilege layer. All writes must use validated server endpoints. RLS additionally limits permitted reads to the caller's own data or active admins. The service role bypasses RLS, so later controllers must enforce ownership and role checks on every service-role operation. JWT and backend role middleware are milestone 2; they are not present yet. See the [Supabase RLS documentation](https://supabase.com/docs/guides/database/postgres/row-level-security).
-
-### Development seed
-
-The existing seed is an **archival boutique fixture set** for backend foundation tests. It has not been rewritten to academic inventory or applied to a live database in this redesign. Do not treat it as the new marketplace catalogue.
-
-Set `NODE_ENV=development`, `SEED_ENABLED=true`, and a **new development-only `SEED_PASSWORD` of at least 16 characters** in `server/.env`, then run:
+For sample inventory, set `NODE_ENV=development`, `SEED_ENABLED=true`, and your own `SEED_PASSWORD` of at least 16 characters, then:
 
 ```powershell
 npm run db:seed
 ```
 
-Creates:
+This creates explicitly fictional fixture identities:
 
-- `admin@atelier.example.test` (admin).
-- `customer.one@atelier.example.test` and `customer.two@atelier.example.test` (customers).
-- Six categories, 30 sample products, two addresses, three sample orders/items/payments and one `ATELIER10` coupon.
+- `admin@rsu.example.test`
+- `seller.one@rsu.example.test`, `seller.two@rsu.example.test`
+- `student.one@rsu.example.test`, `student.two@rsu.example.test`
 
-These identities are email-confirmed fixtures created through Supabase Admin Auth. Password hashing belongs to Supabase Auth; the app never writes passwords into profile tables. They cannot receive real email. The seed refuses to adopt an existing non-fixture identity at the same email and never prints the password. The same password applies to the three new fixture identities. Changing it later does not reset existing identities. All fixture names, prices and orders are development data.
+It also creates six academic collections, 11 sample books, course references and two fictional seller collection options. There are no official campus hubs, real lecturer approvals, live payments or seeded transaction histories. The reserved `.test` identities cannot receive real confirmation mail. Use controlled real test accounts for external email/gateway checks.
 
-Catalog/order inserts run in one database transaction and can be rerun without duplicating orders or deducting stock twice. Supabase Auth creation happens before that transaction and cannot be rolled back by Postgres; a failed seed retains those marked fixture identities for a safe retry. Set `SEED_ENABLED=false` after seeding. Production mode refuses seed execution.
+The seed refuses non-fixture Auth identities, runs catalogue writes in a transaction and preserves consumed stock when repeated. The earlier boutique seed data module remains only for regression tests. Disable seeding after use; production refuses seed execution. Bootstrap a real administrator through trusted project administration, never by passing `role` in a signup request.
 
-**This session did not apply migrations or seed to a live Supabase project because no credentials were supplied.** An isolated PostgreSQL test executed the migration and seed and verified constraints and RLS. The real Auth HTTP API and Supabase Storage service still need a live-project smoke test.
+## Workflows
 
-## Frontend and design reference
+- Verified accounts, registration, login, refresh, logout, password recovery/change, profile and private addresses.
+- Seller applications with administrator decisions; own book CRUD, image upload, publication moderation, fulfilment settings and seller dashboard.
+- Public department/course/book/seller discovery, persistent cart, wishlist and verified-purchase reviews.
+- Atomic, idempotent checkout with immutable order snapshots, stock reservation, status history, collection confirmation, cancellation and stock restoration.
+- Test payment verification, signed webhook inbox, full administrator-approved test refunds and explicit cash-refund records.
+- Private notifications, retryable receipt emails, issue reporting/resolution, moderation, user deactivation, reports, audit history and background job management.
 
-The redesign updates the existing URLs, without adding HTML pages. `products.html` maps to Stitch's browse screen, `product.html` to its book detail screen, and `order-detail.html` carries the order progress layout. Account/auth/admin pages follow the RSU product structure and shared visual system where no new Stitch counterpart exists.
+Published stock edits require the latest `expected_revision` to prevent stale forms overwriting checkout inventory changes. Modifying published content returns it to draft for review. Administrative mutations are audited.
 
-- `client/css/base.css`, `layout.css`, `components.css`, `pages.css`, `admin.css`: navy/teal tokens, Inter, responsive layouts and shared components.
-- `client/js/ui.js`: header, footer, mobile navigation, inline SVG icons, focus-friendly controls, messages and escaping.
-- `catalog-data.js`: fictional academic books, departments and metadata. Replace fixtures with API responses when implementing live catalogue services.
-- `book-components.js`: shared book cards, seller rows, quantity controls and totals.
-- `preview-state.js`: browser-only sample cart and temporary order summary. Contact details and passwords are never persisted or sent by preview forms.
-- Existing per-page JavaScript files own catalogue filtering, book tabs/gallery, preview cart and form behaviour.
-- `api.js`, `auth.js`, `cart.js`: retained transport/session primitives; the redesign does not introduce backend endpoints or grant roles.
-- `client/assets/books/sources.json`: provenance for locally saved new Stitch book images. Original boutique references remain archival in `docs/reference/`.
+Course-representative group-buy concepts, live payment processing, courier/GPS tracking, commissions, coupon funding rules, escrow and seller payouts remain outside the confirmed release scope. No routes pretend these services are operational.
 
-See [the frontend handoff](docs/frontend-handoff.md) for route mappings, integration boundaries and deferred screens. See [the design specification](docs/design.md) for visual tokens and source decisions.
+## Jobs and testing
 
-
-## Verification
+The API runs background work when configured. An external scheduler can instead disable `JOBS_ENABLED` and invoke:
 
 ```powershell
-npm run check
-npm test
+npm run jobs
 ```
 
-The checks cover JavaScript syntax, client asset links, headings, forbidden frontend runtime/secret fields, API liveness, input rejection, CORS, HTTPS configuration, complete schema execution, fixture counts, seed/migration idempotency, monetary/stock/ownership constraints, customer read isolation and role-escalation denial. Schema tests use in-memory PostgreSQL via PGlite and small test-only Auth/Storage bootstrap tables, not a fake in-memory application backend.
+Queues use database leases, bounded retries and stable provider idempotency keys. Administrators can inspect failed work and explicitly retry it. A verified payment arriving after stock was released is flagged for refund review; it is never turned into an unfulfillable successful order.
 
-The required cart-total, coupon-service, status-transition and checkout-transaction test suites belong to milestones 4 and 5, when those implementations exist. The milestone 1 constraint tests do **not** claim to verify the future checkout transaction.
+```powershell
+npm run format:check
+npm run check
+npm test
+node scripts/smoke.js
+```
 
-## Backend foundation roadmap
+The smoke script expects both local servers. Tests use actual PostgreSQL SQL in isolated PGlite databases, with test-only Supabase/Paystack/Resend transports. No external credentials are needed. PGlite serializes test transactions; a real multi-connection Postgres and provider sandbox smoke test is still required before deployment.
 
-The original milestone 1 Express/Supabase foundation is retained. Public `GET /api/departments`, `/api/courses`, `/api/books` and `/api/books/:id` now provide academic catalogue discovery against the existing academic migration draft. Authentication, JWT/role enforcement, server cart, transactional checkout, payment verification, seller workflows, private order history, moderation, reports and notifications still require implementation. The agreed teammate split reserves authentication, orders and payments for them.
+Formatting: `npm run format`. Prettier is a development tool only; there is no frontend build step. Historical migrations, dependencies, generated assets and imported Stitch references are excluded from formatting. Internal audits remain excluded from Git.
 
-The frontend redesign does not claim those services are complete, and its fixtures have not yet been replaced with the catalogue API. Its local catalogue search, sample cart totals and session summary are preview interactions. See [the current handoff](docs/frontend-handoff.md) and [RSU redesign verification](docs/verification/rsu-redesign.md). The earlier [milestone 1 verification](docs/verification/milestone-1.md) and [traceability](docs/traceability.md) remain historical backend evidence.
+## References
 
-## Current assumptions and boundaries
-
-1. The user authorized updates to the existing 19 frontend pages only. New role-specific pages are left for the team.
-2. The new RSU Stitch design and product definition supersede the previous boutique frontend identity. Inter, navy, teal and academic metadata now define the UI.
-3. All visible books, prices, stock, identities and order examples are fictional and marked as samples. Image provenance is included locally.
-4. NGN is the display currency. Existing server money constraints remain intact. The older seed's tax/shipping values are archival development assumptions, not confirmed marketplace pricing rules.
-5. Seller verification, multi-seller order splitting, payment/settlement, fees, pickup locations/hours, cancellation/refund and material eligibility remain product decisions.
-6. The frontend redesign introduced no permissions, database writes, transactions, emails or live logins. The subsequent backend slice adds only public catalogue GET endpoints. The academic migration is included as a shared schema prerequisite; unfinished auth drafts remain local. No live database was migrated or seeded.
-7. No live performance target or full cross-browser compatibility claim is made. Responsive checks cover the widths recorded in the verification notes.
-
-## Team
-
-_To be added._
+The frontend follows the supplied [Stitch project](https://stitch.google.com/projects/9428015375373372035) and RSU product definition. See [design decisions](docs/design.md), [frontend handoff](docs/frontend-handoff.md), and [historical catalogue handoff](docs/backend-catalog-handoff.md).

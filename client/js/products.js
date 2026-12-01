@@ -1,130 +1,328 @@
-import { initMarketplace } from "./marketplace.js";
-import { departments, filterBooks } from "./catalog-data.js";
-import { bookCard } from "./book-components.js";
-import { escapeHTML as e, icon } from "./ui.js";
-initMarketplace();
-const form = document.querySelector("[data-catalog-form]");
-const grid = document.querySelector("[data-catalog-grid]");
-const heading = document.querySelector("[data-results-heading]");
-const pagination = document.querySelector("[data-pagination]");
+import { books, departments } from "./catalog-data.js";
+import { escapeHTML as e, money } from "./ui.js";
+import { addPreviewBook, initContributorUI } from "./contributor-ui.js";
+
+initContributorUI();
+const search = document.querySelector(".q-box input");
+const price = document.querySelector("#max-price");
+const sort = document.querySelector(".sort select");
+const results = document.querySelector("#results");
+const grid = results.querySelector('[data-panel="results"]');
+const pager = document.querySelector(".pager");
+const fields = document.querySelectorAll(".filters fieldset.f-group");
+const url = new URLSearchParams(location.search);
+let page = Math.max(1, Math.floor(Number(url.get("page")) || 1));
 const pageSize = 6;
-let page = 1;
-const department = form.elements.department;
-department.innerHTML =
-  '<option value="">All departments</option>' +
+
+fields[0].innerHTML =
+  "<legend>Academic departments</legend>" +
   departments
-    .map((item) => `<option value="${item.id}">${e(item.name)}</option>`)
+    .map(
+      (d) =>
+        '<label class="check"><input type="checkbox" name="department" value="' +
+        e(d.id) +
+        '"><span>' +
+        e(d.name) +
+        "</span><em>" +
+        books.filter((b) => b.department === d.id).length +
+        "</em></label>",
+    )
     .join("");
-function loadURL() {
-  const params = new URLSearchParams(location.search);
-  for (const name of ["search", "department", "level", "format", "sort"])
-    form.elements[name].value =
-      params.get(name) || (name === "sort" ? "relevance" : "");
-  form.elements.maxPrice.value = Math.max(
-    1000,
-    Math.min(25000, Number(params.get("maxPrice")) || 25000),
+fields[2].innerHTML =
+  "<legend>Format &amp; Condition</legend>" +
+  ["Paperback", "Hardcover", "Spiral Bound"]
+    .map(
+      (format) =>
+        '<label class="check"><input type="checkbox" name="format" value="' +
+        format +
+        '"><span>' +
+        format +
+        "</span></label>",
+    )
+    .join("") +
+  '<div class="cond-chips">' +
+  ["New", "Like New", "Very Good", "Good", "Fair"]
+    .map(
+      (condition) =>
+        '<button type="button" aria-pressed="false">' + condition + "</button>",
+    )
+    .join("") +
+  "</div>";
+fields[3].innerHTML =
+  "<legend>Collection</legend><p>Locations and operating arrangements are unconfigured. Choose a seller option only when connecting real checkout.</p>";
+const verified = document.querySelector(".verified-toggle");
+verified.querySelector("input").checked = false;
+verified.querySelector("input").disabled = true;
+verified.querySelector("span").innerHTML =
+  "<b>Sample seller profiles</b>Verification is not connected";
+sort.replaceChildren(
+  ...[
+    ["newest", "Catalogue order"],
+    ["price_asc", "Price: Low to High"],
+    ["price_desc", "Price: High to Low"],
+    ["title", "Title A–Z"],
+  ].map(([value, label]) => new Option(label, value)),
+);
+sort.value = url.get("sort") || "newest";
+if (!sort.value) sort.value = "newest";
+search.value = url.get("search") || "";
+price.value = Math.min(
+  Number(price.max),
+  Math.max(Number(price.min), Number(url.get("maxPrice")) || Number(price.max)),
+);
+for (const input of document.querySelectorAll(
+  '.filters input[type="checkbox"]',
+)) {
+  input.checked = url.getAll(input.name).includes(input.value);
+}
+for (const button of document.querySelectorAll(
+  ".levels button, .cond-chips button",
+)) {
+  const selected = button.closest(".levels")
+    ? (url.get("level") || "")
+        .split(",")
+        .includes(button.textContent.match(/\d+/)?.[0])
+    : url.getAll("condition").includes(button.textContent);
+  button.setAttribute("aria-pressed", String(selected));
+}
+
+function selected(name) {
+  return [
+    ...document.querySelectorAll('.filters input[name="' + name + '"]:checked'),
+  ].map((node) => node.value);
+}
+function pressed(selector) {
+  return [
+    ...document.querySelectorAll(selector + ' button[aria-pressed="true"]'),
+  ].map((node) => node.textContent);
+}
+function showState(state) {
+  results.dataset.state = state;
+  results
+    .querySelectorAll("[data-panel]")
+    .forEach((panel) => (panel.hidden = panel.dataset.panel !== state));
+  pager.hidden = state !== "results";
+  document.querySelectorAll(".segmented button").forEach((button) => {
+    const active = button.dataset.state === state;
+    button.classList.toggle("on", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+function bookCard(book) {
+  const target = "product.html?id=" + encodeURIComponent(book.id);
+  return (
+    '<article class="book"><a class="cover" href="' +
+    target +
+    '"><img src="assets/books/' +
+    e(book.image) +
+    '" alt="Sample cover for ' +
+    e(book.title) +
+    '" loading="lazy" width="480" height="560"><span class="code">' +
+    e(book.course) +
+    '</span><span class="cond">' +
+    e(book.condition) +
+    '</span></a><p class="cat">' +
+    e(departments.find((d) => d.id === book.department)?.name || "") +
+    '</p><h3><a href="' +
+    target +
+    '">' +
+    e(book.title) +
+    ' (Sample)</a></h3><p class="by">By ' +
+    e(book.author) +
+    " · " +
+    e(book.edition) +
+    '</p><p class="tags"><span class="fmt">' +
+    e(book.format) +
+    "</span> · " +
+    book.level +
+    ' Level</p><div class="hub"><span>' +
+    book.stock +
+    ' sample copies</span><b>Collection unconfigured</b></div><div class="seller"><span class="nm">' +
+    e(book.seller) +
+    '</span><span class="role">Sample profile</span></div><div class="buy"><div><small>SAMPLE PRICE</small><strong>' +
+    money(book.price) +
+    '</strong></div><button type="button" class="btn-req" data-book-id="' +
+    e(book.id) +
+    '">Request</button></div></article>'
   );
-  form
-    .querySelectorAll("[name=condition]")
-    .forEach(
-      (input) =>
-        (input.checked = params.getAll("condition").includes(input.value)),
+}
+function render(sync = true) {
+  const query = search.value.trim().toLowerCase();
+  const deps = selected("department");
+  const formats = selected("format");
+  const conditions = pressed(".cond-chips");
+  const levels = pressed(".levels").map((label) =>
+    Number(label.match(/\d+/)?.[0]),
+  );
+  const matches = books.filter((book) => {
+    const text = [
+      book.title,
+      book.author,
+      book.course,
+      book.seller,
+      book.edition,
+    ]
+      .join(" ")
+      .toLowerCase();
+    const codeMatch = book.course
+      .replace(/\s/g, "")
+      .toLowerCase()
+      .includes(query.replace(/\s/g, ""));
+    return (
+      (!query || text.includes(query) || codeMatch) &&
+      book.price <= Number(price.value) &&
+      (!deps.length || deps.includes(book.department)) &&
+      (!formats.length || formats.includes(book.format)) &&
+      (!conditions.length || conditions.includes(book.condition)) &&
+      (!levels.length || levels.includes(book.level))
     );
-  page = Math.max(1, Math.floor(Number(params.get("page"))) || 1);
-}
-function values() {
-  const data = new FormData(form);
-  return {
-    search: String(data.get("search") || ""),
-    department: String(data.get("department") || ""),
-    level: String(data.get("level") || ""),
-    format: String(data.get("format") || ""),
-    condition: data.getAll("condition"),
-    maxPrice: Number(data.get("maxPrice")),
-    sort: String(data.get("sort") || "relevance"),
-  };
-}
-function render(sync = false) {
-  const filters = values();
-  const result = filterBooks(filters);
-  const pages = Math.max(1, Math.ceil(result.length / pageSize));
-  page = Math.min(page, pages);
-  const current = result.slice((page - 1) * pageSize, page * pageSize);
-  document.querySelector("[data-price-label]").textContent =
-    new Intl.NumberFormat("en-NG", {
-      style: "currency",
-      currency: "NGN",
-      maximumFractionDigits: 0,
-    }).format(filters.maxPrice);
-  heading.textContent = `${result.length} sample learning material${result.length === 1 ? "" : "s"}${filters.department ? ` in ${departments.find((d) => d.id === filters.department)?.name || "selected department"}` : ""}`;
-  grid.innerHTML = current.length
-    ? current.map(bookCard).join("")
-    : `<div class="empty-state" style="grid-column:1/-1">${icon("book")}<h2>No academic materials found</h2><p>Try another course code or broaden the department, price, or condition filters. Some departments have no sample listings yet.</p><button class="btn btn--secondary" data-reset>Reset all filters</button></div>`;
-  document.querySelector("[data-active-filters]").innerHTML = [
-    filters.search && `Search: ${filters.search}`,
-    filters.department &&
-      departments.find((d) => d.id === filters.department)?.name,
-    filters.level && `${filters.level} Level`,
-    filters.format,
-    ...filters.condition,
-  ]
-    .filter(Boolean)
-    .map((label) => `<span class="filter-chip">${e(label)}</span>`)
+  });
+  if (sort.value === "price_asc") matches.sort((a, b) => a.price - b.price);
+  if (sort.value === "price_desc") matches.sort((a, b) => b.price - a.price);
+  if (sort.value === "title")
+    matches.sort((a, b) => a.title.localeCompare(b.title));
+  const pages = Math.ceil(matches.length / pageSize);
+  page = Math.max(1, Math.min(page, pages || 1));
+  grid.innerHTML = matches
+    .slice((page - 1) * pageSize, page * pageSize)
+    .map(bookCard)
     .join("");
-  pagination.innerHTML = `<span>Showing ${result.length ? (page - 1) * pageSize + 1 : 0}–${Math.min(page * pageSize, result.length)} of ${result.length} sample materials</span><div class="page-buttons"><button type="button" data-page="${page - 1}" ${page === 1 ? "disabled" : ""} aria-label="Previous page">←</button>${Array.from({ length: pages }, (_, i) => `<button type="button" data-page="${i + 1}" ${page === i + 1 ? 'aria-current="page"' : ""} aria-label="Page ${i + 1}">${i + 1}</button>`).join("")}<button type="button" data-page="${page + 1}" ${page === pages ? "disabled" : ""} aria-label="Next page">→</button></div>`;
+  const heading = document.querySelector(".showing");
+  heading.textContent = matches.length + " sample learning materials";
+  heading.setAttribute("role", "status");
+  document.querySelector("#price-out").textContent = money(price.value);
+  price.style.setProperty(
+    "--p",
+    ((Number(price.value) - Number(price.min)) /
+      (Number(price.max) - Number(price.min))) *
+      100 +
+      "%",
+  );
+  const active = document.querySelector(".active-chips");
+  active.replaceChildren();
+  const labels = [
+    query && "Search: " + search.value,
+    ...deps.map((id) => departments.find((d) => d.id === id)?.name),
+    ...formats,
+    ...conditions,
+    ...levels.map((level) => level + " Level"),
+  ].filter(Boolean);
+  for (const label of labels) {
+    const li = document.createElement("li");
+    li.textContent = label;
+    active.append(li);
+  }
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "clear-all";
+  clear.textContent = "Clear all";
+  clear.addEventListener("click", reset);
+  const clearItem = document.createElement("li");
+  clearItem.append(clear);
+  active.append(clearItem);
+  pager.querySelector("p").textContent =
+    "Showing " +
+    (matches.length ? (page - 1) * pageSize + 1 : 0) +
+    "–" +
+    Math.min(page * pageSize, matches.length) +
+    " of " +
+    matches.length +
+    " sample materials";
+  const controls = pager.querySelector("ul");
+  controls.replaceChildren();
+  for (const [label, next, disabled] of [
+    ["Previous", page - 1, page === 1],
+    ...Array.from({ length: pages }, (_, i) => [String(i + 1), i + 1, false]),
+    ["Next", page + 1, page >= pages],
+  ]) {
+    const li = document.createElement("li"),
+      button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.disabled = disabled;
+    if (String(next) === label && next === page)
+      button.setAttribute("aria-current", "page");
+    button.addEventListener("click", () => {
+      page = next;
+      render();
+    });
+    li.append(button);
+    controls.append(li);
+  }
   if (sync) {
     const params = new URLSearchParams();
-    for (const [name, value] of new FormData(form))
-      if (
-        value &&
-        !(name === "maxPrice" && value === "25000") &&
-        !(name === "sort" && value === "relevance")
-      )
-        params.append(name, value);
-    if (page > 1) params.set("page", page);
-    history.replaceState(
-      null,
-      "",
-      `${location.pathname}${params.size ? "?" + params : ""}`,
-    );
+    if (query) params.set("search", search.value.trim());
+    for (const value of deps) params.append("department", value);
+    for (const value of formats) params.append("format", value);
+    for (const value of conditions) params.append("condition", value);
+    if (levels.length) params.set("level", levels.join(","));
+    params.set("sort", sort.value);
+    params.set("maxPrice", price.value);
+    params.set("page", String(page));
+    history.replaceState(null, "", location.pathname + "?" + params);
   }
+  showState(matches.length ? "results" : "empty");
 }
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+function reset() {
+  search.value = "";
+  price.value = price.max;
+  sort.value = "newest";
   page = 1;
-  render(true);
-});
-form.addEventListener("change", () => {
+  document
+    .querySelectorAll('.filters input[type="checkbox"]')
+    .forEach((input) => (input.checked = false));
+  document
+    .querySelectorAll(".levels button,.cond-chips button")
+    .forEach((button) => button.setAttribute("aria-pressed", "false"));
+  render();
+}
+search.addEventListener("input", () => {
   page = 1;
-  render(true);
-});
-form.elements.maxPrice.addEventListener("input", () => {
-  page = 1;
-  render(true);
-});
-document.addEventListener("click", (event) => {
-  if (event.target.closest("[data-reset]")) {
-    form.reset();
-    form.elements.maxPrice.value = 25000;
-    page = 1;
-    render(true);
-  }
-  const button = event.target.closest("[data-page]");
-  if (button) {
-    page = Number(button.dataset.page);
-    render(true);
-    heading.focus();
-  }
-});
-const toggle = document.querySelector("[data-filter-toggle]");
-toggle.addEventListener("click", () => {
-  const panel = document.querySelector("[data-filters]");
-  const open = panel.classList.toggle("is-open");
-  toggle.setAttribute("aria-expanded", String(open));
-});
-window.addEventListener("popstate", () => {
-  loadURL();
   render();
 });
-loadURL();
-render();
+document.querySelector(".q-clear").addEventListener("click", () => {
+  search.value = "";
+  page = 1;
+  render();
+  search.focus();
+});
+sort.addEventListener("change", () => {
+  page = 1;
+  render();
+});
+price.addEventListener("input", () => {
+  page = 1;
+  render();
+});
+document.querySelectorAll('.filters input[type="checkbox"]').forEach((input) =>
+  input.addEventListener("change", () => {
+    page = 1;
+    render();
+  }),
+);
+document
+  .querySelectorAll(".levels button,.cond-chips button")
+  .forEach((button) =>
+    button.addEventListener("click", () => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.getAttribute("aria-pressed") !== "true"),
+      );
+      page = 1;
+      render();
+    }),
+  );
+document.querySelector(".reset").addEventListener("click", reset);
+document
+  .querySelector('[data-panel="empty"] button')
+  .addEventListener("click", reset);
+document
+  .querySelectorAll(".segmented button")
+  .forEach((button) =>
+    button.addEventListener("click", () => showState(button.dataset.state)),
+  );
+grid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-book-id]");
+  if (button) addPreviewBook(button.dataset.bookId);
+});
+render(false);

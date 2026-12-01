@@ -10,6 +10,7 @@
     "dev": "npm --prefix server run dev",
     "serve:client": "node scripts/serve-client.js",
     "test": "npm --prefix server test",
+    "jobs": "npm --prefix server run jobs",
     "check": "node scripts/check.js",
     "format": "prettier --write \"**/*.{js,css,html,json}\"",
     "format:check": "prettier --check \"**/*.{js,css,html,json}\"",

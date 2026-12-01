@@ -9,6 +9,7 @@
     "start": "node --env-file-if-exists=.env index.js",
     "dev": "node --env-file-if-exists=.env --watch index.js",
     "test": "vitest run",
+    "jobs": "node --env-file-if-exists=.env jobs.js",
     "db:migrate": "node --env-file-if-exists=.env db/migrate.js",
     "db:seed": "node --env-file-if-exists=.env db/seed/index.js"
   },

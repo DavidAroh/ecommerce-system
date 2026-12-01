@@ -1,3 +1,5 @@
+> 30 November 2026: the user expanded the scope to finish the backend. The earlier teammate split/catalogue-only limits below are historical. See [the current API contract](backend-api.md) for the implemented workflows; frontend preview data is still not connected.
+
 # Backend handoff: public academic catalogue
 
 Implemented on 26 November 2026 as a deliberately limited backend slice. The agreed split leaves **authentication, orders and payments** to the teammate. This work adds public discovery reads only; it does not connect the frontend preview, create seller workflows, accept orders or move money.

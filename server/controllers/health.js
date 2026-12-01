@@ -3,7 +3,9 @@ export function health(config) {
     res.json({
       data: {
         status: "ok",
-        milestone: 1,
+        service: "rsu-academic-marketplace",
+        api_version: "1",
+        database_configured: Boolean(config.DATABASE_URL),
         supabase_configured: Boolean(
           config.SUPABASE_URL && config.SUPABASE_SERVICE_ROLE_KEY,
         ),
