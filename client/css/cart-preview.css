@@ -1471,11 +1471,7 @@ footer {
   }
 }
 
-@media (max-width: 1050px) {
-  .page {
-    width: 100%;
-  }
-
+@media (max-width: 1300px) {
   .hdr {
     height: auto;
     min-height: 90px;
@@ -1506,6 +1502,12 @@ footer {
 
   .avatar {
     margin-left: 5px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .page {
+    width: 100%;
   }
 
   .grid {
