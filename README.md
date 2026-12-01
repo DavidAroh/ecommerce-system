@@ -8,7 +8,7 @@ See [the backend API contract](docs/backend-api.md) for endpoints, bodies, state
 
 Frontend teammates should start with the [beginner frontend-to-backend guide](docs/frontend-backend-guide.md). It explains local setup, existing helper gaps, authentication, catalogue reads, cart/checkout integration, seller/admin screens and troubleshooting with copyable examples.
 
-The `zion` and `pages-13-14` contributor work is integrated locally with corrected routes, assets and shared preview state. See the [merge review and verification](docs/verification/contributor-merge.md) for findings, route mapping and repeatable browser checks. The additional layouts remain design previews.
+The `zion`, `pages-13-14` and `blessing-cart` contributor work is integrated with corrected routes, assets and shared preview state. The `blessing-cart` cart, checkout and order-confirmation designs are served as `/cart-preview.html`, `/checkout-preview.html` and `/order-confirmation-preview.html`, so the existing cart and checkout routes keep their current behaviour. See the [merge review and verification](docs/verification/contributor-merge.md) for findings, route mapping and repeatable browser checks. Every additional layout remains a design preview: no escrow, payment, notification or handover service is provided.
 
 ## Run locally
 

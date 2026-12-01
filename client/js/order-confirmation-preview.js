@@ -292,10 +292,10 @@
     }
 
     if (state === "verifying") {
-      h1.textContent = "Transfer Submitted — Verifying Payment";
+      h1.textContent = "Demo: Transfer Marked — Simulating Verification";
       heroP.textContent =
-        "Campus clearing is matching your transfer to the escrow account. This usually takes 5–15 minutes.";
-      setPill(pillA, "VERIFYING");
+        "This preview only records that you clicked the button. No payment was requested or checked, and no campus clearing is running.";
+      setPill(pillA, "DEMO — VERIFYING");
       setStep(steps[0], "done", CHECK);
       setStep(
         steps[1],
@@ -304,9 +304,9 @@
         "Verifying…",
         "Escrow reconciliation ongoing",
       );
-      setBtn("Verifying transfer…", true);
+      setBtn("Demo: verifying…", true);
       actNote.lastChild.textContent =
-        "Please keep this page open while we verify your payment";
+        "No transfer is verified; this page only simulates the next step";
       clearTimeout(verifyTimer);
       var started =
         store.verifyStart ||
@@ -322,22 +322,16 @@
 
     if (state === "confirmed") {
       clearInterval(tickId);
-      h1.textContent = "Payment Confirmed — Awaiting Hub Dispatch";
+      h1.textContent = "Demo: Simulated Payment Confirmation";
       heroP.textContent =
-        "Your lecturers have been notified to deposit your copies at their collection hubs.";
-      setPill(pillA, "PAYMENT CONFIRMED");
+        "Nothing was paid, no transfer was verified and no lecturer was notified. The handover tokens below are fictional preview values.";
+      setPill(pillA, "DEMO — SIMULATED");
       setStep(steps[0], "done", CHECK);
-      setStep(
-        steps[1],
-        "done",
-        CHECK,
-        "Verified",
-        "Transfer matched to escrow",
-      );
-      setStep(steps[2], "on", REFRESH, "In progress");
-      setBtn("Transfer confirmed", true);
+      setStep(steps[1], "done", CHECK, "Simulated", "No payment was matched");
+      setStep(steps[2], "on", REFRESH, "Not started");
+      setBtn("Demo: transfer recorded", true);
       actNote.lastChild.textContent =
-        "Handover tokens are now active for both collection hubs";
+        "Fictional demo tokens — not valid at any collection hub";
       if (!store.tokens) {
         store.tokens = ["RSU-HT-" + rand(), "RSU-HT-" + rand()];
         save(store);
@@ -347,7 +341,7 @@
         c.title = "Click to copy";
         c.style.cursor = "pointer";
       });
-      toast("Payment confirmed — handover tokens activated");
+      toast("Demo confirmation — no payment was received");
     }
   }
   function rand() {
@@ -433,29 +427,53 @@
   if (sbtn[1])
     sbtn[1].addEventListener("click", function () {
       var lines = [
-        "RSU ACADEMIC BOOK MARKETPLACE — PAYMENT VOUCHER",
+        "RSU ACADEMIC BOOK MARKETPLACE — PAYMENT VOUCHER (DEMO)",
         "================================================",
-        "Escrow reference : " + ORDER_REF,
-        "Recorded         : Today, 14:32 WAT",
-        "Beneficiary      : RSU Academic Escrow (Student Project Account)",
-        "Bank             : Fidelity Bank / RSU Campus Microfinance Escrow",
-        "Account number   : " + ACCOUNT,
-        "Narration        : " + ORDER_REF,
-        "",
-        "Sub-order RSU-ORD-ENG-0419 (Dr. Tamuno Briggs)",
-        "  Applied Fluid Mechanics & Hydraulics (Sample) x1 ... NGN 8,500",
-        "Sub-order RSU-ORD-LAW-1082 (Dr. O. Amadi)",
-        "  Nigerian Constitutional Law: Principles & Cases (Sample) x1 ... NGN 12,000",
-        "  Commercial Law in Nigeria (Sample) x1 ... NGN 5,500",
+        "Demo reference : " + ORDER_REF,
+        "Recorded       : " + new Date().toISOString(),
+        "Beneficiary    : none — this is a design preview, no account exists",
+        "Account number : " + ACCOUNT + " (fictional)",
+        "Narration      : " + ORDER_REF,
+      ];
+      (Array.isArray(orderData.orders) ? orderData.orders : []).forEach(
+        function (order, index) {
+          var name =
+            (order.seller && order.seller.name) ||
+            order.seller ||
+            "Marketplace seller";
+          lines.push(
+            "",
+            "Sub-order " + ORDER_REF + "-" + (index + 1) + " (" + name + ")",
+          );
+          (Array.isArray(order.items) ? order.items : []).forEach(
+            function (item) {
+              lines.push(
+                "  " +
+                  item.title +
+                  " x" +
+                  (item.qty || 0) +
+                  " ... NGN " +
+                  (
+                    Number(item.price || 0) * Number(item.qty || 0)
+                  ).toLocaleString(),
+              );
+            },
+          );
+        },
+      );
+      lines.push(
         "",
         "TOTAL DUE TO ESCROW : NGN " + TOTAL.toLocaleString(),
         "Escrow transfer fee : NGN 0",
         "",
+        "Demo only: no payment was requested, received or verified.",
         "A student project serving the RSU community. Not an official university service.",
-      ].join("\r\n");
+      );
       var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([lines], { type: "text/plain" }));
-      a.download = "RSU-payment-voucher-8841.txt";
+      a.href = URL.createObjectURL(
+        new Blob([lines.join("\r\n")], { type: "text/plain" }),
+      );
+      a.download = "RSU-payment-voucher-" + ORDER_REF + ".txt";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

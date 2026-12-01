@@ -5,6 +5,21 @@
   const MAX_QTY = 10;
   const initialCartMarkup = document.querySelector(".grid")?.innerHTML || "";
 
+  // The formatted markup leaves whitespace text nodes inside the button, so
+  // target only the node that actually carries the visible label.
+  function setDemoToggleLabel(button, label) {
+    if (!button) return;
+    const textNodes = [...button.childNodes].filter(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
+    );
+    if (!textNodes.length) {
+      button.append(document.createTextNode(label));
+      return;
+    }
+    textNodes[0].textContent = label;
+    textNodes.slice(1).forEach((node) => node.remove());
+  }
+
   function getStaticCartQuantities() {
     const quantities = {};
     document.querySelectorAll(".item").forEach((item) => {
@@ -126,6 +141,12 @@
     }
     empty.hidden = !show;
     grid.hidden = show;
+    // An empty cart must not offer a checkout link.
+    const checkout = document.getElementById("checkout-btn");
+    if (checkout) {
+      if (show) checkout.setAttribute("aria-disabled", "true");
+      else checkout.removeAttribute("aria-disabled");
+    }
     if (notice)
       notice.hidden =
         demo || document.querySelectorAll(".left > .card").length < 2;
@@ -162,13 +183,10 @@
     const button = document.getElementById("toggle-empty-demo");
     button?.classList.toggle("is-active", demo);
     button?.setAttribute("aria-pressed", String(demo));
-    const textNode = [...(button?.childNodes || [])].find(
-      (node) => node.nodeType === Node.TEXT_NODE,
+    setDemoToggleLabel(
+      button,
+      demo ? "Exit Empty State Demo" : "Toggle Empty State Demo",
     );
-    if (textNode)
-      textNode.textContent = demo
-        ? "Exit Empty State Demo"
-        : "Toggle Empty State Demo";
   }
 
   document.addEventListener("click", (event) => {
@@ -190,13 +208,10 @@
       );
       toggle.classList.toggle("is-active", nextDemo);
       toggle.setAttribute("aria-pressed", String(nextDemo));
-      const textNode = [...toggle.childNodes].find(
-        (node) => node.nodeType === Node.TEXT_NODE,
+      setDemoToggleLabel(
+        toggle,
+        nextDemo ? "Exit Empty State Demo" : "Toggle Empty State Demo",
       );
-      if (textNode)
-        textNode.textContent = nextDemo
-          ? "Exit Empty State Demo"
-          : "Toggle Empty State Demo";
       return;
     }
 
@@ -218,10 +233,7 @@
       const toggleButton = document.getElementById("toggle-empty-demo");
       toggleButton?.classList.remove("is-active");
       toggleButton?.setAttribute("aria-pressed", "false");
-      const textNode = [...(toggleButton?.childNodes || [])].find(
-        (node) => node.nodeType === Node.TEXT_NODE,
-      );
-      if (textNode) textNode.textContent = "Toggle Empty State Demo";
+      setDemoToggleLabel(toggleButton, "Toggle Empty State Demo");
       return;
     }
 

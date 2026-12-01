@@ -1,6 +1,6 @@
 # Contributor branch merge review
 
-**Verdict: merged locally after fixing integration defects; verification passed.** Both original contributor histories are preserved. This review covers the contributor changes and the compatibility fixes needed to combine them with the existing application. It does not claim that the frontend is connected to the live commerce workflows.
+**Verdict: merged locally after fixing integration defects; verification passed.** Each contributor history is preserved. This review covers the contributor changes and the compatibility fixes needed to combine them with the existing application. It also records a second pass for `blessing-cart`, which was reviewed, merged and exercised in a browser after the first two branches landed. It does not claim that the frontend is connected to the live commerce workflows.
 
 ## Reviewed branches
 
@@ -8,10 +8,11 @@
 | -------------------- | ------------ | ----------- | ----------------------------------------------------------------------- |
 | `origin/zion`        | `21bef11`    | ZCodes17    | Alternate home, browse and book-detail layouts and preview interactions |
 | `origin/pages-13-14` | `f5f2f55`    | TOCHI       | Two static handover/tracking design variants                            |
+| `origin/blessing-cart` | `6db0f14`  | Blessing Wobo | Cart, checkout and order-confirmation designs plus new cover art      |
 
-The starting main commit was `15eabac`. `origin/Amaewhule_Chiburuoma` was already an ancestor of main and had no additional contribution to merge. There were no open pull requests at review time.
+The starting main commit was `15eabac`, and `blessing-cart` was merged on top of `f284eca`. `origin/Amaewhule_Chiburuoma` was already an ancestor of main and has no commits beyond it, so it was re-checked at the second merge and again had nothing to merge. There were no open pull requests at review time.
 
-Both reviewed branches were fetched and merged in the local checkout before pushing. Git reported no textual conflicts. `pages-13-14` has an independent root commit, so its additive merge explicitly allowed unrelated histories; it did not replace or delete the application tree. No force push, rebase or contributor-history rewrite was used.
+All three reviewed branches were fetched and merged in the local checkout before pushing. Git reported no textual conflicts. `pages-13-14` has an independent root commit, so its additive merge explicitly allowed unrelated histories; it did not replace or delete the application tree. No force push, rebase or contributor-history rewrite was used.
 
 The combined changes exceeded 10,000 added lines. Review concentrated on executable JavaScript, navigation and route compatibility, asset loading, shared state, responsive styles and truthful handling of unsupported financial actions. Backend implementation files, database migrations and credentials were preserved.
 
@@ -32,6 +33,25 @@ Line references below identify the original branch versions, before relocation a
 
 Public book content from the contributor designs remains fictional preview data. Claims of live verification, guaranteed refunds, official campus operation or real money movement are not activated by merging a static design. No new payment, escrow, OTP or notification endpoint was introduced.
 
+## `blessing-cart` integration (second pass)
+
+`origin/blessing-cart` added 14 files at the repository root: `cart.*`, `checkout.*`, `order-confirmation.*` and five PNG assets. Git reported no textual conflicts when merging; every conflict was structural, because the branch duplicated the routes of pages that were already wired to the shared preview cart.
+
+| Severity | Original location                                        | Failure scenario and resolution                                                                                                                                                                                                                                                                                                                                  |
+| -------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| High     | `blessing-cart:cart.html`, `checkout.html`, `order-confirmation.html` | Pages, stylesheets and modules sat outside the served directory. HTML moved to `client/`, CSS to `client/css/`, modules to `client/js/`; the new cover art moved to `client/assets/books/`.                                                                                                                                                                        |
+| High     | `blessing-cart:cart.html`, `checkout.html`, `order-confirmation.html` | The designs reused the live route names and would have replaced the cart flow that `products.html`, `product.html`, `js/ui.js` and `js/cart-page.js` already use. They are served as `/cart-preview.html`, `/checkout-preview.html` and `/order-confirmation-preview.html` instead, and the existing cart pages are unchanged.                                    |
+| High     | `blessing-cart:order-confirmation.html` (`div.bg2`)       | A missing closing `</div>` left the footer wrapper open, implicitly closing `body`; the document did not parse under Prettier. Closed.                                                                                                                                                                                                                           |
+| High     | `blessing-cart:checkout.html`                             | The page had no `<h1>` at all, so the repository page check failed. The breadcrumb "Secure Peer Escrow Checkout" is now the page heading with a reset style.                                                                                                                                                                                                     |
+| High     | `blessing-cart:order-confirmation.js` (state machine)     | Eight seconds after "I have made the transfer" the page announced "Payment Confirmed", claimed lecturers had been notified and activated handover tokens, although no request of any kind was made. States now read `DEMO — VERIFYING` and `DEMO — SIMULATED`, state that nothing was paid, verified or notified, and describe the tokens as fictional values. |
+| Medium   | `blessing-cart:cart.js` (static empty-state toggle)       | The formatted markup leaves whitespace text nodes inside the button, so the script wrote the label into the wrong node and rendered "Toggle Empty State Demo" twice. A label helper now targets the visible node and removes duplicates.                                                                                                                       |
+| Medium   | `blessing-cart:order-confirmation.js` (payment voucher)   | The voucher hardcoded two sub-orders, their amounts, a fixed "14:32 WAT" timestamp and an `8841` filename regardless of the cart. It is generated from the stored order and reference now, and marked as a demo.                                                                                                                                               |
+| Medium   | `blessing-cart:cart.js` (`showStaticEmptyState`)          | With the empty-state demo active the checkout link stayed enabled, so an empty cart could proceed to checkout. `aria-disabled` is now kept in sync with the empty state.                                                                                                                                                                                         |
+| Medium   | `blessing-cart:cart.js` (catalogue fixtures)              | Catalogue thumbnails used `client/assets/...` paths, which 404 from inside the served root. Prefix removed.                                                                                                                                                                                                                                                      |
+| Low      | `blessing-cart:cart.html`, `checkout.html`, `order-confirmation.html` | Pages loaded Inter from Google Fonts. They now use the existing local `assets/fonts/inter.woff2` with a local `@font-face`.                                                                                                                                                                                                                                     |
+
+Every preview page loads `initContributorUI`, which shows the notice that the data is fictional and that no escrow, payment release, OTP or campus hub is provided. The preview flow keeps its own sample cart in `rsu.academic.cart.v1`; it is not connected to the shared `rsu.preview.cart.v1` used by the catalogue, so books added from `products.html` do not appear in it. The contributor breakpoints are kept; at a 478 px viewport `checkout-preview.html` still overflows horizontally (761 px) and `order-confirmation-preview.html` by 43 px, which is a responsive gap rather than a script error.
+
 ## Resulting routes
 
 | Route                          | Result                                                           |
@@ -42,8 +62,11 @@ Public book content from the contributor designs remains fictional preview data.
 | `/browse.html?...`             | Compatibility redirect to `/products.html`, retaining query/hash |
 | `/Home.html`                   | Contributor alternate home design preview                        |
 | `/page13.html`, `/page14.html` | Contributor tracking design variants, clearly non-operational    |
+| `/cart-preview.html`           | `blessing-cart` cart design with its own sample quantities       |
+| `/checkout-preview.html`       | `blessing-cart` checkout design reading that sample cart         |
+| `/order-confirmation-preview.html` | `blessing-cart` confirmation design with explicit demo states |
 
-The existing real backend endpoints, role checks, order/payment logic and live Supabase schema remain unchanged. Frontend API integration remains the team's work described in [the beginner guide](../frontend-backend-guide.md).
+The existing `/cart.html`, `/checkout.html` and `/order-confirmation.html` routes keep their previous preview behaviour, so the catalogue's add-to-cart flow is untouched. The existing real backend endpoints, role checks, order/payment logic and live Supabase schema remain unchanged. Frontend API integration remains the team's work described in [the beginner guide](../frontend-backend-guide.md).
 
 ## Verification
 
@@ -53,6 +76,14 @@ The existing real backend endpoints, role checks, order/payment logic and live S
 - `API_BASE_URL=http://localhost:3001/api node scripts/smoke.js`: all 23 HTML routes served, nested missing/private paths returned 404, API health passed and an unapproved CORS origin was rejected. In PowerShell, set the environment variable separately as shown below.
 - All 49 browser assertions passed. Browser checks exercised pagination, search/empty/reset states, department filtering, multiple academic levels across reload, the browse redirect/query, shared-cart additions, quantity controls, selected/invalid detail IDs, keyboard tabs and truthful tracker action feedback.
 - The five contributor-backed layouts were visited at 1440, 768 and 320 pixels. Page width, image loading, browser exceptions and failed local requests were checked. Desktop/mobile screenshots were visually inspected locally; generated browser output stays out of Git.
+
+The `blessing-cart` second pass was verified separately, on top of the above:
+
+- `npm run check` and `npm run format:check` passed again with the new pages and modules included.
+- All three preview pages returned `200` from the static server together with every referenced stylesheet, module, cover image and the local font. The existing `cart.html` and `checkout.html` still returned `200`.
+- A Chromium click-through covered quantity controls, the empty-state toggle, restore and item removal, cart-to-checkout navigation, contact edit/save, fulfilment pricing, step navigation, the review modal, order placement, the redirect and the rendered confirmation (two sub-orders carrying the edited quantities), with no console errors on any page.
+- The simulated transfer was driven through both the verifying and simulated-confirmation states to confirm the demo wording and that no real payment, notification or handover token is claimed.
+- Not covered: the voucher download (it writes a file through the browser), the WhatsApp and `mailto:` support actions, and narrow-viewport layout, which still overflows as noted above.
 
 To repeat the browser regression checks, with the frontend running on port 5500 and Playwright CLI already installed:
 
