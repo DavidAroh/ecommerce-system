@@ -80,9 +80,13 @@ Both pages nest correctly and parse under Prettier after the repair. They remain
 | `/seller/listings.html`              | `derick-blaz12` seller catalogue with in-memory book management     |
 | `/seller/orders.html`                | `derick-blaz12` order list with simulated escrow and handover      |
 | `/seller/order-detail.html?id=...`   | `derick-blaz12` order manifest sharing the list's orders/state     |
+| `/hub-custodian.html`                | `Amaewhule_Chiburuoma` hub desk terminal, sample handover only     |
+| `/course_rep_notification.html`      | `Amaewhule_Chiburuoma` course-rep SMS broadcast preview            |
 | `/cart-preview.html`                 | `blessing-cart` cart design with its own sample quantities         |
 | `/checkout-preview.html`             | `blessing-cart` checkout design reading that sample cart           |
 | `/order-confirmation-preview.html`   | `blessing-cart` confirmation design with explicit demo states      |
+
+`Amaewhule_Chiburuoma` added the hub custodian and course-rep notification designs. Review found that `hub-custodian.html` had no `h1`, so the shared page check failed; both pages also presented escrow release, fund disbursement and live SMS/telco delivery as working services, which the release scope excludes. The merged version adds a real `h1`, a visible design-preview notice on each page (with the course-rep counts, logs and telco telemetry labelled as sample data), the corrected six-digit OTP that now matches its printed key, a locker badge that no longer overlaps the bay number, the stylesheet utilities the course-rep markup relies on, and Prettier formatting. Both routes are linked from the footer's Marketplace column as previews.
 
 `derick-blaz12` (PR #2) added a seller portal under `/seller/`, linked from the main navigation as **Lecturer Portal**. All three pages read one fixture dataset and a session-scoped progress store, so an order accepted on the list opens with the same state on its manifest; escrow, SMS and token verification remain frontend simulations. The branch's first commit imported `loadProgress`, `saveProgress` and `clearProgress` from a store that never exported them, which failed at module link time and left both order pages as static chrome; the merge includes a repair that adds the store and drops the duplicate two-order fixture the manifest read from.
 

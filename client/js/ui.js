@@ -150,6 +150,8 @@ export function renderFooter() {
         ["Student account", "account.html"],
         ["Project information", "index.html#about"],
         ["Admin preview", "admin/dashboard.html"],
+        ["Hub custodian preview", "hub-custodian.html"],
+        ["Course rep preview", "course_rep_notification.html"],
       ],
     ],
   ];
