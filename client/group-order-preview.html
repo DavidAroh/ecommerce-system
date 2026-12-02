@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Group Order Demo | RSU Academic Book Marketplace</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/group-order-preview.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/placeholder.svg"
+    />
+    <script type="module" src="js/group-order-preview.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <main id="main" class="container page-main group-order">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="products.html">Browse books</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Group order demo</span>
+      </nav>
+      <div class="page-heading">
+        <div>
+          <h1>Group order demo</h1>
+          <p>Try joining a sample class batch and choosing a pickup point.</p>
+        </div>
+      </div>
+      <p class="notice">
+        This practice screen uses fictional batch details. It takes no payments
+        and creates no orders or reservations.
+      </p>
+
+      <div class="group-order-grid">
+        <section class="panel group-order-book" aria-labelledby="sample-book">
+          <img
+            src="assets/books/group-order-preview.jpg"
+            alt="Applied Fluid Mechanics book cover"
+            width="710"
+            height="890"
+            fetchpriority="high"
+          />
+          <div>
+            <p class="muted">Example course · ENG 305</p>
+            <h2 id="sample-book">Applied Fluid Mechanics</h2>
+            <p>Robert L. Mott · 6th edition</p>
+            <dl class="group-order-prices">
+              <div>
+                <dt>Sample single-copy price</dt>
+                <dd>₦8,500</dd>
+              </div>
+              <div>
+                <dt>Sample batch price</dt>
+                <dd>₦6,800</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section
+          class="panel group-order-join"
+          aria-labelledby="sample-checkout"
+        >
+          <h2 id="sample-checkout">Try the batch checkout</h2>
+          <form class="group-order-flow" data-demo-join inert>
+            <label class="field"
+              >Sample pickup point
+              <select name="pickup" required>
+                <option value="">Choose a pickup point</option>
+                <option value="a">Sample desk A</option>
+                <option value="b">Sample desk B</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn--primary">
+              Join sample batch
+            </button>
+          </form>
+          <div class="group-order-flow" data-demo-joined hidden>
+            <p data-demo-result role="status" tabindex="-1"></p>
+            <button type="button" class="btn btn--secondary" data-demo-cancel>
+              Leave sample batch
+            </button>
+          </div>
+          <noscript
+            ><p>Enable JavaScript to try the practice checkout.</p></noscript
+          >
+        </section>
+
+        <section class="panel group-order-goal" aria-labelledby="sample-goal">
+          <h2 id="sample-goal">Sample batch goal</h2>
+          <p data-demo-count>45 of 50 sample places filled</p>
+          <progress
+            aria-labelledby="sample-goal"
+            value="45"
+            max="50"
+          ></progress>
+          <p class="muted">
+            The count updates when you join or leave. Refreshing resets the
+            demo.
+          </p>
+        </section>
+
+        <section class="panel group-order-plan" aria-labelledby="sample-plan">
+          <h2 id="sample-plan">How the sample batch works</h2>
+          <ol>
+            <li>Students join a batch for the same book.</li>
+            <li>The sample price depends on how many copies are requested.</li>
+            <li>Students select a desk for collection.</li>
+          </ol>
+        </section>
+
+        <section
+          class="panel group-order-ledger"
+          aria-labelledby="sample-ledger"
+        >
+          <h2 id="sample-ledger">Example participant ledger</h2>
+          <p class="muted">Fictional entries with masked IDs.</p>
+          <div
+            class="group-order-table"
+            tabindex="0"
+            role="region"
+            aria-label="Example participants"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Participant</th>
+                  <th scope="col">Sample ID</th>
+                  <th scope="col">Pickup</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sample student A</td>
+                  <td>DEMO-•••1</td>
+                  <td>Sample desk A</td>
+                </tr>
+                <tr>
+                  <td>Sample student B</td>
+                  <td>DEMO-•••2</td>
+                  <td>Sample desk B</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+  </body>
+</html>

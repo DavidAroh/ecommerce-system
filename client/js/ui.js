@@ -140,6 +140,7 @@ export function renderFooter() {
         ["Lecturer monographs", "products.html?format=Spiral%20Bound"],
         ["Laboratory manuals", "products.html?search=laboratory"],
         ["Course reading lists", "index.html#departments"],
+        ["Group order demo", "group-order-preview.html"],
       ],
     ],
     [

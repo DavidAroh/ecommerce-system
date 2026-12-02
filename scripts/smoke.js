@@ -22,6 +22,7 @@ const pages = [
   "page14-v2",
   "cart-preview",
   "checkout-preview",
+  "group-order-preview",
   "order-confirmation-preview",
   "hub-custodian",
   "course_rep_notification",
