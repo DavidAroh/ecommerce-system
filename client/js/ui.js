@@ -63,6 +63,7 @@ export function renderHeader() {
     ["Departments", "index.html#departments"],
     ["Lecturers", "index.html#lecturers"],
     ["Sell Materials", "register.html?role=seller"],
+    ["Lecturer Portal", "seller/listings.html"],
   ];
   const links = nav
     .map(

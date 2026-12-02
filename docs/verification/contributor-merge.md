@@ -77,9 +77,14 @@ Both pages nest correctly and parse under Prettier after the repair. They remain
 | `/Home.html`                         | Contributor alternate home design preview                          |
 | `/page13.html`, `/page14.html`       | Contributor tracking design variants, clearly non-operational      |
 | `/page13-v2.html`, `/page14-v2.html` | Contributor second-pass tracking variants, clearly non-operational |
+| `/seller/listings.html`              | `derick-blaz12` seller catalogue with in-memory book management     |
+| `/seller/orders.html`                | `derick-blaz12` order list with simulated escrow and handover      |
+| `/seller/order-detail.html?id=...`   | `derick-blaz12` order manifest sharing the list's orders/state     |
 | `/cart-preview.html`                 | `blessing-cart` cart design with its own sample quantities         |
 | `/checkout-preview.html`             | `blessing-cart` checkout design reading that sample cart           |
 | `/order-confirmation-preview.html`   | `blessing-cart` confirmation design with explicit demo states      |
+
+`derick-blaz12` (PR #2) added a seller portal under `/seller/`, linked from the main navigation as **Lecturer Portal**. All three pages read one fixture dataset and a session-scoped progress store, so an order accepted on the list opens with the same state on its manifest; escrow, SMS and token verification remain frontend simulations. The branch's first commit imported `loadProgress`, `saveProgress` and `clearProgress` from a store that never exported them, which failed at module link time and left both order pages as static chrome; the merge includes a repair that adds the store and drops the duplicate two-order fixture the manifest read from.
 
 The existing `/cart.html`, `/checkout.html` and `/order-confirmation.html` routes keep their previous preview behaviour, so the catalogue's add-to-cart flow is untouched. The existing real backend endpoints, role checks, order/payment logic and live Supabase schema remain unchanged. Frontend API integration remains the team's work described in [the beginner guide](../frontend-backend-guide.md).
 
