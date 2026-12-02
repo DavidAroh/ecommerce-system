@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Group Orders | RSU Academic Book Marketplace</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/live.css" />
+    <link rel="stylesheet" href="css/group-orders.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/placeholder.svg"
+    />
+    <script type="module" src="js/group-orders.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <main id="main" class="container page-main group-order">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="products.html">Browse books</a>
+        <span aria-hidden="true">/</span>
+        <a href="group-orders.html" data-groups-crumb>Group orders</a>
+      </nav>
+      <div class="page-heading">
+        <div>
+          <h1>Group orders</h1>
+          <p>Join a seller’s batch to coordinate pickup for the same book.</p>
+        </div>
+      </div>
+      <div data-groups><p role="status">Loading group orders…</p></div>
+      <div data-group-private></div>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+  </body>
+</html>

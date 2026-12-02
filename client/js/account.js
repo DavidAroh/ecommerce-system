@@ -27,7 +27,7 @@ if (me)
     host.innerHTML =
       '<div class="page-heading"><h1>' +
       e(me.full_name) +
-      '</h1><button class="btn btn--secondary" data-logout>Sign out</button></div><nav class="row wrap"><a href="#orders">Orders</a><a href="#profile">Profile</a><a href="#wishlist">Saved books</a><a href="#notifications">Notifications</a><a href="#seller">Seller application</a>' +
+      '</h1><button class="btn btn--secondary" data-logout>Sign out</button></div><nav class="row wrap"><a href="#orders">Orders</a><a href="group-orders.html#my-groups">My groups</a><a href="#profile">Profile</a><a href="#wishlist">Saved books</a><a href="#notifications">Notifications</a><a href="#seller">Seller application</a>' +
       (me.role === "seller"
         ? '<a href="seller/listings.html">Seller portal</a><a href="hub-custodian.html">Collection desk</a>'
         : "") +

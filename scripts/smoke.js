@@ -23,6 +23,7 @@ const pages = [
   "cart-preview",
   "checkout-preview",
   "group-order-preview",
+  "group-orders",
   "order-confirmation-preview",
   "hub-custodian",
   "course_rep_notification",

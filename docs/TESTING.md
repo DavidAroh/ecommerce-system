@@ -111,6 +111,12 @@ Registration requires a 12–128 character password and email confirmation. Choo
 
 The frontend handles Supabase URL fragments and `token_hash` callbacks. A success message alone does not prove email delivery or hosted redirect configuration.
 
+## 10. Group batches
+
+From the seller portal, open **Group batches** and select one published book in stock, one active pickup option, and a capacity of at least two. Open the batch. In a separate buyer session, open **Group orders**, join the batch, and reload to confirm that the count and your membership persist. Buy a copy at its listing price through the usual cart and checkout, and select the batch’s pickup option. Joining alone does not hold stock or create an order.
+
+Leave the batch from **My groups** and check that the count falls by one. Close the batch as the owning seller, then confirm that the public list no longer shows it and another buyer cannot join. Public pages show counts only. Use the private tester database for these checks.
+
 ## Bug reports
 
 Include route, action, role, approximate time, expected/actual result, HTTP status and non-sensitive error code/request ID from DevTools Network. Redact credentials, contact details and connection strings.

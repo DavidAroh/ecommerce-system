@@ -6,14 +6,16 @@ import { authRoutes } from "./auth.js";
 import { marketplaceRoutes } from "./marketplace.js";
 import { orderRoutes } from "./orders.js";
 import { paymentRoutes } from "./payments.js";
+import { groupBatchRoutes } from "./group-batches.js";
 
 export function apiRoutes(config, catalog, services, payment) {
   const router = Router();
   router.get("/health", validate(noInput), health(config));
   router.get("/ready", validate(noInput), async (req, res) => {
     const result =
-      await services.query(`SELECT EXISTS(SELECT 1 FROM public.schema_migrations WHERE name='004_checkout_payments.sql')
-      AND to_regclass('public.checkout_sessions') IS NOT NULL AND to_regclass('public.token_revocations') IS NOT NULL AS ready`);
+      await services.query(`SELECT EXISTS(SELECT 1 FROM public.schema_migrations WHERE name='005_group_batches.sql')
+      AND to_regclass('public.checkout_sessions') IS NOT NULL AND to_regclass('public.token_revocations') IS NOT NULL
+      AND to_regclass('public.group_batches') IS NOT NULL AND to_regclass('public.group_batch_members') IS NOT NULL AS ready`);
     if (!result.rows[0].ready)
       return res.status(503).json({
         error: {
@@ -47,5 +49,6 @@ export function apiRoutes(config, catalog, services, payment) {
   router.use(marketplaceRoutes(services, config));
   router.use(orderRoutes(services, config, payment));
   router.use(paymentRoutes(services, payment));
+  router.use(groupBatchRoutes(services, config));
   return router;
 }

@@ -1,0 +1,84 @@
+.group-order-grid,
+.group-order-list {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.group-order-grid {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.group-order-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+
+.group-order-grid .panel,
+.group-order-list .panel {
+  margin: 0;
+}
+
+.group-order-book {
+  display: grid;
+  grid-template-columns: clamp(70px, 13vw, 168px) minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 24px);
+}
+
+.group-order-book img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.group-order h2,
+.group-order h3 {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.group-order-price {
+  margin-block: 12px;
+  color: var(--navy);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.group-order-join progress {
+  width: 100%;
+  margin-block: 8px;
+  accent-color: var(--teal);
+}
+
+.group-order-flow,
+.group-order-create,
+.group-order-join > .muted {
+  margin-top: 16px;
+}
+
+.group-order-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#my-groups,
+#manage-groups {
+  scroll-margin-top: 100px;
+}
+
+.group-order-flow button,
+.group-order-create button {
+  justify-self: start;
+}
+
+@media (max-width: 760px) {
+  .group-order-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

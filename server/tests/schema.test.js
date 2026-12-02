@@ -54,9 +54,19 @@ describe("migration and seed on isolated PostgreSQL", () => {
       orders: 3,
     });
     const policies = await db.query(
-      "SELECT count(*)::int count FROM pg_tables WHERE schemaname='public' AND rowsecurity",
+      "SELECT tablename FROM pg_tables WHERE schemaname='public' AND rowsecurity",
     );
-    expect(policies.rows[0].count).toBe(28);
+    expect(policies.rows).toHaveLength(30);
+    expect(policies.rows.map(({ tablename }) => tablename)).toEqual(
+      expect.arrayContaining(["group_batches", "group_batch_members"]),
+    );
+    const access = await db.query(`SELECT
+      has_table_privilege('anon', 'public.group_batch_members', 'SELECT') AS guest_can_read,
+      has_table_privilege('authenticated', 'public.group_batch_members', 'SELECT') AS user_can_read`);
+    expect(access.rows[0]).toEqual({
+      guest_can_read: false,
+      user_can_read: false,
+    });
   });
   it("can rerun migration and seed without duplicating orders or deducting stock twice", async () => {
     const before = await db.query(

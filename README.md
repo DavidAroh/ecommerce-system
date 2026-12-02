@@ -63,6 +63,7 @@ Production refuses seeding. Repeat runs refuse non-fixture identities and preser
 - Persistent cart, wishlist, profile, addresses, notifications and private order history.
 - Atomic checkout, stable retry keys, order snapshots, cancellation and stock restoration.
 - Seller applications/approval, inventory CRUD, cover uploads, publication review and collection settings.
+- Seller-managed group batches for published books. Members reserve a place in a batch and buy copies separately through regular checkout.
 - Seller/admin acceptance, ready state and explicit collection/payment confirmation.
 - Admin user status, taxonomy, moderation, issues, reporting, audit, full refunds and jobs.
 

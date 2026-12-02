@@ -41,6 +41,24 @@ Book filters: `search`, department slug/UUID, `seller_id`, `course`, `level`, `f
 
 Search matches title, author, edition, ISBN, public seller name and department, plus normalized exact course codes. Wildcards/SQL syntax are literal input. Public projections exclude seller application evidence, legal contact details and internal moderation notes. Collection location/instructions are recorded in the buyer's private order snapshot, not the public option listing.
 
+## Group batches
+
+Open batches use a published book and an active pickup option owned by the same approved seller. The public response includes the current listing price, pickup title, status, capacity and member count. It excludes the participant roster. Joining a batch records membership only. Buy copies through normal checkout at the current listing price.
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/group-batches` | Paginated public list of open batches, including full batches |
+| GET | `/group-batches/:id` | Public detail while the underlying book, seller and pickup option are visible |
+| GET | `/me/group-batches` | Paginated list of the signed-in account’s memberships, including closed batches |
+| GET | `/group-batches/:id/membership` | Whether the signed-in account has joined |
+| PUT | `/group-batches/:id/membership` | Join once. Returns 409 when full or closed |
+| DELETE | `/group-batches/:id/membership` | Leave the batch. Repeating this returns 204 |
+| GET | `/seller/group-batches` | Paginated list of the signed-in seller’s batches |
+| POST | `/seller/group-batches` | Open a batch with `book_id`, `fulfilment_option_id` and integer `capacity` between 2 and 500 |
+| POST | `/seller/group-batches/:id/close` | Close a seller-owned batch to new members |
+
+Only one batch per book can be open at a time. Leaving and closing a batch never change book stock or individual orders.
+
 ## Authentication and account
 
 | Method | Route | Body / behaviour |
@@ -195,8 +213,8 @@ The worker processes signed payment events, expiration, refund reconciliation, r
 
 Use `JOBS_ENABLED=true` in the API, or schedule `npm run jobs` externally. Do not enable online payments without a running expiration/reconciliation worker. Set `EMAIL_ENABLED=true` only after setting a verified sender and key. Supabase Storage uploads require the service key and the migrated image bucket. Production uses HTTPS and verified PostgreSQL TLS.
 
-The frontend remains the existing static preview. Replace fixture slugs with API UUIDs; map `stock` to `stock_qty`, `image` to `image_url`, `level` to `academic_level`, `course` to `courses[]`, and use enum labels instead of title-cased fixture values. Preserve refresh tokens appropriately, call backend logout, handle 401/403, and never treat a client role, preview cart total or query-string payment flag as authorization/payment proof.
+The frontend uses API UUIDs for records and maps catalogue responses through `client/js/live-data.js`. Preserve refresh tokens appropriately, call backend logout, handle 401/403, and verify authorization and payment status on the server.
 
 Start with `/capabilities`, public discovery, `/auth/login`, `/me`, then seller/student/admin private endpoints. For payment callbacks, verify the reference through the authenticated endpoint before displaying success and use the returned `order_id`. The server response discriminates reservations from actual orders.
 
-The conditional course-representative/group-order, coupon funding, escrow, live settlement/payout and unconfirmed campus-hub concepts are not activated. Their product policies remain separate from the confirmed release scope.
+Group batches support seller pickup coordination with separate individual orders. Course-representative broadcasts, coupon funding, escrow, live settlement and official campus hubs require separate product rules.

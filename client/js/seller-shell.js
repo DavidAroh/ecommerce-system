@@ -17,6 +17,8 @@ export async function initSellerShell() {
     '">Add a book</a><a href="' +
     href("seller/orders.html") +
     '">Orders</a><a href="' +
+    href("group-orders.html#manage-groups") +
+    '">Group batches</a><a href="' +
     href("products.html?seller_id=" + me.id) +
     '">Public storefront</a><a href="' +
     href("account.html#notifications") +

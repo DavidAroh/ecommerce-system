@@ -17,7 +17,7 @@ The blueprint sets production mode, `HOST=0.0.0.0`, one trusted proxy, verified 
 
 The server derives its frontend origin from `RENDER_EXTERNAL_URL` unless `FRONTEND_ORIGIN` is explicitly supplied. An override must be the actual HTTPS origin without a page path. Browser API requests use that origin automatically.
 
-For a fresh database, apply migrations through a trusted owner-capable connection first. The configured project already has migrations 001–004. Never edit applied migrations. Readiness must return 200 before the service is considered available.
+Apply migrations through a trusted owner-capable connection before deploying. The current app requires migrations 001–005, including `005_group_batches.sql`. Never edit applied migrations. Readiness must return 200 before the service is considered available.
 
 ## Supabase email redirects
 
