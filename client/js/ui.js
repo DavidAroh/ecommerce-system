@@ -64,25 +64,26 @@ export function renderHeader() {
     ["Browse", "products.html"],
     ["Departments", "index.html#departments"],
     ["Lecturers", "index.html#lecturers"],
-    ["Sell Materials", "register.html?role=seller"],
-    ["Lecturer Portal", "seller/listings.html"],
+    ["Sell materials", "register.html?role=seller"],
   ];
   const me = getUser();
   if (me) nav[3][1] = "account.html#seller";
+  if (me?.role === "seller") {
+    nav[3] = ["Seller portal", "seller/listings.html"];
+  }
   if (me?.role === "admin")
     nav.push(["Administration", "admin/dashboard.html"]);
-  nav.push(
-    me
-      ? [me.full_name || "My account", "account.html"]
-      : ["Sign in", "login.html"],
-  );
+  nav.push(me ? ["My account", "account.html"] : ["Sign in", "login.html"]);
   const links = nav
     .map(
       ([label, path]) =>
-        `<a href="${href(path)}" ${current === "products.html" && path === "products.html" ? 'aria-current="page"' : ""}>${label}</a>`,
+        `<a href="${href(path)}" ${current === path ? 'aria-current="page"' : ""}>${escapeHTML(label)}</a>`,
     )
     .join("");
-  target.innerHTML = `<div class="header-inner"><a class="wordmark" href="${href("index.html")}">${escapeHTML(config.storeName)}<span class="brand-sub"><b>Peer Exchange</b><span>Campus Edition</span></span></a><form class="header-search" action="${href("products.html")}" role="search"><label class="sr-only" for="header-query">Search academic books</label>${icon("search")}<input id="header-query" name="search" type="search" maxlength="100" placeholder="Search title, course code, or lecturer…"></form><nav class="desktop-nav" aria-label="Main navigation">${links}</nav><div class="header-actions"><a class="icon-button" href="${href("cart.html")}" aria-label="Academic book cart">${icon("bag")}<span class="cart-count" data-cart-count hidden>0</span></a><a class="icon-button account-link" href="${href("account.html")}" aria-label="Student account">${icon("user")}</a><button class="icon-button mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">${icon("menu")}</button></div></div><nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>${links}<a href="${href("account.html")}">My account</a><a href="${href("login.html")}">Sign in</a></nav>`;
+  const search = target.hasAttribute("data-no-header-search")
+    ? ""
+    : `<form class="header-search" action="${href("products.html")}" role="search"><label class="sr-only" for="header-query">Search academic books</label>${icon("search")}<input id="header-query" name="search" type="search" maxlength="100" placeholder="Search books or course codes…"></form>`;
+  target.innerHTML = `<div class="header-inner"><a class="wordmark" href="${href("index.html")}">${escapeHTML(config.storeName)}<span class="brand-sub"><b>Peer Exchange</b><span>Campus Edition</span></span></a>${search}<nav class="desktop-nav" aria-label="Main navigation">${links}</nav><div class="header-actions"><a class="icon-button" href="${href("cart.html")}" aria-label="Cart">${icon("bag")}<span class="cart-count" data-cart-count aria-hidden="true" hidden>0</span></a><button class="icon-button mobile-menu-toggle" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="mobile-nav">${icon("menu")}</button></div></div><nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>${links}</nav>`;
   const toggle = target.querySelector(".mobile-menu-toggle");
   const mobile = target.querySelector("#mobile-nav");
   const close = () => {
@@ -95,7 +96,7 @@ export function renderHeader() {
     toggle.setAttribute("aria-expanded", String(!open));
   });
   target.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && !mobile.hidden) {
       close();
       toggle.focus();
     }
@@ -113,6 +114,10 @@ export function updateCartCount(value) {
   const count = Math.max(0, Math.trunc(Number(value) || 0));
   node.textContent = count;
   node.hidden = !count;
+  node.parentElement.setAttribute(
+    "aria-label",
+    count ? `Cart, ${count} ${count === 1 ? "book" : "books"}` : "Cart",
+  );
 }
 export function renderFooter() {
   const target = document.querySelector("[data-footer]");

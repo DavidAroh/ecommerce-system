@@ -936,20 +936,6 @@ details p {
   grid-template-columns: repeat(3, 1fr);
 }
 @media (max-width: 1199px) {
-  .header-inner {
-    gap: 12px;
-    padding-inline: 24px;
-  }
-  .wordmark {
-    font-size: 14px;
-    max-width: 225px;
-  }
-  .header-search {
-    max-width: 260px;
-  }
-  .desktop-nav a {
-    padding-inline: 8px;
-  }
   .two-column {
     grid-template-columns: minmax(0, 1fr) 310px;
     gap: 24px;
@@ -958,27 +944,6 @@ details p {
 @media (max-width: 1023px) {
   .container {
     padding-inline: 24px;
-  }
-  .desktop-nav {
-    display: none;
-  }
-  .header-search {
-    max-width: 450px;
-  }
-  .mobile-menu-toggle {
-    display: inline-flex;
-  }
-  .mobile-nav:not([hidden]) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    border-top: 1px solid var(--border);
-    padding: 16px 24px;
-  }
-  .mobile-nav a {
-    padding: 10px 14px;
-    border-radius: 8px;
-    background: white;
   }
   .book-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1028,9 +993,6 @@ details p {
   }
 }
 @media (max-width: 767px) {
-  .header-search {
-    display: none;
-  }
   .two-column {
     grid-template-columns: 1fr;
   }
@@ -1132,27 +1094,6 @@ details p {
   }
   .container {
     padding-inline: 16px;
-  }
-  .header-inner {
-    padding: 14px 16px;
-    gap: 8px;
-  }
-  .wordmark {
-    font-size: 13px;
-    max-width: 205px;
-  }
-  .brand-sub {
-    font-size: 9px;
-    gap: 5px;
-  }
-  .header-actions {
-    gap: 0;
-  }
-  .header-actions .icon-button {
-    min-width: 36px;
-  }
-  .account-link {
-    display: none;
   }
   .page-main {
     padding-block: 24px 40px;

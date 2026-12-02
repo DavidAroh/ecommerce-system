@@ -1,4 +1,8 @@
 import { catalogue } from "./live-data.js";
+import { initMarketplace } from "./marketplace.js";
+import { escapeHTML as e, money } from "./ui.js";
+
+initMarketplace();
 document.querySelector("main").inert = true;
 const { books, departments } = await catalogue().catch((error) => {
   const box = document.createElement("p");
@@ -7,12 +11,8 @@ const { books, departments } = await catalogue().catch((error) => {
   document.querySelector("main").prepend(box);
   return { books: [], departments: [] };
 });
-import { escapeHTML as e, money } from "./ui.js";
-import { addPreviewBook, initContributorUI } from "./contributor-ui.js";
-
-initContributorUI();
-document.querySelector(".preview")?.remove();
 const search = document.querySelector(".q-box input");
+const clearSearch = document.querySelector(".q-clear");
 const price = document.querySelector("#max-price");
 const sort = document.querySelector(".sort select");
 const results = document.querySelector("#results");
@@ -22,6 +22,11 @@ const fields = document.querySelectorAll(".filters fieldset.f-group");
 const url = new URLSearchParams(location.search);
 let page = Math.max(1, Math.floor(Number(url.get("page")) || 1));
 const pageSize = 6;
+const filterToggle = document.querySelector(".catalogue-filter-toggle");
+filterToggle.addEventListener("click", () => {
+  const open = filterToggle.getAttribute("aria-expanded") === "true";
+  filterToggle.setAttribute("aria-expanded", String(!open));
+});
 
 fields[0].innerHTML =
   "<legend>Academic departments</legend>" +
@@ -111,11 +116,6 @@ function showState(state) {
     .querySelectorAll("[data-panel]")
     .forEach((panel) => (panel.hidden = panel.dataset.panel !== state));
   pager.hidden = state !== "results";
-  document.querySelectorAll(".segmented button").forEach((button) => {
-    const active = button.dataset.state === state;
-    button.classList.toggle("on", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
 }
 function bookCard(book) {
   const target = "product.html?id=" + encodeURIComponent(book.id);
@@ -124,11 +124,11 @@ function bookCard(book) {
     target +
     '"><img src="' +
     e(book.image) +
-    '" alt="Sample cover for ' +
+    '" alt="Cover of ' +
     e(book.title) +
-    '" loading="lazy" width="480" height="560"><span class="code">' +
-    e(book.course) +
-    '</span><span class="cond">' +
+    '" loading="lazy" width="480" height="560">' +
+    (book.course ? '<span class="code">' + e(book.course) + "</span>" : "") +
+    '<span class="cond">' +
     e(book.condition) +
     '</span></a><p class="cat">' +
     e(departments.find((d) => d.id === book.department)?.name || "") +
@@ -150,13 +150,18 @@ function bookCard(book) {
     e(book.seller) +
     '</span><span class="role">Marketplace seller</span></div><div class="buy"><div><small>BOOK PRICE</small><strong>' +
     money(book.price) +
-    '</strong></div><button type="button" class="btn-req" data-book-id="' +
+    '</strong></div><button type="button" class="btn-req" data-add-book="' +
     e(book.id) +
-    '">Request</button></div></article>'
+    '" ' +
+    (book.stock ? "" : "disabled") +
+    ">" +
+    (book.stock ? "Add to cart" : "Out of stock") +
+    "</button></div></article>"
   );
 }
 function render(sync = true) {
   const query = search.value.trim().toLowerCase();
+  clearSearch.hidden = !search.value;
   const deps = selected("department");
   const formats = selected("format");
   const conditions = pressed(".cond-chips");
@@ -221,14 +226,19 @@ function render(sync = true) {
     li.textContent = label;
     active.append(li);
   }
-  const clear = document.createElement("button");
-  clear.type = "button";
-  clear.className = "clear-all";
-  clear.textContent = "Clear all";
-  clear.addEventListener("click", reset);
-  const clearItem = document.createElement("li");
-  clearItem.append(clear);
-  active.append(clearItem);
+  if (labels.length || price.value !== price.max || sort.value !== "newest") {
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "clear-all";
+    clear.textContent = "Clear all";
+    clear.addEventListener("click", () => {
+      reset();
+      search.focus();
+    });
+    const clearItem = document.createElement("li");
+    clearItem.append(clear);
+    active.append(clearItem);
+  }
   pager.querySelector("p").textContent =
     "Showing " +
     (matches.length ? (page - 1) * pageSize + 1 : 0) +
@@ -260,6 +270,7 @@ function render(sync = true) {
   }
   if (sync) {
     const params = new URLSearchParams();
+    if (url.has("seller_id")) params.set("seller_id", url.get("seller_id"));
     if (query) params.set("search", search.value.trim());
     for (const value of deps) params.append("department", value);
     for (const value of formats) params.append("format", value);
@@ -289,7 +300,7 @@ search.addEventListener("input", () => {
   page = 1;
   render();
 });
-document.querySelector(".q-clear").addEventListener("click", () => {
+clearSearch.addEventListener("click", () => {
   search.value = "";
   page = 1;
   render();
@@ -325,15 +336,6 @@ document.querySelector(".reset").addEventListener("click", reset);
 document
   .querySelector('[data-panel="empty"] button')
   .addEventListener("click", reset);
-document
-  .querySelectorAll(".segmented button")
-  .forEach((button) =>
-    button.addEventListener("click", () => showState(button.dataset.state)),
-  );
-grid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-book-id]");
-  if (button) addPreviewBook(button.dataset.bookId);
-});
 render(false);
 
 document.querySelector("main").inert = false;

@@ -101,6 +101,14 @@ select:focus-visible {
   object-fit: contain;
 }
 
+.catalogue-loading {
+  padding: 24px var(--gutter);
+}
+.catalogue-loading:has(+ main:not([inert])),
+.catalogue-loading + main[inert] {
+  display: none;
+}
+
 @media (max-width: 600px) {
   .header-container,
   .nav-container,

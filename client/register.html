@@ -31,11 +31,10 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-header></header>
     <div class="preview-strip">
-      Tester environment · Sample inventory · Pay-on-collection records are for
-      testing. Online payments use test mode only.
+      Test site · Use sample details. Any online payments are simulated.
     </div>
     <main id="main" class="container page-main">
-      <div class="auth-layout">
+      <div class="auth-layout auth-layout--register">
         <aside class="auth-aside">
           <div>
             <span class="department-icon"
@@ -67,18 +66,19 @@
           </p>
         </aside>
         <section class="auth-form">
-          <p class="overline">Join the academic community</p>
-          <h1>Create Your Account</h1>
-          <p>Explore student registration or request lecturer-seller access.</p>
+          <h1>Create your account</h1>
+          <p>
+            Use an email you can access. You’ll need to verify it before signing
+            in.
+          </p>
           <form inert data-register-form>
             <div class="field">
               <label for="full-name">Full name</label
               ><input
                 id="full-name"
-                name="full-name"
+                name="full_name"
                 type="text"
                 autocomplete="name"
-                placeholder="Your full name"
                 required
                 maxlength="128"
               />
@@ -90,29 +90,22 @@
                 name="email"
                 type="email"
                 autocomplete="email"
+                spellcheck="false"
                 placeholder="you@example.com"
                 required
                 maxlength="254"
               />
             </div>
-            <div class="form-grid">
-              <div class="field">
-                <label for="account-role">Account type</label
-                ><select id="account-role" name="role">
-                  <option value="student">Student</option>
-                  <option value="seller">Lecturer / Seller request</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="department"
-                  >Department <span class="muted">(optional)</span></label
-                ><input
-                  id="department"
-                  name="department"
-                  placeholder="Your department"
-                  maxlength="100"
-                />
-              </div>
+            <div class="field">
+              <label for="account-role">Account type</label>
+              <select id="account-role" name="role">
+                <option value="student">Student</option>
+                <option value="seller">Apply to sell</option>
+              </select>
+              <p class="field-hint" id="seller-note" hidden>
+                After you verify your email, add your seller details in My
+                account for review.
+              </p>
             </div>
             <div class="field">
               <label for="password">Password</label
@@ -121,10 +114,14 @@
                 name="password"
                 type="password"
                 autocomplete="new-password"
-                placeholder="At least 12 characters"
+                minlength="12"
+                aria-describedby="password-hint"
                 required
                 maxlength="128"
               />
+              <p class="field-hint" id="password-hint">
+                At least 12 characters.
+              </p>
             </div>
             <div class="field">
               <label for="confirm-password">Confirm password</label
@@ -133,22 +130,14 @@
                 name="confirm-password"
                 type="password"
                 autocomplete="new-password"
-                placeholder="Repeat your password"
                 required
                 maxlength="128"
               />
             </div>
-            <div class="notice">
-              <p>
-                Seller access would require review. Selecting it does not grant
-                a verified badge, staff status, or publishing rights.
-              </p>
-            </div>
-            <button class="btn btn--primary full">Create account</button>
-            <p class="field-hint">
-              Verify your email to activate your student account. Seller access
-              requires administrator approval.
-            </p>
+            <p class="field-error" data-form-error role="alert"></p>
+            <button class="btn btn--primary full" type="submit">
+              Create account
+            </button>
           </form>
           <p class="auth-footer">
             Already have an account?
@@ -160,8 +149,7 @@
     <footer class="site-footer" data-footer></footer>
     <noscript
       ><div class="notice">
-        Enable JavaScript to use the catalogue, sample cart and shared
-        navigation.
+        Enable JavaScript to create your account.
       </div></noscript
     >
   </body>

@@ -41,6 +41,8 @@ export function handle(form, work) {
     event.preventDefault();
     if (form.getAttribute("aria-busy") === "true" || !form.reportValidity())
       return;
+    const message = form.querySelector("[data-form-error]");
+    if (message) message.textContent = "";
     formButton(form, true);
     try {
       await work(new FormData(form));
@@ -55,7 +57,8 @@ export function handle(form, work) {
         }
       }
       form.reportValidity();
-      toast(error.message, "error");
+      if (message) message.textContent = error.message;
+      else toast(error.message, "error");
     } finally {
       formButton(form, false);
     }

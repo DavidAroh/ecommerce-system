@@ -1,42 +1,39 @@
-import { catalogue, bookModel } from "./live-data.js";
+import { bookModel } from "./live-data.js";
 import { api } from "./api.js";
-import { getUser } from "./auth.js";
-document.querySelector("main").inert = true;
-const { books, departments } = await catalogue().catch((error) => {
-  const message = document.createElement("p");
-  message.setAttribute("role", "alert");
-  message.textContent = error.message;
-  document.querySelector("main").prepend(message);
-  return { books: [], departments: [] };
-});
-import { escapeHTML as e, money } from "./ui.js";
-import {
-  addPreviewBook,
-  initContributorUI,
-  previewMessage,
-} from "./contributor-ui.js";
+import { initMarketplace } from "./marketplace.js";
+import { escapeHTML as e, money, toast } from "./ui.js";
 
-initContributorUI();
+initMarketplace();
+const main = document.querySelector("main");
 const id = new URLSearchParams(location.search).get("id") || "";
+let unavailable = false;
 const book = id
   ? await api("/books/" + encodeURIComponent(id))
       .then(bookModel)
-      .catch(() => null)
+      .catch((error) => {
+        unavailable = ![400, 404].includes(error.status);
+        return null;
+      })
   : null;
-const main = document.querySelector("main");
 if (!book) {
   main.innerHTML =
-    '<section class="pd-info card"><h1>Book Not Found</h1><p>This sample listing is unavailable.</p><a href="products.html">Browse books</a></section>';
+    '<section class="pd-info card"><h1>' +
+    (unavailable ? "Couldn’t load this book" : "Book not found") +
+    "</h1><p>" +
+    (unavailable
+      ? "Try refreshing the page."
+      : "This listing is unavailable.") +
+    '</p><a class="text-link" href="products.html">Browse books</a></section>';
   document.querySelector(".breadcrumb").hidden = true;
 } else {
   document.title = book.title + " | RSU Academic Book Marketplace";
-  const department = departments.find(
-    (item) => item.id === book.department,
-  ) || { name: book.departmentName || "Academic books" };
+  const departmentName = book.departmentName || "Academic books";
   document.querySelector(".pd-info h1").textContent = book.title + "";
   document.querySelector(".pd-author span").textContent = "By " + book.author;
   const chips = document.querySelectorAll(".pd-meta .chip");
-  chips[0].textContent = book.course + " · " + department.name;
+  chips[0].textContent = [book.course, departmentName]
+    .filter(Boolean)
+    .join(" · ");
   chips[1].textContent = book.level + " Level";
   document.querySelector(".viewing").hidden = true;
   document
@@ -45,7 +42,7 @@ if (!book) {
       (node, index) =>
         (node.textContent = [
           book.edition,
-          book.isbn,
+          book.isbn || "Not listed",
           book.format,
           book.condition,
         ][index]),
@@ -53,14 +50,12 @@ if (!book) {
   document.querySelector(".price").textContent = money(book.price);
   document.querySelector(".price-old").hidden = true;
   document.querySelector(".save").hidden = true;
-  document.querySelector(".price-note").textContent =
-    "Price per copy. Your final total is confirmed at checkout.";
+  document.querySelector(".price-note").textContent = "Per copy";
   document.querySelector(".stock div").textContent =
     book.stock + " copies available";
   document.querySelector(".lecturer-name strong").textContent = book.seller;
-  document.querySelector(".lecturer-dept").textContent = book.sellerType + "";
-  document.querySelector(".lecturer-stats").textContent =
-    "Approved marketplace seller.";
+  document.querySelector(".lecturer-dept").hidden = true;
+  document.querySelector(".lecturer-stats").hidden = true;
   document.querySelector(".lecturer .verified").textContent = "Approved seller";
   document.querySelector(".lecturer .avatar").textContent = book.seller
     .replace(/^(Dr|Prof)\. /, "")
@@ -68,8 +63,8 @@ if (!book) {
     .map((part) => part[0])
     .slice(0, 2)
     .join("");
-  document.querySelector(".tag-recommended").textContent = "COURSE REFERENCE";
-  document.querySelector(".tag-stamp").textContent = "Book cover";
+  document.querySelector(".tag-recommended").hidden = true;
+  document.querySelector(".tag-stamp").hidden = true;
   const shield = document.querySelector(".shield");
   shield.querySelector("h2").textContent =
     "Check the edition and physical copy";
@@ -79,24 +74,27 @@ if (!book) {
     "Inspect the actual book at collection.";
   document.querySelector(".collect").innerHTML =
     "<legend>Seller collection options</legend>" +
-    book.fulfilment_options
-      .map((option) => "<p>" + e(option.title) + "</p>")
-      .join("");
+    (book.fulfilment_options.length
+      ? book.fulfilment_options
+          .map((option) => "<p>" + e(option.title) + "</p>")
+          .join("")
+      : "<p>No active collection options. Check back later.</p>");
   const crumb = document.querySelector(".breadcrumb ol");
   crumb.innerHTML =
     '<li><a href="index.html">Home</a></li><li><a href="products.html?department=' +
     encodeURIComponent(book.department) +
     '">' +
-    e(department.name) +
-    '</a></li><li aria-current="page">' +
-    e(book.title) +
-    "</li>";
+    e(departmentName) +
+    '</a></li><li aria-current="page">Book details</li>';
 
   const cover = document.querySelector(".gallery-main img");
   const gallery = book.gallery || [book.image];
+  cover.fetchPriority = "high";
   cover.src = "" + book.image;
   cover.alt = "Book cover for " + book.title;
   const thumbHost = document.querySelector(".thumbs");
+  thumbHost.hidden = gallery.length < 2;
+  document.querySelector(".inspect-hint").hidden = gallery.length < 2;
   thumbHost.innerHTML = gallery
     .map(
       (file, index) =>
@@ -127,10 +125,17 @@ if (!book) {
   let quantity = 1;
   const minus = document.querySelector("#minus"),
     plus = document.querySelector("#plus");
+  const add = document.querySelector(".add-cart");
+  add.dataset.addBook = book.id;
+  add.disabled = !book.stock || !book.fulfilment_options.length;
   function renderQuantity() {
     document.querySelector("#qty").textContent = quantity;
-    document.querySelector("#cart-label").textContent =
-      "Add to cart (" + money(book.price * quantity) + ")";
+    add.dataset.quantity = quantity;
+    document.querySelector("#cart-label").textContent = !book.stock
+      ? "Out of stock"
+      : !book.fulfilment_options.length
+        ? "Collection unavailable"
+        : "Add to cart (" + money(book.price * quantity) + ")";
     minus.disabled = quantity <= 1;
     plus.disabled = quantity >= book.stock;
   }
@@ -142,9 +147,6 @@ if (!book) {
     quantity = Math.min(book.stock, quantity + 1);
     renderQuantity();
   });
-  document
-    .querySelector(".add-cart")
-    .addEventListener("click", () => addPreviewBook(book.id, quantity));
   document.querySelector(".btn-soft").hidden = true;
   document.querySelector(".btn-light").href =
     "products.html?seller_id=" + book.sellerId;
@@ -223,50 +225,54 @@ if (!book) {
     });
   });
   selectTab(0);
-  const related = books
-    .filter((item) => item.id !== book.id)
-    .sort(
-      (a, b) =>
-        Number(b.department === book.department) -
-        Number(a.department === book.department),
-    )
-    .slice(0, 3);
+  const companion = document.querySelector(".companion-grid");
+  companion.replaceChildren();
   document.querySelector(".companion-head h2").textContent = "More Books";
   document.querySelector(".companion-head p").textContent =
     "More available learning materials.";
   document.querySelector(".companion-head a").href =
     "products.html?department=" + encodeURIComponent(book.department);
-  document.querySelector(".companion-grid").innerHTML = related
-    .map(
-      (item) =>
-        '<article class="comp-card"><div class="comp-img"><img src="' +
-        e(item.image) +
-        '" alt="Book cover for ' +
-        e(item.title) +
-        '" loading="lazy" width="480" height="560"><span class="comp-badge">' +
-        e(item.condition) +
-        '</span></div><div class="comp-body"><p class="comp-ref">' +
-        e(item.course) +
-        '</p><h3><a href="product.html?id=' +
-        encodeURIComponent(item.id) +
-        '">' +
-        e(item.title) +
-        "</a></h3><p>" +
-        e(item.edition) +
-        '</p></div><div class="comp-foot"><div><span>Book price</span><strong>' +
-        money(item.price) +
-        '</strong></div><button type="button" class="btn-add" data-related-id="' +
-        e(item.id) +
-        '">Add</button></div></article>',
+  api(`/books?department_id=${encodeURIComponent(book.departmentId)}&limit=4`)
+    .then((items) =>
+      items
+        .map(bookModel)
+        .filter((item) => item.id !== book.id)
+        .slice(0, 3),
     )
-    .join("");
-  document
-    .querySelectorAll("[data-related-id]")
-    .forEach((button) =>
-      button.addEventListener("click", () =>
-        addPreviewBook(button.dataset.relatedId),
-      ),
-    );
+    .then((related) => {
+      if (!related.length) companion.closest("section").hidden = true;
+      companion.innerHTML = related
+        .map(
+          (item) =>
+            '<article class="comp-card"><div class="comp-img"><img src="' +
+            e(item.image) +
+            '" alt="Book cover for ' +
+            e(item.title) +
+            '" loading="lazy" width="480" height="560"><span class="comp-badge">' +
+            e(item.condition) +
+            '</span></div><div class="comp-body"><p class="comp-ref">' +
+            e(item.course) +
+            '</p><h3><a href="product.html?id=' +
+            encodeURIComponent(item.id) +
+            '">' +
+            e(item.title) +
+            "</a></h3><p>" +
+            e(item.edition) +
+            '</p></div><div class="comp-foot"><div><span>Book price</span><strong>' +
+            money(item.price) +
+            '</strong></div><button type="button" class="btn-add" data-add-book="' +
+            e(item.id) +
+            '" ' +
+            (item.stock ? "" : "disabled") +
+            ">" +
+            (item.stock ? "Add to cart" : "Out of stock") +
+            "</button></div></article>",
+        )
+        .join("");
+    })
+    .catch(() => {
+      companion.closest("section").hidden = true;
+    });
 }
 
 if (book) {
@@ -290,7 +296,7 @@ if (book) {
         .join("") ||
       "<p>No reviews yet. Reviews require a paid and collected purchase.</p>";
   };
-  load().catch((error) => previewMessage(error.message));
+  load().catch((error) => toast(error.message, "error"));
   block.querySelector("[data-review-form]").onsubmit = async (event) => {
     event.preventDefault();
     try {
@@ -303,13 +309,13 @@ if (book) {
       });
       await load();
     } catch (error) {
-      previewMessage(error.message);
+      toast(error.message, "error");
     }
   };
   block.querySelector("[data-save-book]").onclick = () =>
     api("/wishlist/" + book.id, { method: "PUT" })
-      .then(() => previewMessage("Book saved."))
-      .catch((error) => previewMessage(error.message));
+      .then(() => toast("Book saved."))
+      .catch((error) => toast(error.message, "error"));
 }
 
 document.querySelector("main").inert = false;

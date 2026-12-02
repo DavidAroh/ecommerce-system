@@ -88,6 +88,10 @@
   object-fit: cover;
 }
 
+.buy-row {
+  margin-block: 18px 24px;
+}
+
 .tag-recommended {
   position: absolute;
   top: 15px;
@@ -1035,6 +1039,20 @@
 
   .companion-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .pd-left {
+    display: contents;
+  }
+  .gallery-main {
+    aspect-ratio: auto;
+    height: clamp(210px, 52vw, 360px);
+  }
+  .pd-top {
+    gap: 16px;
+    padding-block: 20px;
+  }
+  .pd-top .shield {
+    order: 1;
   }
 }
 

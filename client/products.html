@@ -6,7 +6,10 @@
     <title>
       Browse Books &amp; Learning Materials | RSU Academic Book Marketplace
     </title>
+    <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/Home.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/browse.css" />
     <link rel="stylesheet" href="css/contributor-integration.css" />
     <link
@@ -77,51 +80,8 @@
       </symbol>
     </svg>
 
-    <header>
-      <div class="header-container">
-        <section class="logo">
-          <h2>RSU Academic Book Marketplace</h2>
-          <div class="logo-grid">
-            <p>PEER EXCHANGE</p>
-            <p>Campus Edition</p>
-          </div>
-        </section>
-        <section class="search-container">
-          <div class="search-content">
-            <span
-              ><svg><use href="#i-search" /></svg
-            ></span>
-            <input
-              type="search"
-              placeholder="Search books by title, department, course code (e.g. ENG 101)"
-              aria-label="Search books"
-            />
-          </div>
-        </section>
-        <section class="nav-container">
-          <ul id="links">
-            <li><a href="products.html">Browse</a></li>
-            <li><a href="index.html#departments">Departments</a></li>
-            <li><a href="index.html#lecturers">Lecturers</a></li>
-            <li><a href="register.html?role=seller">Sell Materials</a></li>
-            <li><a href="seller/listings.html">Lecturer Portal</a></li>
-          </ul>
-          <ul class="link-icons">
-            <li>
-              <a href="cart.html" aria-label="Cart"
-                ><svg class="bag"><use href="#i-bag" /></svg
-              ></a>
-              <p class="notif">2</p>
-            </li>
-            <li>
-              <a href="account.html" aria-label="Account"
-                ><svg class="user"><use href="#i-user" /></svg
-              ></a>
-            </li>
-          </ul>
-        </section>
-      </div>
-    </header>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header data-no-header-search></header>
 
     <div class="browse-bar">
       <nav aria-label="Breadcrumb" class="crumbs">
@@ -131,28 +91,26 @@
         <span aria-hidden="true">/</span>
         <strong>Browse Books &amp; Learning Materials</strong>
       </nav>
-      <div class="preview" role="group" aria-label="Preview state">
-        <span>PREVIEW STATE:</span>
-        <div class="segmented">
-          <button type="button" class="on" data-state="results">Results</button>
-          <button type="button" data-state="loading">Loading Skeleton</button>
-          <button type="button" data-state="empty">Zero Matches</button>
-        </div>
-      </div>
     </div>
 
-    <main class="browse">
+    <p class="catalogue-loading" role="status">Loading catalogue…</p>
+    <main id="main" class="browse" inert>
       <!-- Search + active filters -->
       <section class="finder">
         <h1>Browse Books &amp; Learning Materials</h1>
         <div class="finder-row">
-          <label class="q-box">
+          <div class="q-box" role="search">
             <svg><use href="#i-search" /></svg>
-            <input type="search" value="" aria-label="Search materials" />
+            <input
+              type="search"
+              maxlength="100"
+              placeholder="Title, author, or course code…"
+              aria-label="Search materials"
+            />
             <button type="button" class="q-clear" aria-label="Clear search">
               <svg><use href="#i-x" /></svg>
             </button>
-          </label>
+          </div>
           <label class="sort">
             <span>Sort by:</span>
             <span class="select">
@@ -167,7 +125,7 @@
           </label>
         </div>
         <div class="finder-meta">
-          <p class="showing">
+          <p class="showing" role="status">
             <i></i> Showing <b>142</b> learning materials in
             <strong>Faculty of Engineering</strong>
           </p>
@@ -199,7 +157,15 @@
 
       <div class="browse-layout">
         <!-- Filters -->
-        <aside class="filters">
+        <button
+          type="button"
+          class="catalogue-filter-toggle"
+          aria-expanded="false"
+          aria-controls="catalogue-filters"
+        >
+          <svg aria-hidden="true"><use href="#i-sliders" /></svg> Filters
+        </button>
+        <aside class="filters" id="catalogue-filters">
           <div class="filters-head">
             <h2>
               <svg><use href="#i-sliders" /></svg> Filters
