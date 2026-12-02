@@ -41,7 +41,13 @@ const schema = z.object({
 });
 
 export function parseConfig(environment = process.env) {
-  const result = schema.safeParse(environment);
+  const result = schema.safeParse({
+    ...environment,
+    FRONTEND_ORIGIN:
+      environment.FRONTEND_ORIGIN ||
+      environment.RENDER_EXTERNAL_URL ||
+      "http://localhost:5500",
+  });
   if (!result.success) {
     throw new Error(
       `Invalid environment fields: ${result.error.issues.map((issue) => issue.path.join(".")).join(", ")}`,

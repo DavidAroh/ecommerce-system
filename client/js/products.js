@@ -1,8 +1,17 @@
-import { books, departments } from "./catalog-data.js";
+import { catalogue } from "./live-data.js";
+document.querySelector("main").inert = true;
+const { books, departments } = await catalogue().catch((error) => {
+  const box = document.createElement("p");
+  box.setAttribute("role", "alert");
+  box.textContent = error.message;
+  document.querySelector("main").prepend(box);
+  return { books: [], departments: [] };
+});
 import { escapeHTML as e, money } from "./ui.js";
 import { addPreviewBook, initContributorUI } from "./contributor-ui.js";
 
 initContributorUI();
+document.querySelector(".preview")?.remove();
 const search = document.querySelector(".q-box input");
 const price = document.querySelector("#max-price");
 const sort = document.querySelector(".sort select");
@@ -49,12 +58,12 @@ fields[2].innerHTML =
     .join("") +
   "</div>";
 fields[3].innerHTML =
-  "<legend>Collection</legend><p>Locations and operating arrangements are unconfigured. Choose a seller option only when connecting real checkout.</p>";
+  "<legend>Collection</legend><p>Select a seller collection option during checkout.</p>";
 const verified = document.querySelector(".verified-toggle");
 verified.querySelector("input").checked = false;
 verified.querySelector("input").disabled = true;
 verified.querySelector("span").innerHTML =
-  "<b>Sample seller profiles</b>Verification is not connected";
+  "<b>Seller approval</b>Approved marketplace listings";
 sort.replaceChildren(
   ...[
     ["newest", "Catalogue order"],
@@ -113,7 +122,7 @@ function bookCard(book) {
   return (
     '<article class="book"><a class="cover" href="' +
     target +
-    '"><img src="assets/books/' +
+    '"><img src="' +
     e(book.image) +
     '" alt="Sample cover for ' +
     e(book.title) +
@@ -127,7 +136,7 @@ function bookCard(book) {
     target +
     '">' +
     e(book.title) +
-    ' (Sample)</a></h3><p class="by">By ' +
+    '</a></h3><p class="by">By ' +
     e(book.author) +
     " · " +
     e(book.edition) +
@@ -137,9 +146,9 @@ function bookCard(book) {
     book.level +
     ' Level</p><div class="hub"><span>' +
     book.stock +
-    ' sample copies</span><b>Collection unconfigured</b></div><div class="seller"><span class="nm">' +
+    ' copies available</span><b>Seller collection</b></div><div class="seller"><span class="nm">' +
     e(book.seller) +
-    '</span><span class="role">Sample profile</span></div><div class="buy"><div><small>SAMPLE PRICE</small><strong>' +
+    '</span><span class="role">Marketplace seller</span></div><div class="buy"><div><small>BOOK PRICE</small><strong>' +
     money(book.price) +
     '</strong></div><button type="button" class="btn-req" data-book-id="' +
     e(book.id) +
@@ -188,7 +197,7 @@ function render(sync = true) {
     .map(bookCard)
     .join("");
   const heading = document.querySelector(".showing");
-  heading.textContent = matches.length + " sample learning materials";
+  heading.textContent = matches.length + " learning materials";
   heading.setAttribute("role", "status");
   document.querySelector("#price-out").textContent = money(price.value);
   price.style.setProperty(
@@ -227,7 +236,7 @@ function render(sync = true) {
     Math.min(page * pageSize, matches.length) +
     " of " +
     matches.length +
-    " sample materials";
+    " materials";
   const controls = pager.querySelector("ul");
   controls.replaceChildren();
   for (const [label, next, disabled] of [
@@ -326,3 +335,6 @@ grid.addEventListener("click", (event) => {
   if (button) addPreviewBook(button.dataset.bookId);
 });
 render(false);
+
+document.querySelector("main").inert = false;
+document.body.dataset.liveReady = "true";

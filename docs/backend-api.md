@@ -1,6 +1,8 @@
 # Backend API contract
 
-Current implementation: 30 November 2026. Base URL: `/api`. All private routes require `Authorization: Bearer <Supabase access token>`. Registration role requests do not grant privileges. The server loads current roles and account status from PostgreSQL and checks Supabase identity/email verification on each private request.
+Current implementation: 2 December 2026. Base URL: `/api`. Express also serves the connected frontend at the same origin (`http://localhost:3001` locally). All private routes require `Authorization: Bearer <Supabase access token>`. Registration role requests do not grant privileges. The server loads current roles and account status from PostgreSQL and checks Supabase identity/email verification on each private request.
+
+Buyer and administrator order detail responses include `payment_reference` when a gateway reference exists, otherwise null. Seller responses omit it. The admin refund UI uses this verified reference; a browser return URL is never accepted as proof of payment. See [the frontend guide](frontend-backend-guide.md) for the current session, upload and checkout integration.
 
 ## Common conventions
 

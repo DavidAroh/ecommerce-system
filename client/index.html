@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+      content="RSU Academic Book Marketplace — academic books, course materials and student book exchange."
     />
     <title>Academic Book Hub | RSU Academic Book Marketplace</title>
     <link
@@ -20,13 +20,19 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
     <script type="module" src="js/index.js"></script>
+    <link rel="stylesheet" href="css/live.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/placeholder.svg"
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-header></header>
     <div class="preview-strip">
-      Design preview · Fictional sample books and profiles · Accounts, payments
-      and collection services are not connected
+      Tester environment · Sample inventory · Pay-on-collection records are for
+      testing. Online payments use test mode only.
     </div>
     <main id="main">
       <section class="home-hero">
@@ -251,16 +257,17 @@
               <summary>How do I check the textbook edition?</summary>
               <p>
                 Compare the edition, author and ISBN with the reading list
-                supplied by your lecturer. Course tags in this preview are
-                illustrative, not official syllabus endorsements.
+                supplied by your lecturer. Course tags are illustrative, not
+                official syllabus endorsements.
               </p>
             </details>
             <details>
               <summary>Can I place a real order or pay now?</summary>
               <p>
-                No. This is a frontend design preview. Checkout creates a
-                temporary sample summary in your browser. It does not reserve
-                inventory, collect money, or notify a seller.
+                Yes. Sign in, add available books and choose an active seller
+                collection option. Pay-on-collection orders are stored
+                immediately. Online payments appear only when Paystack test mode
+                is configured.
               </p>
             </details>
             <details>

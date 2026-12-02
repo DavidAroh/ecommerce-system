@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { getAccessToken, clearSession, redirectToLogin } from "./auth.js";
+import { getValidAccessToken, clearSession, redirectToLogin } from "./auth.js";
 
 export class ApiError extends Error {
   constructor(message, status = 0, code = "NETWORK_ERROR", details = []) {
@@ -11,7 +11,10 @@ export class ApiError extends Error {
 }
 
 // NFR-SEC: one fetch wrapper; tokens never leave the configured API origin.
-export async function api(path, { body, redirect401 = true, ...options } = {}) {
+export async function api(
+  path,
+  { body, redirect401 = true, envelope = false, ...options } = {},
+) {
   if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\"))
     throw new Error("Use an API-relative path.");
   const base = new URL(config.apiBaseURL, location.origin);
@@ -24,9 +27,13 @@ export async function api(path, { body, redirect401 = true, ...options } = {}) {
   const headers = new Headers(options.headers);
   headers.set("Accept", "application/json");
   headers.delete("Authorization");
-  const token = getAccessToken();
+  const token = await getValidAccessToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  if (body !== undefined && !(body instanceof FormData))
+  if (
+    body !== undefined &&
+    !(body instanceof FormData) &&
+    !(body instanceof Blob)
+  )
     headers.set("Content-Type", "application/json");
   const timeout = AbortSignal.timeout(15000);
   const signal = options.signal
@@ -43,7 +50,7 @@ export async function api(path, { body, redirect401 = true, ...options } = {}) {
       body:
         body === undefined
           ? undefined
-          : body instanceof FormData
+          : body instanceof FormData || body instanceof Blob
             ? body
             : JSON.stringify(body),
     });
@@ -80,5 +87,5 @@ export async function api(path, { body, redirect401 = true, ...options } = {}) {
       payload?.error?.details,
     );
   }
-  return payload?.data ?? payload;
+  return envelope ? payload : (payload?.data ?? payload);
 }

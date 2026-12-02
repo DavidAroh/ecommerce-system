@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="RSU Academic Book Marketplace — academic books, course materials and student exchange design preview."
+      content="RSU Academic Book Marketplace — academic books, course materials and student book exchange."
     />
     <title>Sign In | RSU Academic Book Marketplace</title>
     <link
@@ -20,13 +20,19 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
     <script type="module" src="js/login.js"></script>
+    <link rel="stylesheet" href="css/live.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/placeholder.svg"
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-header></header>
     <div class="preview-strip">
-      Design preview · Fictional sample books and profiles · Accounts, payments
-      and collection services are not connected
+      Tester environment · Sample inventory · Pay-on-collection records are for
+      testing. Online payments use test mode only.
     </div>
     <main id="main" class="container page-main">
       <div class="auth-layout">
@@ -64,10 +70,7 @@
           <p class="overline">Student & lecturer access</p>
           <h1>Welcome Back</h1>
           <p>Sign in to manage your academic book activity.</p>
-          <form
-            inert
-            data-preview-form="Sign-in is not connected. No account session has been created."
-          >
+          <form inert data-auth-form>
             <div class="field">
               <label for="email">Email address</label
               ><input
@@ -89,7 +92,7 @@
                 autocomplete="current-password"
                 placeholder="Enter your password"
                 required
-                maxlength="150"
+                maxlength="128"
               />
             </div>
             <div class="row between">
@@ -104,10 +107,9 @@
                 >Forgot password?</a
               >
             </div>
-            <button class="btn btn--primary full">Sign In · Preview</button>
+            <button class="btn btn--primary full">Sign in</button>
             <p class="field-hint">
-              Authentication is not connected. Use fictional details to review
-              the form; nothing is transmitted or stored.
+              Sign in with your verified marketplace account.
             </p>
           </form>
           <p class="auth-footer">

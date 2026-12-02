@@ -1,101 +1,62 @@
-import { findBook } from "./catalog-data.js";
-import { readCart, writeCart } from "./preview-state.js";
-
-let messageTimer;
-
-export function previewMessage(message) {
-  let region = document.querySelector("[data-contributor-toast]");
-  if (!region) {
-    region = document.createElement("p");
-    region.dataset.contributorToast = "";
-    region.setAttribute("role", "status");
-    document.body.append(region);
-  }
-  region.textContent = message;
-  region.hidden = false;
-  clearTimeout(messageTimer);
-  messageTimer = setTimeout(() => (region.hidden = true), 5000);
-}
-
-export function addPreviewBook(id, quantity = 1) {
-  const book = findBook(id);
-  if (!book || !Number.isSafeInteger(quantity) || quantity < 1) return false;
-  const cart = readCart();
-  const item = cart.find((row) => row.id === id);
-  if ((item?.quantity || 0) + quantity > book.stock) {
-    previewMessage("The sample quantity exceeds the available copies.");
+import { api } from "./api.js";
+import { getUser, redirectToLogin } from "./auth.js";
+import { initUI, toast } from "./ui.js";
+export const previewMessage = (message) => toast(message);
+export async function addPreviewBook(id, quantity = 1) {
+  if (!getUser()) {
+    redirectToLogin();
     return false;
   }
-  if (item) item.quantity += quantity;
-  else cart.push({ id, quantity });
   try {
-    writeCart(cart);
-    previewMessage("Sample book added to the preview cart.");
-    return true;
-  } catch {
-    previewMessage(
-      "Browser storage is unavailable. The sample cart was not saved.",
+    const cart = await api("/cart/items", {
+      method: "POST",
+      body: { book_id: id, quantity },
+    });
+    window.dispatchEvent(
+      new CustomEvent("cart:changed", { detail: { count: cart.count } }),
     );
+    document
+      .querySelectorAll(".notif")
+      .forEach((n) => (n.textContent = cart.count));
+    toast("Book added to your cart.");
+    return true;
+  } catch (error) {
+    toast(error.message, "error");
     return false;
   }
 }
-
 export function initContributorUI() {
-  if (document.querySelector("[data-design-notice]")) return;
-  const notice = document.createElement("aside");
-  notice.dataset.designNotice = "";
-  notice.id = "design-notice";
-  notice.setAttribute("aria-label", "Design preview information");
-  const text = document.createElement("p");
-  text.textContent =
-    "Design preview with fictional data. No real order, OTP, desk notification, escrow, payment release or official campus hub is provided here.";
-  notice.append(text);
-  const nav = document.createElement("nav");
-  nav.setAttribute("aria-label", "Preview navigation");
-  for (const [label, path] of [
-    ["Home", "index.html"],
-    ["Catalogue", "products.html"],
-    ["Preview cart", "cart.html"],
-    ["Account", "account.html"],
-    ["Tracker 13", "page13.html"],
-    ["Tracker 14", "page14.html"],
-    ["Tracker 13 v2", "page13-v2.html"],
-    ["Tracker 14 v2", "page14-v2.html"],
-  ]) {
-    const link = document.createElement("a");
-    link.textContent = label;
-    link.href = path;
-    nav.append(link);
-  }
-  notice.append(nav);
-  document.body.prepend(notice);
-
-  const updateCount = () => {
-    const count = readCart().reduce((sum, item) => sum + item.quantity, 0);
-    document.querySelectorAll(".notif, [data-cart-count]").forEach((node) => {
-      node.textContent = count;
-      node.setAttribute("aria-label", `${count} sample cart items`);
-    });
-  };
-  window.addEventListener("cart:changed", updateCount);
-  window.addEventListener("storage", updateCount);
-  updateCount();
-
-  const headerSearch = document.querySelector('header input[type="search"]');
-  headerSearch?.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter") return;
-    event.preventDefault();
-    const target = new URL("products.html", location.href);
-    target.searchParams.set("search", headerSearch.value.trim());
-    location.assign(target.href);
-  });
-
-  document.querySelectorAll('a[href=""], a[href="#"]').forEach((link) => {
-    link.addEventListener("click", (event) => {
+  initUI();
+  const bar = document.createElement("aside");
+  bar.dataset.designNotice = "";
+  bar.innerHTML =
+    '<nav aria-label="Marketplace"><a href="index.html">Home</a><a href="products.html">Catalogue</a><a href="cart.html">Cart</a><a href="account.html">My account</a><a href="seller/listings.html">Seller portal</a>' +
+    (getUser()?.role === "admin"
+      ? '<a href="admin/dashboard.html">Administration</a>'
+      : "") +
+    "</nav>";
+  document.body.prepend(bar);
+  const search = document.querySelector("header input[type=search]");
+  search?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
       event.preventDefault();
-      previewMessage(
-        "This link is a design placeholder. No service was contacted.",
+      location.assign(
+        "products.html?search=" + encodeURIComponent(search.value.trim()),
       );
-    });
+    }
   });
+  document.querySelectorAll('a[href=""],a[href="#"]').forEach((a) => {
+    a.href = "account.html";
+  });
+  if (getUser())
+    api("/cart", { redirect401: false })
+      .then((cart) => {
+        document
+          .querySelectorAll(".notif")
+          .forEach((n) => (n.textContent = cart.count));
+        window.dispatchEvent(
+          new CustomEvent("cart:changed", { detail: { count: cart.count } }),
+        );
+      })
+      .catch(() => {});
 }

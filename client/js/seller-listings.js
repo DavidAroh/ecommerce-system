@@ -1,586 +1,464 @@
-import {
-  escapeHTML as e,
-  money,
-  toast,
-  setFieldError,
-  renderState,
-} from "./ui.js";
+import { api } from "./api.js";
+import { readAll } from "./live-data.js";
 import { initSellerShell } from "./seller-shell.js";
-import { sellerIcon as icon } from "./seller-icons.js";
-import {
-  books as seedBooks,
-  stats,
-  HUBS,
-  FORMATS,
-  CONDITIONS,
-  STATUS_META,
-  stockLevel,
-} from "./seller-data.js";
+import { money } from "./ui.js";
+import { e, handle, field, selectField, errorState, toast } from "./live-ui.js";
 import { downloadCSV } from "./seller-csv.js";
-
-initSellerShell();
-
-const PAGE_SIZE = 5;
-const TABS = [
-  ["active", "Active"],
-  ["draft", "Drafts"],
-  ["pending", "Pending Review"],
-  ["archived", "Inactive / Archived"],
-];
-
-const $ = (selector, root = document) => root.querySelector(selector);
-const els = {
-  stats: $("[data-seller-stats]"),
-  tabs: $("[data-seller-tabs]"),
-  search: $("[data-filter-search]"),
-  course: $("[data-filter-course]"),
-  level: $("[data-filter-level]"),
-  stock: $("[data-filter-stock]"),
-  selectAll: $("[data-select-all]"),
-  selectAllLabel: $("[data-select-all-label]"),
-  selectedLabel: $("[data-selected-label]"),
-  bulkOpen: $("[data-bulk-open]"),
-  table: $("[data-book-table]"),
-  pagination: $("[data-pagination]"),
-  addDialog: $('[data-dialog="add"]'),
-  bulkDialog: $('[data-dialog="bulk"]'),
-  addForm: $("[data-add-form]"),
-  bulkForm: $("[data-bulk-form]"),
-};
-
-const state = {
-  books: seedBooks.map((book) => ({ ...book })),
-  tab: "active",
-  search: "",
-  course: "all",
-  level: "all",
-  stock: "all",
-  page: 1,
-  selected: new Set(),
-};
-
-/* ---------- Data helpers ---------- */
-function visibleBooks() {
-  const term = state.search.toLowerCase().trim();
-  const digits = term.replace(/[\s-]/g, "");
-  return state.books.filter((book) => {
-    if (book.status !== state.tab) return false;
-    const haystack = [
-      book.title,
-      book.course,
-      book.author,
-      book.courseRef,
-      book.isbn,
-    ]
-      .join(" ")
-      .toLowerCase();
-    const isbnMatch =
-      digits.length >= 4 &&
-      (book.isbn || "").replace(/-/g, "").includes(digits);
-    return (
-      (!term || haystack.includes(term) || isbnMatch) &&
-      (state.course === "all" || book.course === state.course) &&
-      (state.level === "all" || String(book.level) === state.level) &&
-      (state.stock === "all" || stockLevel(book.copies) === state.stock)
+const main = document.querySelector("main");
+try {
+  const me = await initSellerShell();
+  if (me) {
+    const [departments, courses] = await Promise.all([
+      readAll("/departments"),
+      readAll("/courses"),
+    ]);
+    let books = [],
+      tab = "all",
+      selected = new Set();
+    const table = document.querySelector("[data-book-table]");
+    const notice = main.querySelector(".notice p");
+    if (notice)
+      notice.textContent =
+        "Inventory is stored in the database. Published content changes require review. Stock edits use revision checks.";
+    const search = document.querySelector("[data-filter-search]"),
+      department = document.querySelector("[data-filter-course]"),
+      level = document.querySelector("[data-filter-level]"),
+      stock = document.querySelector("[data-filter-stock]");
+    department.replaceChildren(
+      new Option("All departments", "all"),
+      ...departments.map((d) => new Option(d.name, d.id)),
     );
-  });
-}
-
-/* ---------- Rendering ---------- */
-function renderStats() {
-  const active = state.books.filter((b) => b.status === "active").length;
-  const cards = [
-    {
-      title: "Prescribed Materials",
-      icon: "book",
-      value: String(state.books.length),
-      suffix: "Across 4 Semesters",
-      note: `${active} Active in Student Exchange`,
-    },
-    {
-      title: "Hub Custody Balance",
-      icon: "box",
-      value: String(stats.hubBalance),
-      suffix: "Verified Copies",
-      note: stats.hubDetail,
-    },
-    {
-      title: "Inventory Realization",
-      icon: "wallet",
-      value: money(stats.realization),
-      suffix: "",
-      note: stats.realizationNote,
-    },
-    {
-      title: "Student Acquisition Rate",
-      icon: "trending",
-      value: stats.acquisitionRate,
-      suffix: stats.acquisitionTrend,
-      note: stats.acquisitionNote,
-    },
-  ];
-  els.stats.innerHTML = cards
-    .map(
-      (c) => `<article class="seller-stat">
-        <header><span>${e(c.title)}</span>${icon(c.icon)}</header>
-        <p class="seller-stat__value"><strong>${e(c.value)}</strong>${c.suffix ? `<small>${e(c.suffix)}</small>` : ""}</p>
-        <p class="seller-stat__note">${e(c.note)}</p>
-      </article>`,
-    )
-    .join("");
-}
-
-function buildTabs() {
-  els.tabs.innerHTML = TABS.map(
-    ([key, label]) =>
-      `<button type="button" role="tab" class="seller-tab" data-tab="${key}">${label}<span class="seller-count" data-count>0</span></button>`,
-  ).join("");
-}
-
-function updateTabs() {
-  els.tabs.querySelectorAll("[data-tab]").forEach((button) => {
-    const key = button.dataset.tab;
-    const selected = key === state.tab;
-    button.setAttribute("aria-selected", String(selected));
-    button.tabIndex = selected ? 0 : -1;
-    button.querySelector("[data-count]").textContent = state.books.filter(
-      (b) => b.status === key,
-    ).length;
-  });
-}
-
-function populateSelects() {
-  const courses = [...new Set(state.books.map((b) => b.course))].sort();
-  els.course.innerHTML =
-    '<option value="all">All Prescribed Courses</option>' +
-    courses.map((c) => `<option value="${e(c)}">${e(c)}</option>`).join("");
-  els.course.value = courses.includes(state.course) ? state.course : "all";
-
-  const hubOptions = HUBS.map(
-    (h) => `<option value="${e(h)}">${e(h)}</option>`,
-  ).join("");
-  $("#add-hub").innerHTML = hubOptions;
-  $("#bulk-hub").innerHTML =
-    '<option value="">Choose a hub…</option>' + hubOptions;
-  $("#add-format").innerHTML = FORMATS.map(
-    (f) => `<option>${e(f)}</option>`,
-  ).join("");
-  $("#add-condition").innerHTML = CONDITIONS.map(
-    (c) => `<option>${e(c)}</option>`,
-  ).join("");
-}
-
-const stockCell = (book) => {
-  const level = stockLevel(book.copies);
-  const n = book.copies;
-  const text =
-    level === "out"
-      ? "Out of stock"
-      : level === "low"
-        ? `Low stock (${n} ${n === 1 ? "copy" : "copies"})`
-        : `${n} ${n === 1 ? "copy" : "copies"} ready`;
-  const hub = book.hub ? `${icon("pin")}${e(book.hub)}` : "Not allocated";
-  return `<div class="seller-stock seller-stock--${level}"><span class="seller-dot" aria-hidden="true"></span><div><strong>${text}</strong><small>${hub}</small></div></div>`;
-};
-
-const rowHTML = (book) => {
-  const checked = state.selected.has(book.id);
-  const status = STATUS_META[book.status];
-  const reference = book.isbn
-    ? `ISBN: ${book.isbn}`
-    : book.courseRef
-      ? `Course Ref: ${book.courseRef}`
-      : "ISBN: not provided";
-  return `<tr data-id="${e(book.id)}" class="${checked ? "is-selected" : ""}">
-    <td data-label="Select"><input type="checkbox" class="seller-checkbox" data-row-check value="${e(book.id)}" aria-label="Select ${e(book.title)}" ${checked ? "checked" : ""}></td>
-    <td data-label="Book & Course">
-      <div class="seller-book">
-        <img src="../${e(book.cover)}" alt="" width="56" height="76" loading="lazy">
-        <div>
-          <span class="seller-code">${e(book.course)}</span>
-          <small>${e(book.department)}</small>
-          <strong>${e(book.title)}</strong>
-          <small>${e(book.author)} · ${e(book.edition)}</small>
-          <span class="seller-meta"><code>${e(reference)}</code><span class="seller-tag">${e(book.tag)}</span></span>
-        </div>
-      </div>
-    </td>
-    <td data-label="Format & Condition"><span class="seller-format">${icon("book")}${e(book.format)}</span><span class="seller-chip">${e(book.condition)}</span></td>
-    <td data-label="Price"><strong class="seller-price">${money(book.price)}</strong><small>${e(book.priceNote)}</small></td>
-    <td data-label="Hub Custody & Availability">${stockCell(book)}</td>
-    <td data-label="Status"><span class="seller-status ${status.className}">${status.label}</span></td>
-    <td data-label="Action"><button type="button" class="text-button" data-preview-action="Editing a listing needs the seller API, which is not connected in this preview.">Edit</button></td>
-  </tr>`;
-};
-
-function renderTable(items) {
-  if (!items.length) {
-    renderState(els.table, {
-      title: "No books match these filters",
-      message: "Try a different tab, clear the search, or reset the filters.",
-    });
-    return;
-  }
-  els.table.innerHTML = `<div class="table-wrap"><table class="data-table seller-table">
-    <thead><tr>
-      <th scope="col"><span class="sr-only">Select</span></th>
-      <th scope="col">Book &amp; Course</th>
-      <th scope="col">Format &amp; Condition</th>
-      <th scope="col">Price</th>
-      <th scope="col">Hub Custody &amp; Availability</th>
-      <th scope="col">Status</th>
-      <th scope="col"><span class="sr-only">Action</span></th>
-    </tr></thead>
-    <tbody>${items.map(rowHTML).join("")}</tbody></table></div>`;
-}
-
-function renderBulkBar(list) {
-  const n = state.selected.size;
-  const allSelected =
-    list.length > 0 && list.every((b) => state.selected.has(b.id));
-  els.selectAll.checked = allSelected;
-  els.selectAll.indeterminate = n > 0 && !allSelected;
-  els.selectAll.disabled = list.length === 0;
-  els.selectAllLabel.textContent = `Select All (${list.length} ${list.length === 1 ? "Book" : "Books"})`;
-  els.selectedLabel.textContent = n
-    ? `${n} ${n === 1 ? "item" : "items"} selected`
-    : "No items selected";
-  els.bulkOpen.disabled = n === 0;
-}
-
-function renderPagination(total, pages, start, count) {
-  const label = STATUS_META[state.tab].short;
-  const summary = total
-    ? `Showing <b>${start + 1}–${start + count}</b> of <b>${total}</b> ${label} course books &amp; prescribed reading titles`
-    : `No ${label} titles to show`;
-  const numbers = Array.from({ length: pages }, (_, i) => i + 1)
-    .map(
-      (p) =>
-        `<button type="button" class="seller-page" data-page="${p}" ${p === state.page ? 'aria-current="page"' : ""} aria-label="Page ${p}">${p}</button>`,
-    )
-    .join("");
-  els.pagination.innerHTML = `<p>${summary}</p>
-    <nav class="seller-pager" aria-label="Pagination">
-      <button type="button" class="seller-page seller-page--text" data-page="prev" ${state.page === 1 ? "disabled" : ""}>Previous</button>
-      ${numbers}
-      <button type="button" class="seller-page seller-page--text" data-page="next" ${state.page === pages ? "disabled" : ""}>Next</button>
-    </nav>`;
-}
-
-function render() {
-  const list = visibleBooks();
-  const visibleIds = new Set(list.map((b) => b.id));
-  state.selected = new Set(
-    [...state.selected].filter((id) => visibleIds.has(id)),
-  );
-  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  state.page = Math.min(state.page, pages);
-  const start = (state.page - 1) * PAGE_SIZE;
-  const items = list.slice(start, start + PAGE_SIZE);
-
-  renderStats();
-  updateTabs();
-  renderTable(items);
-  renderBulkBar(list);
-  renderPagination(list.length, pages, start, items.length);
-}
-
-/* ---------- CSV export (client-side only) ---------- */
-
-function exportInventory() {
-  const list = visibleBooks();
-  const rows = state.selected.size
-    ? list.filter((b) => state.selected.has(b.id))
-    : list;
-  if (!rows.length) return toast("There are no books to export.", "error");
-  downloadCSV(
-    "rsu-inventory.csv",
-    [
-      ["Course Code", (b) => b.course],
-      ["Title", (b) => b.title],
-      ["Author", (b) => b.author],
-      ["Edition", (b) => b.edition],
-      ["ISBN / Course Ref", (b) => b.isbn || b.courseRef || ""],
-      ["Department", (b) => b.department],
-      ["Format", (b) => b.format],
-      ["Condition", (b) => b.condition],
-      ["Price (NGN)", (b) => b.price],
-      ["Copies", (b) => b.copies],
-      ["Hub", (b) => b.hub || "Not allocated"],
-      ["Status", (b) => STATUS_META[b.status].label],
-    ],
-    rows,
-  );
-  toast(
-    `Exported ${rows.length} ${rows.length === 1 ? "book" : "books"} to CSV (${state.selected.size ? "selected items" : "current view"}).`,
-  );
-}
-
-function exportSyllabus() {
-  const rows = state.books.filter((b) => b.status === "active");
-  downloadCSV(
-    "syllabus-manifest-2024-2025.csv",
-    [
-      ["Course Code", (b) => b.course],
-      ["Title", (b) => b.title],
-      ["Author", (b) => b.author],
-      ["Edition", (b) => b.edition],
-      ["ISBN / Course Ref", (b) => b.isbn || b.courseRef || ""],
-      ["Category", (b) => b.tag],
-    ],
-    rows,
-  );
-  toast(
-    `Syllabus manifest downloaded (${rows.length} active titles, sample data).`,
-  );
-}
-
-/* ---------- Dialogs ---------- */
-const openDialog = (dialog) =>
-  typeof dialog.showModal === "function"
-    ? dialog.showModal()
-    : dialog.setAttribute("open", "");
-
-document.addEventListener("click", (event) => {
-  const close = event.target.closest("[data-dialog-close]");
-  if (close) close.closest("dialog").close();
-});
-[els.addDialog, els.bulkDialog].forEach((dialog) => {
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close(); // backdrop click
-  });
-});
-els.addDialog.addEventListener("close", () => {
-  if (location.hash === "#add-book")
-    history.replaceState(null, "", location.pathname + location.search);
-});
-
-function openAddFromHash() {
-  if (location.hash === "#add-book" && !els.addDialog.open)
-    openDialog(els.addDialog);
-}
-window.addEventListener("hashchange", openAddFromHash);
-
-/* ---------- Add New Book (frontend simulation) ---------- */
-function validateAddForm(form) {
-  let ok = true;
-  const fail = (name, message) => {
-    setFieldError(form.elements[name], message);
-    if (message) ok = false;
-  };
-  const value = (name) => form.elements[name].value.trim();
-
-  fail(
-    "title",
-    value("title").length < 3
-      ? "Enter the book title (at least 3 characters)."
-      : "",
-  );
-  const courseMatch = value("course").match(/^([A-Za-z]{3})\s?(\d{3})$/);
-  fail("course", courseMatch ? "" : "Use a course code such as ENG 201.");
-  fail("author", value("author") ? "" : "Enter the author or committee name.");
-  fail("edition", value("edition") ? "" : "Enter the edition.");
-  const isbnDigits = value("isbn").replace(/[\s-]/g, "");
-  fail(
-    "isbn",
-    !value("isbn") || /^97[89]\d{10}$/.test(isbnDigits)
-      ? ""
-      : "ISBN-13 must be 13 digits starting 978 or 979.",
-  );
-  const price = Number(value("price"));
-  fail(
-    "price",
-    Number.isInteger(price) && price >= 100 && price <= 1000000
-      ? ""
-      : "Enter a whole-number price from 100 to 1,000,000.",
-  );
-  const copies = Number(value("copies"));
-  fail(
-    "copies",
-    value("copies") !== "" &&
-      Number.isInteger(copies) &&
-      copies >= 0 &&
-      copies <= 500
-      ? ""
-      : "Enter whole copies from 0 to 500.",
-  );
-
-  if (!ok) form.querySelector('[aria-invalid="true"]')?.focus();
-  return { ok, courseMatch, price, copies };
-}
-
-els.addForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = els.addForm;
-  const { ok, courseMatch, price, copies } = validateAddForm(form);
-  if (!ok) return;
-
-  const status = event.submitter?.value === "pending" ? "pending" : "draft";
-  const prefix = courseMatch[1].toUpperCase();
-  const courseCode = `${prefix} ${courseMatch[2]}`;
-  const v = (name) => form.elements[name].value.trim();
-
-  state.books.unshift({
-    id: `bk-${Date.now()}`,
-    course: courseCode,
-    department:
-      prefix === "MCE" ? "Mechanical Engineering" : "Faculty of Engineering",
-    title: v("title"),
-    author: v("author"),
-    edition: v("edition"),
-    isbn: v("isbn"),
-    tag: "Prescribed Reading",
-    level: Number(courseMatch[2][0]) * 100,
-    format: v("format"),
-    condition: v("condition"),
-    price,
-    priceNote: "Seller-set price",
-    copies,
-    hub: copies > 0 ? v("hub") : "",
-    status,
-    cover: "assets/books/catalog-01.jpg",
-  });
-
-  form.reset();
-  els.addDialog.close();
-  Object.assign(state, {
-    tab: status,
-    search: "",
-    course: "all",
-    level: "all",
-    stock: "all",
-    page: 1,
-  });
-  els.search.value = "";
-  els.level.value = "all";
-  els.stock.value = "all";
-  populateSelects();
-  render();
-  toast(
-    `"${v("title") || "Book"}" saved as ${STATUS_META[status].short} (frontend simulation, kept in memory only).`,
-  );
-});
-
-/* ---------- Bulk hub allocation (frontend simulation) ---------- */
-els.bulkOpen.addEventListener("click", () => {
-  $("[data-bulk-summary]").textContent =
-    `${state.selected.size} ${state.selected.size === 1 ? "listing" : "listings"} will be updated.`;
-  openDialog(els.bulkDialog);
-});
-
-els.bulkForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const hubInput = els.bulkForm.elements.hub;
-  const copiesInput = els.bulkForm.elements.copies;
-  const raw = copiesInput.value.trim();
-  let valid = true;
-
-  setFieldError(hubInput, hubInput.value ? "" : "Choose a hub location.");
-  if (!hubInput.value) valid = false;
-
-  let copies = null;
-  setFieldError(copiesInput, "");
-  if (raw !== "") {
-    copies = Number(raw);
-    if (!Number.isInteger(copies) || copies < 0 || copies > 500) {
-      setFieldError(
-        copiesInput,
-        "Enter a whole number from 0 to 500, or leave blank.",
-      );
-      valid = false;
+    level.replaceChildren(
+      new Option("All levels", "all"),
+      ...[100, 200, 300, 400, 500, 600, 700].map(
+        (n) => new Option(n + " Level", String(n)),
+      ),
+    );
+    stock.replaceChildren(
+      new Option("All stock", "all"),
+      new Option("Low stock (0–2)", "low"),
+      new Option("In stock", "in"),
+    );
+    const tabs = document.querySelector("[data-seller-tabs]");
+    tabs.innerHTML = [
+      ["all", "All"],
+      ["published", "Published"],
+      ["draft", "Draft"],
+      ["pending_review", "Pending review"],
+      ["rejected", "Rejected"],
+      ["paused", "Paused"],
+      ["archived", "Archived"],
+    ]
+      .map(
+        ([value, label]) =>
+          '<button class="btn btn--secondary" data-tab="' +
+          value +
+          '" aria-pressed="' +
+          (value === tab) +
+          '">' +
+          label +
+          "</button>",
+      )
+      .join("");
+    tabs.querySelectorAll("button").forEach(
+      (button) =>
+        (button.onclick = () => {
+          tab = button.dataset.tab;
+          tabs
+            .querySelectorAll("button")
+            .forEach((b) =>
+              b.setAttribute("aria-pressed", String(b === button)),
+            );
+          render();
+        }),
+    );
+    async function load() {
+      books = await readAll("/seller/books");
+      selected.clear();
+      render();
     }
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const rows = books.filter(
+        (b) =>
+          (tab === "all" || b.moderation_status === tab) &&
+          (!term ||
+            [b.title, b.author, b.isbn]
+              .join(" ")
+              .toLowerCase()
+              .includes(term)) &&
+          (department.value === "all" ||
+            b.department_id === department.value) &&
+          (level.value === "all" || String(b.academic_level) === level.value) &&
+          (stock.value === "all" ||
+            (stock.value === "low" ? b.stock_qty <= 2 : b.stock_qty > 0)),
+      );
+      table.innerHTML =
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Select</th><th>Book</th><th>Price / stock</th><th>State</th><th>Actions</th></tr></thead><tbody>' +
+        rows
+          .map(
+            (b) =>
+              '<tr><td><input type="checkbox" data-select="' +
+              b.id +
+              '" aria-label="Select ' +
+              e(b.title) +
+              '" ' +
+              (selected.has(b.id) ? "checked" : "") +
+              "></td><td><strong>" +
+              e(b.title) +
+              "</strong><small>" +
+              e(b.author) +
+              " · " +
+              e(b.edition) +
+              "</small></td><td>" +
+              money(b.price) +
+              "<small>" +
+              b.stock_qty +
+              " copies</small></td><td>" +
+              e(b.moderation_status) +
+              "<small>" +
+              e(b.moderation_note || "") +
+              "</small></td><td>" +
+              (b.moderation_status !== "archived"
+                ? '<button class="text-button" data-edit="' +
+                  b.id +
+                  '">Edit</button>'
+                : "") +
+              (["draft", "rejected", "paused"].includes(b.moderation_status)
+                ? '<button class="text-button" data-state="pending_review" data-id="' +
+                  b.id +
+                  '">Submit for review</button>'
+                : "") +
+              (b.moderation_status === "published"
+                ? '<a href="../product.html?id=' +
+                  b.id +
+                  '">Public page</a><button class="text-button" data-state="paused" data-id="' +
+                  b.id +
+                  '">Pause</button>'
+                : "") +
+              (b.moderation_status !== "archived"
+                ? '<button class="text-button" data-state="archived" data-id="' +
+                  b.id +
+                  '">Archive</button>'
+                : "") +
+              "</td></tr>",
+          )
+          .join("") +
+        "</tbody></table></div>" +
+        (rows.length ? "" : "<p>No matching books.</p>");
+      document.querySelector("[data-seller-stats]").innerHTML = [
+        ["Total listings", books.length],
+        [
+          "Published",
+          books.filter((b) => b.moderation_status === "published").length,
+        ],
+        ["Low stock", books.filter((b) => b.stock_qty <= 2).length],
+      ]
+        .map(
+          ([label, value]) =>
+            '<article class="stat-card"><p>' +
+            label +
+            "</p><strong>" +
+            value +
+            "</strong></article>",
+        )
+        .join("");
+      document.querySelector("[data-pagination]").textContent =
+        rows.length + " matching listings";
+      table
+        .querySelectorAll("[data-edit]")
+        .forEach(
+          (b) =>
+            (b.onclick = () =>
+              edit(b.dataset.edit).catch((error) =>
+                toast(error.message, "error"),
+              )),
+        );
+      table.querySelectorAll("[data-state]").forEach(
+        (b) =>
+          (b.onclick = async () => {
+            b.disabled = true;
+            try {
+              await api("/seller/books/" + b.dataset.id + "/status", {
+                method: "POST",
+                body: { status: b.dataset.state },
+              });
+              await load();
+            } catch (error) {
+              toast(error.message, "error");
+              b.disabled = false;
+            }
+          }),
+      );
+      table.querySelectorAll("[data-select]").forEach(
+        (input) =>
+          (input.onchange = () => {
+            if (input.checked) selected.add(input.dataset.select);
+            else selected.delete(input.dataset.select);
+          }),
+      );
+    }
+    const dialog = document.querySelector("[data-dialog=add]");
+    async function edit(id) {
+      let current = id ? await api("/seller/books/" + id) : null;
+      dialog.innerHTML =
+        '<form class="seller-dialog__body" data-live-book><h2>' +
+        (id ? "Edit book" : "Create book draft") +
+        "</h2>" +
+        field("Title", "title", "text", current?.title || "") +
+        field("Author", "author", "text", current?.author || "") +
+        field("Edition", "edition", "text", current?.edition || "") +
+        field("ISBN", "isbn", "text", current?.isbn || "", false) +
+        field(
+          "Description",
+          "description",
+          "text",
+          current?.description || "",
+          false,
+        ) +
+        selectField(
+          "Department",
+          "department_id",
+          departments.map((d) => [d.id, d.name]),
+          current?.department_id,
+        ) +
+        selectField(
+          "Academic level",
+          "academic_level",
+          [100, 200, 300, 400, 500, 600, 700].map((n) => [n, n + " Level"]),
+          current?.academic_level || 200,
+        ) +
+        selectField(
+          "Format",
+          "format",
+          [
+            ["paperback", "Paperback"],
+            ["hardcover", "Hardcover"],
+            ["spiral_bound", "Spiral Bound"],
+          ],
+          current?.format,
+        ) +
+        selectField(
+          "Condition",
+          "condition",
+          [
+            ["new", "New"],
+            ["like_new", "Like new"],
+            ["very_good", "Very good"],
+            ["good", "Good"],
+            ["fair", "Fair"],
+          ],
+          current?.condition,
+        ) +
+        field(
+          "Condition notes",
+          "condition_notes",
+          "text",
+          current?.condition_notes || "",
+          false,
+        ) +
+        field("Price (NGN)", "price", "number", current?.price || 0) +
+        field(
+          "Available copies",
+          "stock_qty",
+          "number",
+          current?.stock_qty || 0,
+        ) +
+        '<label class="field">Course references<select name="course_ids" multiple>' +
+        courses
+          .map(
+            (c) =>
+              '<option value="' +
+              c.id +
+              '" ' +
+              (current?.course_ids?.includes(c.id) ? "selected" : "") +
+              ">" +
+              e(c.code) +
+              " — " +
+              e(c.title) +
+              "</option>",
+          )
+          .join("") +
+        '</select></label><label class="field">Cover image (JPEG/PNG/WebP, max 5 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label><button class="btn btn--primary">Save draft / changes</button><button type="button" class="btn btn--secondary" data-close>Cancel</button></form>';
+      const form = dialog.querySelector("form");
+      dialog.querySelector("h2").id = "live-book-dialog-title";
+      dialog.setAttribute("aria-labelledby", "live-book-dialog-title");
+      form.elements.price.step = "0.01";
+      form.elements.price.min = 0;
+      form.elements.stock_qty.min = 0;
+      form.elements.stock_qty.max = 100000;
+      dialog.querySelector("[data-close]").onclick = () => dialog.close();
+      handle(form, async (data) => {
+        const payload = Object.fromEntries(
+          [...data].filter(([key]) => !["image", "course_ids"].includes(key)),
+        );
+        for (const key of ["price", "stock_qty", "academic_level"])
+          payload[key] = Number(payload[key]);
+        payload.isbn = payload.isbn || null;
+        payload.course_ids = data.getAll("course_ids");
+        let saved;
+        if (current) {
+          const changes = {};
+          for (const [key, value] of Object.entries(payload)) {
+            if (
+              JSON.stringify(
+                Array.isArray(value) ? [...value].sort() : value,
+              ) !==
+              JSON.stringify(
+                Array.isArray(current[key])
+                  ? [...current[key]].sort()
+                  : typeof value === "number"
+                    ? Number(current[key])
+                    : current[key],
+              )
+            )
+              changes[key] = value;
+          }
+          if (Object.keys(changes).length) {
+            changes.expected_revision = current.revision;
+            saved = await api("/seller/books/" + id, {
+              method: "PATCH",
+              body: changes,
+            });
+          } else saved = { id };
+        } else
+          saved = await api("/seller/books", { method: "POST", body: payload });
+        id = id || saved.id;
+        current = await api("/seller/books/" + id);
+        const image = data.get("image");
+        if (image?.size) {
+          if (image.size > 5 * 1024 * 1024)
+            throw new Error(
+              "Image must be at most 5 MB. Book fields were saved.",
+            );
+          await api("/seller/books/" + (id || saved.id) + "/image", {
+            method: "POST",
+            headers: { "Content-Type": image.type },
+            body: image,
+          });
+        }
+        dialog.close();
+        await load();
+        toast(
+          "Book saved. Submit a draft for administrator review when ready.",
+        );
+      });
+      dialog.showModal();
+    }
+    document.querySelector("[data-add-book]").onclick = () =>
+      edit().catch((error) => toast(error.message, "error"));
+    for (const input of [search, department, level, stock])
+      input.addEventListener(input === search ? "input" : "change", render);
+    document.querySelector("[data-export-syllabus]").onclick = () =>
+      downloadCSV(
+        "inventory.csv",
+        [
+          ["Title", (b) => b.title],
+          ["Edition", (b) => b.edition],
+          ["Price", (b) => b.price],
+          ["Stock", (b) => b.stock_qty],
+          ["Status", (b) => b.moderation_status],
+        ],
+        books,
+      );
+    document.querySelector("[data-select-all]").onchange = (event) => {
+      table.querySelectorAll("[data-select]").forEach((input) => {
+        input.checked = event.target.checked;
+        if (input.checked) selected.add(input.dataset.select);
+        else selected.delete(input.dataset.select);
+      });
+    };
+    const bulk = document.querySelector("[data-bulk-open]");
+    bulk.textContent = "Archive selected";
+    bulk.onclick = async () => {
+      if (!selected.size) return toast("Select at least one listing.");
+      if (!confirm("Archive the selected books?")) return;
+      let count = 0;
+      try {
+        for (const id of selected) {
+          await api("/seller/books/" + id, { method: "DELETE" });
+          count++;
+        }
+        toast(count + " books archived.");
+      } catch (error) {
+        toast(
+          count + " books archived before an error: " + error.message,
+          "error",
+        );
+      }
+      await load();
+    };
+    const settings = document.createElement("section");
+    settings.className = "panel mt-24";
+    settings.innerHTML =
+      "<h2>Seller profile and collection settings</h2><form data-profile>" +
+      field("Public display name", "display_name", "text", me.full_name) +
+      field("Biography", "bio", "text", "", false) +
+      '<button class="btn btn--secondary">Save profile</button></form><div data-options></div><form data-option>' +
+      field("Collection title", "title") +
+      field("Collection location", "location") +
+      field("Collection instructions", "instructions") +
+      '<button class="btn btn--primary">Add active seller collection option</button></form>';
+    main.append(settings);
+    const profile = await api("/seller/profile");
+    settings.querySelector("[name=display_name]").value = profile.display_name;
+    settings.querySelector("[name=bio]").value = profile.bio || "";
+    handle(settings.querySelector("[data-profile]"), async (data) => {
+      await api("/seller/profile", {
+        method: "PATCH",
+        body: Object.fromEntries(data),
+      });
+      toast("Seller profile saved.");
+    });
+    async function options() {
+      const rows = await api("/seller/fulfilment-options");
+      settings.querySelector("[data-options]").innerHTML = rows
+        .map(
+          (o) =>
+            "<p>" +
+            e(o.title) +
+            " · " +
+            e(o.location) +
+            ' <button class="text-button" data-option-id="' +
+            o.id +
+            '" data-active="' +
+            o.is_active +
+            '">' +
+            (o.is_active ? "Deactivate" : "Activate") +
+            "</button></p>",
+        )
+        .join("");
+      settings.querySelectorAll("[data-option-id]").forEach(
+        (b) =>
+          (b.onclick = async () => {
+            try {
+              await api("/seller/fulfilment-options/" + b.dataset.optionId, {
+                method: "PATCH",
+                body: { is_active: b.dataset.active !== "true" },
+              });
+              await options();
+            } catch (error) {
+              toast(error.message, "error");
+            }
+          }),
+      );
+    }
+    await options();
+    handle(settings.querySelector("[data-option]"), async (data) => {
+      await api("/seller/fulfilment-options", {
+        method: "POST",
+        body: {
+          ...Object.fromEntries(data),
+          kind: "seller_pickup",
+          is_active: true,
+        },
+      });
+      await options();
+      toast("Collection option saved.");
+    });
+    await load();
+    if (location.hash === "#add-book") await edit();
   }
-  if (!valid) return;
-
-  let updated = 0;
-  state.books.forEach((book) => {
-    if (!state.selected.has(book.id)) return;
-    book.hub = hubInput.value;
-    if (copies !== null) book.copies = copies;
-    updated += 1;
-  });
-  els.bulkForm.reset();
-  els.bulkDialog.close();
-  state.selected.clear();
-  render();
-  toast(
-    `Hub allocation updated for ${updated} ${updated === 1 ? "listing" : "listings"} (frontend simulation, nothing saved).`,
-  );
-});
-
-/* ---------- Event wiring ---------- */
-els.tabs.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-tab]");
-  if (!button) return;
-  state.tab = button.dataset.tab;
-  state.page = 1;
-  state.selected.clear();
-  render();
-});
-
-els.tabs.addEventListener("keydown", (event) => {
-  if (!["ArrowRight", "ArrowLeft"].includes(event.key)) return;
-  const keys = TABS.map(([key]) => key);
-  const step = event.key === "ArrowRight" ? 1 : -1;
-  state.tab =
-    keys[(keys.indexOf(state.tab) + step + keys.length) % keys.length];
-  state.page = 1;
-  state.selected.clear();
-  render();
-  els.tabs.querySelector(`[data-tab="${state.tab}"]`).focus();
-});
-
-const onFilter = (key) => (event) => {
-  state[key] = event.target.value;
-  state.page = 1;
-  render();
-};
-els.search.addEventListener("input", onFilter("search"));
-els.course.addEventListener("change", onFilter("course"));
-els.level.addEventListener("change", onFilter("level"));
-els.stock.addEventListener("change", onFilter("stock"));
-
-els.selectAll.addEventListener("change", () => {
-  const list = visibleBooks();
-  list.forEach((book) =>
-    els.selectAll.checked
-      ? state.selected.add(book.id)
-      : state.selected.delete(book.id),
-  );
-  render();
-});
-
-els.table.addEventListener("change", (event) => {
-  const box = event.target.closest("[data-row-check]");
-  if (!box) return;
-  box.checked
-    ? state.selected.add(box.value)
-    : state.selected.delete(box.value);
-  box.closest("tr").classList.toggle("is-selected", box.checked);
-  renderBulkBar(visibleBooks());
-});
-
-els.pagination.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-page]");
-  if (!button || button.disabled) return;
-  const value = button.dataset.page;
-  state.page =
-    value === "prev"
-      ? state.page - 1
-      : value === "next"
-        ? state.page + 1
-        : Number(value);
-  render();
-});
-
-document
-  .querySelectorAll("[data-add-book]")
-  .forEach((b) => b.addEventListener("click", () => openDialog(els.addDialog)));
-$("[data-export-csv]").addEventListener("click", exportInventory);
-$("[data-export-syllabus]").addEventListener("click", exportSyllabus);
-
-/* ---------- Init ---------- */
-buildTabs();
-populateSelects();
-render();
-openAddFromHash();
+} catch (error) {
+  errorState(main, error);
+}

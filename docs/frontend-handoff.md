@@ -1,4 +1,4 @@
-> 30 November 2026: the user expanded the scope to finish the backend. The earlier teammate split/catalogue-only limits below are historical. Start with the [beginner integration guide](frontend-backend-guide.md) and [current API contract](backend-api.md); frontend preview data is still not connected.
+> Historical design handoff. On 2 December 2026 the existing contributor pages were connected to the live backend. The preview-only state and earlier scope restrictions below describe the previous delivery. Use the [current frontend guide](frontend-backend-guide.md), [API contract](backend-api.md) and [tester instructions](TESTING.md) for the working application.
 
 > Subsequent backend update: public catalogue GET endpoints are now implemented against the existing academic migration draft. See [backend-catalog-handoff.md](backend-catalog-handoff.md) for the contract and teammate split. This frontend handoff otherwise records the earlier preview delivery; fixtures are not yet connected to the API.
 

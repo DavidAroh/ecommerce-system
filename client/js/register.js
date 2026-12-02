@@ -1,29 +1,32 @@
-import { initMarketplace } from "./marketplace.js";
-import { setFieldError, toast } from "./ui.js";
-initMarketplace();
+import { api } from "./api.js";
+import { saveSession } from "./auth.js";
+import { setupLiveUI, handle, toast } from "./live-ui.js";
+setupLiveUI();
 const form = document.querySelector("[data-register-form]");
-const password = form.elements.password;
-const confirmation = form.elements["confirm-password"];
-password.minLength = 8;
+form.elements.password.minLength = 12;
+form.elements.password.maxLength = 128;
+form.elements["confirm-password"].maxLength = 128;
 if (new URLSearchParams(location.search).get("role") === "seller")
   form.elements.role.value = "seller";
-function compare() {
-  const mismatch = Boolean(
-    confirmation.value && confirmation.value !== password.value,
-  );
-  confirmation.setCustomValidity(mismatch ? "Passwords must match." : "");
-  setFieldError(confirmation, mismatch ? "Passwords must match." : "");
-}
-password.addEventListener("input", compare);
-confirmation.addEventListener("input", compare);
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  compare();
-  if (!form.reportValidity()) return;
-  toast(
-    form.elements.role.value === "seller"
-      ? "Seller registration is not connected. No account, verification or publishing access has been granted."
-      : "Registration is not connected. No account or credentials have been saved.",
-  );
+handle(form, async (data) => {
+  if (data.get("password") !== data.get("confirm-password"))
+    throw new Error("Passwords must match.");
+  const response = await api("/auth/register", {
+    method: "POST",
+    redirect401: false,
+    body: {
+      email: String(data.get("email")).trim(),
+      password: String(data.get("password")),
+      full_name: String(data.get("full-name")).trim(),
+      account_type:
+        data.get("role") === "seller" ? "seller_request" : "student",
+    },
+  });
+  if (response.access_token) {
+    saveSession(response);
+    location.assign("account.html");
+  } else {
+    form.innerHTML =
+      '<h2>Check your email</h2><p>If eligible, verification instructions have been sent. Follow the link before signing in.</p><a class="btn btn--primary" href="login.html">Sign in</a>';
+  }
 });
-form.inert = false;

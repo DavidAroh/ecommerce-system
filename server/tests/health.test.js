@@ -6,6 +6,38 @@ import { parseConfig } from "../config.js";
 const config = parseConfig({ NODE_ENV: "test" });
 const app = createApp(config);
 describe("HTTP configuration boundary", () => {
+  it("serves the frontend from the API host without exposing server files", async () => {
+    const home = await request(app).get("/");
+    expect(home.status).toBe(200);
+    expect(home.headers["content-type"]).toContain("text/html");
+    expect(home.text).toContain("Academic Book");
+    for (const path of [
+      "/.env",
+      "/server/.env",
+      "/package.json",
+      "/.git/config",
+    ]) {
+      expect((await request(app).get(path)).status).toBe(404);
+    }
+    expect((await request(app).get("/js/auth.js")).status).toBe(200);
+    const missing = await request(app)
+      .get("/missing/nested-page")
+      .set("Accept", "text/html");
+    expect(missing.status).toBe(404);
+    expect(missing.headers["content-type"]).toContain("text/html");
+    expect(missing.text).toContain('<base href="/"');
+  });
+  it("derives the hosted origin from Render and retains trusted TLS boundaries", async () => {
+    const hosted = parseConfig({
+      NODE_ENV: "test",
+      RENDER_EXTERNAL_URL: "https://rsu-test.onrender.com",
+    });
+    expect(hosted.FRONTEND_ORIGIN).toBe("https://rsu-test.onrender.com");
+    const local = await request(app)
+      .get("/api/health")
+      .set("Origin", `http://localhost:${config.PORT}`);
+    expect(local.status).toBe(200);
+  });
   it("reports configuration honestly without a database or secrets", async () => {
     const response = await request(app).get("/api/health");
     expect(response.status).toBe(200);

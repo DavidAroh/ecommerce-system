@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -45,11 +46,28 @@ export function createApp(config = parseConfig(), dependencies = {}) {
       return next(new HttpError(426, "HTTPS_REQUIRED", "HTTPS is required."));
     next();
   });
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          imgSrc: ["'self'", "data:", "https:"],
+          upgradeInsecureRequests: config.NODE_ENV === "production" ? [] : null,
+        },
+      },
+    }),
+  );
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || origin === config.FRONTEND_ORIGIN)
+        if (
+          !origin ||
+          origin === config.FRONTEND_ORIGIN ||
+          (config.NODE_ENV !== "production" &&
+            [
+              `http://localhost:${config.PORT}`,
+              `http://127.0.0.1:${config.PORT}`,
+            ].includes(origin))
+        )
           return callback(null, true);
         callback(
           new HttpError(
@@ -94,6 +112,30 @@ export function createApp(config = parseConfig(), dependencies = {}) {
     }),
   );
   app.use("/api", apiRoutes(config, catalog, services, payment));
+  app.use(
+    express.static(fileURLToPath(new URL("../client/", import.meta.url)), {
+      dotfiles: "ignore",
+      index: "index.html",
+      redirect: false,
+      setHeaders(res) {
+        res.setHeader("Cache-Control", "no-cache");
+      },
+    }),
+  );
+  app.use((req, res, next) => {
+    if (
+      ["GET", "HEAD"].includes(req.method) &&
+      !req.path.startsWith("/api") &&
+      req.get("Accept")?.includes("text/html")
+    ) {
+      return res
+        .status(404)
+        .sendFile(
+          fileURLToPath(new URL("../client/404.html", import.meta.url)),
+        );
+    }
+    next();
+  });
   app.use(notFound);
   app.use(errorHandler);
   return app;

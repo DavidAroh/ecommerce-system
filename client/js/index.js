@@ -1,15 +1,26 @@
 import { initMarketplace } from "./marketplace.js";
-import { departments, books } from "./catalog-data.js";
+import { catalogue } from "./live-data.js";
 import { bookCard } from "./book-components.js";
 import { href, escapeHTML as e, icon } from "./ui.js";
+import { errorState } from "./live-ui.js";
 initMarketplace();
-document.querySelector("[data-departments]").innerHTML = departments
-  .map(
-    (dept) =>
-      `<a class="department-card" href="${href(`products.html?department=${dept.id}`)}"><div class="row"><span class="department-icon">${icon(dept.icon)}</span><span class="badge badge--neutral">Sample collection</span></div><h3>${e(dept.name)}</h3><p>${e(dept.description)}</p><div class="course-chips">${dept.codes.map((code) => `<span>${e(code)}</span>`).join("")}</div></a>`,
-  )
-  .join("");
-document.querySelector("[data-featured]").innerHTML = books
-  .filter((book) => book.featured)
-  .map(bookCard)
-  .join("");
+try {
+  const { books, departments } = await catalogue();
+  document.querySelector("[data-departments]").innerHTML = departments
+    .map(
+      (d) =>
+        '<a class="department-card" href="' +
+        href("products.html?department=" + d.id) +
+        '"><span class="department-icon">' +
+        icon("book") +
+        "</span><h3>" +
+        e(d.name) +
+        "</h3><p>Explore course books and learning materials</p></a>",
+    )
+    .join("");
+  document.querySelector("[data-featured]").innerHTML =
+    books.slice(0, 4).map(bookCard).join("") ||
+    "<p>No published books yet. Check back soon.</p>";
+} catch (error) {
+  errorState(document.querySelector("[data-featured]"), error);
+}

@@ -314,6 +314,17 @@ export function orders(services, config) {
       );
       return {
         ...order,
+        ...(scope !== "seller"
+          ? {
+              payment_reference:
+                (
+                  await services.query(
+                    "SELECT gateway_ref FROM public.payments WHERE order_id=$1",
+                    [id],
+                  )
+                ).rows[0]?.gateway_ref || null,
+            }
+          : {}),
         items: items.rows,
         events: events.rows,
         currency: "NGN",

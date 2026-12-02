@@ -1,6 +1,6 @@
 // Start the API and static server before this read-only HTTP smoke check.
-const clientBase = process.env.CLIENT_BASE_URL || "http://localhost:5500";
-const apiBase = process.env.API_BASE_URL || "http://localhost:3000/api";
+const clientBase = process.env.CLIENT_BASE_URL || "http://localhost:3001";
+const apiBase = process.env.API_BASE_URL || `${clientBase}/api`;
 const pages = [
   "index",
   "products",
@@ -18,6 +18,16 @@ const pages = [
   "Home",
   "page13",
   "page14",
+  "page13-v2",
+  "page14-v2",
+  "cart-preview",
+  "checkout-preview",
+  "order-confirmation-preview",
+  "hub-custodian",
+  "course_rep_notification",
+  "seller/listings",
+  "seller/orders",
+  "seller/order-detail",
   ...[
     "dashboard",
     "products",
@@ -51,6 +61,9 @@ if (
   (await health.json()).data.service !== "rsu-academic-marketplace"
 )
   throw new Error("API health failed.");
+const ready = await fetch(`${apiBase}/ready`);
+if (ready.status !== 200 || !(await ready.json()).data.database_verified)
+  throw new Error("Database readiness failed.");
 const rejected = await fetch(`${apiBase}/health`, {
   headers: { Origin: "https://unapproved.example" },
 });

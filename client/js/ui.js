@@ -1,3 +1,4 @@
+import { getUser, logout } from "./auth.js";
 import { config } from "./config.js";
 
 const root = new URL("../", import.meta.url);
@@ -6,7 +7,8 @@ export const money = (amount) =>
   new Intl.NumberFormat(config.locale, {
     style: "currency",
     currency: config.currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(amount);
 export const escapeHTML = (value) =>
   String(value ?? "").replace(
@@ -65,6 +67,15 @@ export function renderHeader() {
     ["Sell Materials", "register.html?role=seller"],
     ["Lecturer Portal", "seller/listings.html"],
   ];
+  const me = getUser();
+  if (me) nav[3][1] = "account.html#seller";
+  if (me?.role === "admin")
+    nav.push(["Administration", "admin/dashboard.html"]);
+  nav.push(
+    me
+      ? [me.full_name || "My account", "account.html"]
+      : ["Sign in", "login.html"],
+  );
   const links = nav
     .map(
       ([label, path]) =>
@@ -149,13 +160,13 @@ export function renderFooter() {
         ["Browse catalogue", "products.html"],
         ["Student account", "account.html"],
         ["Project information", "index.html#about"],
-        ["Admin preview", "admin/dashboard.html"],
+        ["Administration", "admin/dashboard.html"],
         ["Hub custodian preview", "hub-custodian.html"],
         ["Course rep preview", "course_rep_notification.html"],
       ],
     ],
   ];
-  target.innerHTML = `<div class="container"><div class="footer-banner"><div class="row">${icon("pin")}<div><strong>Campus collection & book exchange</strong><p>Collection locations and operating arrangements are proposals pending confirmation.</p></div></div><span class="badge badge--teal">Design preview</span></div><div class="footer-grid">${columns.map(([title, links]) => `<div class="footer-column"><h2>${title}</h2>${links.map(([label, path]) => `<a href="${href(path)}">${label}</a>`).join("")}</div>`).join("")}</div><div class="footer-bottom" id="about"><p>A student project serving the RSU community. Not an official university service.</p><p>© ${new Date().getFullYear()} RSU Academic Book Marketplace · Port Harcourt, Nigeria</p></div></div>`;
+  target.innerHTML = `<div class="container"><div class="footer-banner"><div class="row">${icon("pin")}<div><strong>Campus collection & book exchange</strong><p>Choose an available collection option from your seller at checkout.</p></div></div><span class="badge badge--teal">Seller collection</span></div><div class="footer-grid">${columns.map(([title, links]) => `<div class="footer-column"><h2>${title}</h2>${links.map(([label, path]) => `<a href="${href(path)}">${label}</a>`).join("")}</div>`).join("")}</div><div class="footer-bottom" id="about"><p>A student project serving the RSU community. Not an official university service.</p><p>© ${new Date().getFullYear()} RSU Academic Book Marketplace · Port Harcourt, Nigeria</p></div></div>`;
 }
 export function toast(message, type = "info") {
   let region = document.querySelector("[data-toasts]");

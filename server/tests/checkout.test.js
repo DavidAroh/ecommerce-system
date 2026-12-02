@@ -30,6 +30,7 @@ const stock = async () =>
       )
     ).rows[0].stock_qty,
   );
+
 async function card(quantity = 1) {
   const response = await checkout(
     checkoutInput({
@@ -561,4 +562,26 @@ describe("Paystack test verification and replay safety", () => {
       /card_number|cvv|authorization_code/,
     );
   });
+});
+
+it("exposes payment references only through authorized buyer/admin order details", async () => {
+  const order = await f.database.query(
+    `SELECT o.id,p.gateway_ref FROM public.orders o JOIN public.payments p ON p.order_id=o.id
+    WHERE o.user_id=$1 AND o.seller_id=$2 ORDER BY o.id LIMIT 1`,
+    [ids.buyer, ids.seller],
+  );
+  expect(order.rows).toHaveLength(1);
+  const id = order.rows[0].id;
+  const buyer = await api("get", `/api/orders/${id}`);
+  expect(buyer.status).toBe(200);
+  expect(buyer.body.data).toHaveProperty(
+    "payment_reference",
+    order.rows[0].gateway_ref,
+  );
+  expect((await api("get", `/api/admin/orders/${id}`, ids.admin)).status).toBe(
+    200,
+  );
+  const seller = await api("get", `/api/seller/orders/${id}`, ids.seller);
+  expect(seller.body.data).not.toHaveProperty("payment_reference");
+  expect((await api("get", `/api/orders/${id}`, ids.buyer2)).status).toBe(404);
 });

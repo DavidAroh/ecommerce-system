@@ -1,44 +1,34 @@
-import { initUI, updateCartCount, toast } from "./ui.js";
-import { findBook } from "./catalog-data.js";
-import { readCart, writeCart } from "./preview-state.js";
-
+import { initUI, toast, updateCartCount } from "./ui.js";
+import { api } from "./api.js";
+import { getUser, redirectToLogin } from "./auth.js";
 export function initMarketplace() {
   initUI();
-  updateCartCount(readCart().reduce((sum, item) => sum + item.quantity, 0));
-  document.addEventListener("click", (event) => {
+  if (getUser())
+    api("/cart", { redirect401: false })
+      .then((cart) => updateCartCount(cart.count))
+      .catch(() => {});
+  document.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-add-book]");
     if (!button) return;
-    const book = findBook(button.dataset.addBook);
-    if (!book) return;
-    const cart = readCart();
-    const item = cart.find((row) => row.id === book.id);
-    const desired = Number(button.dataset.quantity) || 1;
-    if ((item?.quantity || 0) + desired > book.stock) {
-      toast("The sample quantity exceeds the available copies.", "error");
+    if (!getUser()) {
+      redirectToLogin();
       return;
     }
-    if (item) item.quantity += desired;
-    else cart.push({ id: book.id, quantity: desired });
+    button.disabled = true;
     try {
-      writeCart(cart);
-      toast("Sample book added to your preview cart.");
-    } catch {
-      toast(
-        "Browser storage is unavailable. The preview cart could not be saved.",
-        "error",
-      );
+      const cart = await api("/cart/items", {
+        method: "POST",
+        body: {
+          book_id: button.dataset.addBook,
+          quantity: Number(button.dataset.quantity) || 1,
+        },
+      });
+      updateCartCount(cart.count);
+      toast("Book added to cart.");
+    } catch (error) {
+      toast(error.message, "error");
+    } finally {
+      button.disabled = false;
     }
   });
-  document.querySelectorAll("[data-preview-form]").forEach((form) =>
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      toast(
-        form.dataset.previewForm ||
-          "Form checked. This service is not connected in the design preview.",
-      );
-    }),
-  );
-  document
-    .querySelectorAll("[data-preview-form]")
-    .forEach((form) => (form.inert = false));
 }
