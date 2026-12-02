@@ -1,4 +1,4 @@
-import { initUI, href, escapeHTML as e } from "./ui.js";
+import { initUI, href, escapeHTML as e, signOutButton } from "./ui.js";
 import { signedIn } from "./live-ui.js";
 import { api } from "./api.js";
 export async function initSellerShell() {
@@ -30,8 +30,10 @@ export async function initSellerShell() {
   document.querySelector("[data-seller-topbar]").innerHTML =
     "<strong>" +
     e(me.full_name) +
-    '</strong><a class="btn btn--secondary" href="' +
+    '</strong><div class="portal-actions"><a class="btn btn--secondary" href="' +
     href("index.html") +
-    '">Marketplace</a>';
+    '">Marketplace</a>' +
+    signOutButton +
+    "</div>";
   return me;
 }

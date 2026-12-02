@@ -124,5 +124,5 @@ export async function logout() {
     clearSession();
   }
   if (error) throw error;
-  location.assign(new URL("login.html", root));
+  location.replace(new URL("login.html", root));
 }

@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { getUser, redirectToLogin, logout, updateUser } from "./auth.js";
+import { getUser, redirectToLogin, updateUser } from "./auth.js";
 import { escapeHTML as e, href, toast, initUI } from "./ui.js";
 export { e, href, toast };
 export function errorState(target, error) {
@@ -128,11 +128,4 @@ export function selectField(label, name, options, value = "") {
 }
 export function setupLiveUI() {
   initUI();
-  document
-    .querySelectorAll("[data-logout]")
-    .forEach(
-      (button) =>
-        (button.onclick = () =>
-          logout().catch((error) => toast(error.message, "error"))),
-    );
 }

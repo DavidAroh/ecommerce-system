@@ -108,6 +108,23 @@ describe("frontend authenticated API integration", () => {
       "API-relative",
     );
   });
+  it("revokes remembered sessions and replaces the current page with sign-in", async () => {
+    const auth = await import("../../client/js/auth.js");
+    auth.saveSession(session(), true);
+    const fetcher = vi.fn(async () => new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetcher);
+    await auth.logout();
+    expect(fetcher).toHaveBeenCalledWith(
+      expect.stringMatching(/\/api\/auth\/logout$/),
+      expect.objectContaining({
+        method: "POST",
+        headers: { Authorization: "Bearer test-access-token" },
+      }),
+    );
+    expect(auth.getUser()).toBeNull();
+    expect(localStorage.getItem("rsu.session.v2")).toBeNull();
+    expect(String(location.replace.mock.calls[0][0])).toMatch(/\/login\.html$/);
+  });
   it("clears local credentials when logout fails without claiming server revocation", async () => {
     const auth = await import("../../client/js/auth.js");
     auth.saveSession(session());
@@ -119,6 +136,6 @@ describe("frontend authenticated API integration", () => {
     );
     await expect(auth.logout()).rejects.toThrow("Connection lost");
     expect(auth.getUser()).toBeNull();
-    expect(location.assign).not.toHaveBeenCalled();
+    expect(location.replace).not.toHaveBeenCalled();
   });
 });

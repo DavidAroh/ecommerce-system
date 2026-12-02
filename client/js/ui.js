@@ -55,6 +55,8 @@ const paths = {
 };
 export const icon = (name) =>
   `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.book}</svg>`;
+export const signOutButton =
+  '<button class="btn btn--secondary sign-out" type="button" data-logout>Sign out</button>';
 
 export function renderHeader() {
   const target = document.querySelector("[data-header]");
@@ -83,7 +85,7 @@ export function renderHeader() {
   const search = target.hasAttribute("data-no-header-search")
     ? ""
     : `<form class="header-search" action="${href("products.html")}" role="search"><label class="sr-only" for="header-query">Search academic books</label>${icon("search")}<input id="header-query" name="search" type="search" maxlength="100" placeholder="Search books or course codes…"></form>`;
-  target.innerHTML = `<div class="header-inner"><a class="wordmark" href="${href("index.html")}">${escapeHTML(config.storeName)}<span class="brand-sub"><b>Peer Exchange</b><span>Campus Edition</span></span></a>${search}<nav class="desktop-nav" aria-label="Main navigation">${links}</nav><div class="header-actions"><a class="icon-button" href="${href("cart.html")}" aria-label="Cart">${icon("bag")}<span class="cart-count" data-cart-count aria-hidden="true" hidden>0</span></a><button class="icon-button mobile-menu-toggle" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="mobile-nav">${icon("menu")}</button></div></div><nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>${links}</nav>`;
+  target.innerHTML = `<div class="header-inner"><a class="wordmark" href="${href("index.html")}">${escapeHTML(config.storeName)}<span class="brand-sub"><b>Peer Exchange</b><span>Campus Edition</span></span></a>${search}<nav class="desktop-nav" aria-label="Main navigation">${links}</nav><div class="header-actions"><a class="icon-button" href="${href("cart.html")}" aria-label="Cart">${icon("bag")}<span class="cart-count" data-cart-count aria-hidden="true" hidden>0</span></a>${me ? signOutButton : ""}<button class="icon-button mobile-menu-toggle" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="mobile-nav">${icon("menu")}</button></div></div><nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>${links}</nav>`;
   const toggle = target.querySelector(".mobile-menu-toggle");
   const mobile = target.querySelector("#mobile-nav");
   const close = () => {
@@ -223,7 +225,25 @@ export function initUI() {
   });
   renderHeader();
   renderFooter();
-  document.addEventListener("click", (event) => {
+  const initialUser = getUser()?.id;
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && getUser()?.id !== initialUser) location.reload();
+  });
+  document.addEventListener("click", async (event) => {
+    const control = event.target.closest("[data-logout]");
+    if (control) {
+      if (control.disabled) return;
+      for (const button of document.querySelectorAll("[data-logout]")) {
+        button.disabled = true;
+        button.textContent = "Signing out…";
+      }
+      try {
+        await logout();
+      } catch {
+        location.replace(href("login.html?signout=local"));
+      }
+      return;
+    }
     const item = event.target.closest("[data-preview-action]");
     if (item)
       toast(

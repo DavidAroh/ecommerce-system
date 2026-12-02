@@ -50,6 +50,7 @@
 .header-search {
   position: relative;
   flex: 1;
+  min-width: 0;
   max-width: 330px;
 }
 .header-search .icon {
@@ -89,6 +90,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
+}
+.header-actions .sign-out {
+  padding-inline: 10px;
 }
 .icon-button {
   display: inline-flex;

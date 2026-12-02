@@ -10,7 +10,7 @@ import {
   pager,
 } from "./live-ui.js";
 import { renderOrder } from "./order-view.js";
-import { money } from "./ui.js";
+import { money, signOutButton } from "./ui.js";
 setupLiveUI();
 const main = document.querySelector("main");
 main.innerHTML =
@@ -24,7 +24,9 @@ try {
       side.innerHTML =
         '<nav aria-label="Workspace"><a href="account.html">My account</a><a href="course_rep_notification.html">Notifications</a><a href="seller/listings.html">Seller inventory</a><a href="hub-custodian.html">Collection desk</a></nav>';
     document.querySelector("header").innerHTML =
-      '<a href="index.html">Marketplace</a><a href="account.html">My account</a>';
+      '<a href="index.html">Marketplace</a><div class="portal-actions"><a href="account.html">My account</a>' +
+      signOutButton +
+      "</div>";
     main.innerHTML =
       '<section class="panel"><h1>Collection desk</h1><p>Manage collection for orders you are authorized to handle. Confirm actual payment and handover explicitly.</p><form data-find>' +
       field("Full order ID", "id") +

@@ -1,6 +1,6 @@
 import { api } from "./api.js";
 import { readAll } from "./live-data.js";
-import { initUI, money } from "./ui.js";
+import { initUI, money, signOutButton } from "./ui.js";
 import {
   signedIn,
   e,
@@ -34,7 +34,13 @@ export async function initAdminShell() {
         .map(([path, label]) => '<a href="' + path + '.html">' + label + "</a>")
         .join("") +
       '<a href="../account.html">My account</a></nav>';
-    document.querySelector(".admin-topbar span").textContent = "Administrator";
+    const topbar = document.querySelector(".admin-topbar");
+    topbar.querySelector("span").textContent = "Administrator";
+    const actions = document.createElement("div");
+    actions.className = "portal-actions";
+    actions.append(topbar.querySelector("a"));
+    actions.insertAdjacentHTML("beforeend", signOutButton);
+    topbar.append(actions);
     main.innerHTML =
       "<h1>" +
       e(
