@@ -47,7 +47,7 @@ export function handle(form, work) {
     try {
       await work(new FormData(form));
     } catch (error) {
-      for (const issue of error.details || []) {
+      for (const issue of Array.isArray(error.details) ? error.details : []) {
         const input = form.elements.namedItem(issue.field?.split(".").at(-1));
         if (input?.setCustomValidity) {
           input.setCustomValidity(issue.message);

@@ -116,6 +116,19 @@ if (me) {
       await selection();
       const storageKey = "rsu.checkout.attempt.v2:" + me.id;
       let attempt = JSON.parse(sessionStorage.getItem(storageKey) || "null");
+      function trackPending({ checkout_id: id, reference }) {
+        if (!id || !reference) return;
+        sessionStorage.setItem(
+          "rsu.pending.checkout:" + me.id,
+          JSON.stringify({ id, reference }),
+        );
+        const status = form.querySelector("[data-checkout-message]");
+        const link = document.createElement("a");
+        link.className = "text-link";
+        link.href = "account.html#orders";
+        link.textContent = "Check the existing reservation";
+        status.replaceChildren(link);
+      }
       handle(form, async (data) => {
         const payload = {
           items: selected.map((item) => ({
@@ -160,6 +173,8 @@ if (me) {
               sessionStorage.removeItem(storageKey);
               attempt = null;
             }
+            if (error.code === "PAYMENT_INITIALIZATION_UNCERTAIN")
+              trackPending(error.details || {});
             throw error;
           }
           attempt.result = result;
@@ -167,25 +182,10 @@ if (me) {
         }
         if (result.type === "order") {
           location.assign("order-detail.html?id=" + result.order_id);
-        } else if (result.authorization_url) {
-          sessionStorage.setItem(
-            "rsu.pending.checkout:" + me.id,
-            JSON.stringify({
-              id: result.checkout_id,
-              reference: result.reference,
-            }),
-          );
-          location.assign(result.authorization_url);
         } else {
-          form.querySelector("[data-checkout-message]").textContent =
-            "Payment initialization is pending. Verify your existing reservation from your account before starting another payment.";
-          sessionStorage.setItem(
-            "rsu.pending.checkout:" + me.id,
-            JSON.stringify({
-              id: result.checkout_id,
-              reference: result.reference,
-            }),
-          );
+          trackPending(result);
+          if (result.authorization_url)
+            location.assign(result.authorization_url);
         }
       });
     }

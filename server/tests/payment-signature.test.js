@@ -1,8 +1,37 @@
 import { describe, it, expect } from "vitest";
 import { createHmac } from "node:crypto";
-import { verifyWebhook } from "../services/paystack.js";
+import { paystack, verifyWebhook } from "../services/paystack.js";
 import { parseConfig } from "../config.js";
 describe("provider signing and payment configuration", () => {
+  it("uses a sandbox-compatible alias only for the seeded email domain", async () => {
+    const emails = [];
+    const gateway = paystack(
+      {
+        fetch: async (_url, options) => {
+          const input = JSON.parse(options.body);
+          emails.push(input.email);
+          return Response.json({
+            status: true,
+            data: {
+              reference: input.reference,
+              authorization_url: "https://checkout.paystack.com/fixture",
+            },
+          });
+        },
+      },
+      parseConfig({
+        PAYSTACK_ENABLED: "true",
+        PAYSTACK_SECRET_KEY: "sk_test_fixture",
+      }),
+    );
+    const checkout = { reference: "test-payment", total: "7200.00" };
+    await gateway.initialize(checkout, "student.two@rsu.example.test");
+    await gateway.initialize(checkout, "buyer@example.org");
+    expect(emails).toEqual([
+      "rsu-test.student.two@example.com",
+      "buyer@example.org",
+    ]);
+  });
   it("supports current timestamped signing, rotation and rejects stale/downgraded signatures", () => {
     const body = Buffer.from('{"event":"charge.success"}'),
       time = 1700000000,

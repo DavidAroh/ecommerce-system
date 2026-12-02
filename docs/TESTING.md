@@ -97,7 +97,7 @@ Seller CSV export must contain actual own inventory, not another seller's privat
 
 ## 8. Optional online payment tests
 
-Paystack needs a test secret, public HTTPS webhook and running worker. The frontend reads available methods from `/api/capabilities`.
+Paystack needs a test secret, public HTTPS webhook and running worker. The frontend reads available methods from `/api/capabilities`. Paystack rejects `.test` emails, so the server sends an `example.com` alias for the seeded accounts during test checkout. Your marketplace sign-in and order contact stay the same.
 
 An online checkout creates a reservation, not a paid order. On return, the backend must verify the reference before producing a paid order. Test pending/failed/cancelled/expired states; query-string flags cannot mark orders paid. Never call the webhook from the browser to simulate success.
 

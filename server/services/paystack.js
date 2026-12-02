@@ -126,7 +126,11 @@ export function paystack(services, config) {
     enabled,
     async initialize(checkout, email) {
       const data = await call("/transaction/initialize", {
-        email,
+        // Paystack rejects .test addresses. Only the seeded test domain uses an alias.
+        email: email.replace(
+          /^([^@]+)@rsu\.example\.test$/i,
+          "rsu-test.$1@example.com",
+        ),
         amount: toKobo(checkout.total).toString(),
         currency: "NGN",
         reference: checkout.reference,
