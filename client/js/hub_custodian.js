@@ -1,4 +1,3 @@
-
 // ==========================================
 // RSU MARKETPLACE — HUB CUSTODIAN TERMINAL
 // ==========================================
@@ -15,7 +14,6 @@ function showToast(message) {
     toast.classList.remove("show");
   }, 3000);
 }
-
 
 // ==========================================
 // TOKEN VERIFICATION
@@ -43,7 +41,7 @@ function verifyToken() {
   }
 }
 
-tokenInput.addEventListener("keydown", function(event) {
+tokenInput.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     verifyToken();
   }
@@ -55,7 +53,6 @@ document.getElementById("manualEntryBtn").addEventListener("click", () => {
   showToast("Manual token entry enabled.");
 });
 
-
 // ==========================================
 // HUD BEEP TOGGLE
 // ==========================================
@@ -66,13 +63,10 @@ let beepEnabled = true;
 beepToggle.addEventListener("click", () => {
   beepEnabled = !beepEnabled;
 
-  beepToggle.textContent = beepEnabled
-    ? "◖ HUD Beep: On"
-    : "◖ HUD Beep: Off";
+  beepToggle.textContent = beepEnabled ? "◖ HUD Beep: On" : "◖ HUD Beep: Off";
 
   showToast(beepEnabled ? "HUD sound enabled." : "HUD sound disabled.");
 });
-
 
 // ==========================================
 // OTP INPUT NAVIGATION
@@ -87,24 +81,19 @@ otpInputs.forEach((input, index) => {
     }
   });
 
-  input.addEventListener("keydown", event => {
-    if (
-      event.key === "Backspace" &&
-      input.value === "" &&
-      index > 0
-    ) {
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Backspace" && input.value === "" && index > 0) {
       otpInputs[index - 1].focus();
     }
   });
 });
-
 
 // ==========================================
 // PHYSICAL CUSTODY AUDIT
 // ==========================================
 
 const auditCheckboxes = document.querySelectorAll(
-  ".audit-item input[type='checkbox']"
+  ".audit-item input[type='checkbox']",
 );
 
 const auditProgress = document.getElementById("auditProgress");
@@ -113,11 +102,10 @@ function updateAuditProgress() {
   const total = auditCheckboxes.length;
 
   const completed = [...auditCheckboxes].filter(
-    checkbox => checkbox.checked
+    (checkbox) => checkbox.checked,
   ).length;
 
-  auditProgress.textContent =
-    `Mandatory (${completed} of ${total} Verified)`;
+  auditProgress.textContent = `Mandatory (${completed} of ${total} Verified)`;
 
   if (completed === total) {
     auditProgress.style.background = "#d1fae5";
@@ -128,12 +116,11 @@ function updateAuditProgress() {
   }
 }
 
-auditCheckboxes.forEach(checkbox => {
+auditCheckboxes.forEach((checkbox) => {
   checkbox.addEventListener("change", updateAuditProgress);
 });
 
 updateAuditProgress();
-
 
 // ==========================================
 // AUTHORIZE PHYSICAL HANDOVER
@@ -143,7 +130,7 @@ const authorizeBtn = document.getElementById("authorizeBtn");
 
 authorizeBtn.addEventListener("click", () => {
   const allVerified = [...auditCheckboxes].every(
-    checkbox => checkbox.checked
+    (checkbox) => checkbox.checked,
   );
 
   if (!allVerified) {
@@ -151,9 +138,11 @@ authorizeBtn.addEventListener("click", () => {
     return;
   }
 
-  if (!confirm(
-    "Confirm physical receipt of the consignment and authorize escrow release?"
-  )) {
+  if (
+    !confirm(
+      "Confirm physical receipt of the consignment and authorize escrow release?",
+    )
+  ) {
     return;
   }
 
@@ -164,9 +153,10 @@ authorizeBtn.addEventListener("click", () => {
   matchStatus.textContent = "Released";
   matchStatus.className = "pill green-pill";
 
-  showToast("Handover authorized successfully. Demo mode: no actual payment was made.");
+  showToast(
+    "Handover authorized successfully. Demo mode: no actual payment was made.",
+  );
 });
-
 
 // ==========================================
 // PRINT HANDOVER SLIP
@@ -176,14 +166,13 @@ document.getElementById("slipBtn").addEventListener("click", () => {
   window.print();
 });
 
-
 // ==========================================
 // FLAG DEFECTIVE CONSIGNMENT
 // ==========================================
 
 document.getElementById("flagBtn").addEventListener("click", () => {
   const confirmed = confirm(
-    "Flag this consignment as defective and reject the handover?"
+    "Flag this consignment as defective and reject the handover?",
   );
 
   if (confirmed) {
@@ -191,14 +180,13 @@ document.getElementById("flagBtn").addEventListener("click", () => {
   }
 });
 
-
 // ==========================================
 // FREEZE TOKEN
 // ==========================================
 
 document.getElementById("freezeBtn").addEventListener("click", () => {
   const confirmed = confirm(
-    "Report suspected impersonation and freeze this token?"
+    "Report suspected impersonation and freeze this token?",
   );
 
   if (confirmed) {
@@ -208,16 +196,15 @@ document.getElementById("freezeBtn").addEventListener("click", () => {
   }
 });
 
-
 // ==========================================
 // NAVIGATION PLACEHOLDERS
 // ==========================================
 
-document.querySelectorAll(".sidebar-nav a").forEach(link => {
-  link.addEventListener("click", event => {
+document.querySelectorAll(".sidebar-nav a").forEach((link) => {
+  link.addEventListener("click", (event) => {
     event.preventDefault();
 
-    document.querySelectorAll(".sidebar-nav a").forEach(item => {
+    document.querySelectorAll(".sidebar-nav a").forEach((item) => {
       item.classList.remove("active");
     });
 
@@ -226,13 +213,3 @@ document.querySelectorAll(".sidebar-nav a").forEach(link => {
     showToast(link.textContent.trim() + " selected.");
   });
 });
-
-
-// ==========================================
-// INITIALIZATION
-// ==========================================
-
-console.log("RSU Hub Custodian Terminal initialized.");
-console.log("Desk: B");
-console.log("Scanner Node: DESK-B-TERMINAL-01");
-console.log("Mode: Demonstration");

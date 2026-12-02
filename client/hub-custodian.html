@@ -1,376 +1,431 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RSU Marketplace — Hub Custodian Desk</title>
-  <link rel="stylesheet" href="./css/hub_custodian.css">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSU Marketplace — Hub Custodian Desk</title>
+    <link rel="stylesheet" href="./css/hub_custodian.css" />
+  </head>
 
-<body>
-
-<div class="app">
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand">
-        <div class="brand-icon">▤</div>
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
         <div>
-          <h3>RSU MARKETPLACE</h3>
-          <p>HUB CUSTODIAN DESK</p>
-        </div>
-      </div>
-
-      <div class="terminal-status">
-        <strong>● TERMINAL ONLINE</strong>
-        <p>Shift: 08:30 – 16:30 WAT</p>
-        <p>Desk B • Central Library</p>
-      </div>
-
-      <nav class="sidebar-nav">
-        <a href="#" class="active">↔ &nbsp; Physical Handover</a>
-        <a href="#">▤ &nbsp; Intake &amp; Condition Check</a>
-        <a href="#">▣ &nbsp; Vault Custody Manifest</a>
-        <a href="#">⚙ &nbsp; Escrow Release Queue</a>
-        <a href="#">⚑ &nbsp; Disputes &amp; Holds</a>
-      </nav>
-    </div>
-
-    <div class="sidebar-bottom">
-      <div class="hotline">
-        <strong>☎ ESCROW HOTLINE</strong>
-        <b>+234 (0) 84 990 412</b>
-        <p>Security &amp; Audit Liaison</p>
-      </div>
-      <div class="version">
-        AUDIT TERMINAL V2.4.1
-        <span>♙</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- MAIN WORKSPACE -->
-  <main class="workspace">
-
-    <!-- HEADER -->
-    <header class="topbar">
-      <div class="page-heading">
-        <h2>RSU Academic Book Marketplace — Hub Desk Terminal</h2>
-        <p>
-          Terminal Active • Shift 08:30–16:30 WAT
-          <span class="status-dot">●</span>
-          <span class="ready">Station Ready</span>
-        </p>
-      </div>
-
-      <div class="header-right">
-        <div class="header-stat">
-          <span>PENDING HANDOVERS</span>
-          <strong>14 Books</strong>
-        </div>
-        <div class="header-stat">
-          <span>ESCROW IN CUSTODY</span>
-          <strong class="green">₦382,450.00</strong>
-        </div>
-        <div class="operator">
-          <strong>Comrade Ezekiel O.</strong>
-          <span>Desk B Custodian • Central Library</span>
-        </div>
-        <div class="avatar">♟</div>
-      </div>
-    </header>
-
-    <!-- VERIFICATION TERMINAL -->
-    <section class="verification-banner">
-      <div class="verification-title">
-        <div class="terminal-icon">☑</div>
-        <div>
-          <div class="title-line">
-            <h2>Desk B Verification Terminal</h2>
-            <span class="pill green-pill">ACTIVE LANE</span>
-          </div>
-          <p>Central Library Hub • Ground Floor Desk B (Behind Science E-Library) • Scanner Node: <b>DESK-B-TERMINAL-01</b></p>
-        </div>
-      </div>
-
-      <div class="verification-meta">
-        <span>● Cache: 100% Synced (Local SQLite)</span>
-        <span>♙ Comrade Ezekiel O. &amp; Beatrice D.</span>
-      </div>
-
-      <div class="scan-row">
-        <div class="scan-input">
-          <span>⌕</span>
-          <input id="tokenInput" type="text" value="#RSU-2025-88319" placeholder="Scan or enter student token">
-          <span class="auto-match">AUTO-MATCH</span>
-        </div>
-
-        <button class="secondary-btn" id="manualEntryBtn">▦ Manual Entry</button>
-        <button class="usb-btn">● ▥ USB Gun Ready</button>
-      </div>
-    </section>
-
-    <!-- MAIN DASHBOARD GRID -->
-    <div class="dashboard-grid">
-
-      <!-- LEFT COLUMN -->
-      <div class="left-column">
-
-        <!-- TOKEN SCAN CARD -->
-        <section class="card scan-card">
-          <div class="section-heading">
-            <h2><span class="heading-bar"></span> Student Physical Token Scan</h2>
-            <div class="heading-actions">
-              <button id="beepToggle" class="pill blue-pill">◖ HUD Beep: On</button>
-              <span class="pill green-pill" id="matchStatus">Matched #1</span>
-            </div>
-          </div>
-
-          <div class="scan-content">
-            <div class="scanner-visual">
-              <div class="scanner-top">
-                <span>LASER ENGINE<br>2.1</span>
-                <span>LATENCY<br><b>40MS</b></span>
-              </div>
-              <div class="laser-line"></div>
-              <div class="scanner-result">
-                <strong>⚙ QR Token Decoded</strong>
-                <p>REF: #RSU-2025-88319 :: OK</p>
-                <span>HASH: 99a4F</span>
-              </div>
-            </div>
-
-            <div class="token-panel">
-              <div class="token-info">
-                <div>
-                  <strong>PRE-ISSUED STUDENT OTP</strong>
-                  <p>Digit match verified with student's mobile app screen at the desk counter.</p>
-                </div>
-                <span class="matched">✓ Matched Token</span>
-              </div>
-
-              <div class="otp-inputs">
-                <input maxlength="1" value="7" aria-label="OTP digit 1">
-                <input maxlength="1" value="4" aria-label="OTP digit 2">
-                <input maxlength="1" value="1" aria-label="OTP digit 3">
-                <input maxlength="1" value="-" readonly aria-label="Separator">
-                <input maxlength="1" value="9" aria-label="OTP digit 4">
-                <input maxlength="1" value="0" aria-label="OTP digit 5">
-              </div>
-
-              <p class="token-key">Key: 741902 <span>Valid until 16:30 WAT</span></p>
-
-              <div class="locker">
-                <span>♙</span>
-                <div>
-                  <small>ASSIGNED LOCKER BAY</small>
-                  <strong>LOCKER B-14</strong>
-                </div>
-                <span class="led">LED Active</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- PHYSICAL AUDIT -->
-        <section class="card audit-card">
-          <div class="section-heading">
-            <h2>☷ Physical Custody Pre-Release Audit</h2>
-            <span class="mandatory" id="auditProgress">Mandatory (4 of 4 Verified)</span>
-          </div>
-
-          <div class="audit-grid">
-            <label class="audit-item">
-              <input type="checkbox" checked>
-              <span>
-                <strong>Seal Unbroken &amp; Tamper-Proof</strong>
-                <p>Polybag sealed with official Faculty of Engineering red security label.</p>
-              </span>
-            </label>
-
-            <label class="audit-item">
-              <input type="checkbox" checked>
-              <span>
-                <strong>Monograph Syllabus Check</strong>
-                <p>4th Edition Applied Fluid Mechanics + Engineering Thermodynamics Compendium.</p>
-              </span>
-            </label>
-
-            <label class="audit-item">
-              <input type="checkbox" checked>
-              <span>
-                <strong>Print Quality &amp; Page Count</strong>
-                <p>Clean pages, verified bindings intact, zero missing exam compendium tear-outs.</p>
-              </span>
-            </label>
-
-            <label class="audit-item">
-              <input type="checkbox" checked>
-              <span>
-                <strong>Zero Extortion Affirmation</strong>
-                <p>Affirmed NO handling charge collected. Pure academic escrow compliance.</p>
-              </span>
-            </label>
-          </div>
-        </section>
-
-        <!-- ESCROW RELEASE -->
-        <section class="release-card">
-          <div class="release-heading">
+          <div class="brand">
+            <div class="brand-icon">▤</div>
             <div>
-              <span class="eyebrow">ESCROW RELEASE READY</span>
-              <h2>Disbursement Value: ₦13,600.00</h2>
-            </div>
-            <div class="vendor-payout">
-              <span>Vendor Payout</span>
-              <strong>₦12,920.00</strong>
-              <small>(95% net after RSU 5% tech levy)</small>
+              <strong class="brand-name">RSU MARKETPLACE</strong>
+              <p>HUB CUSTODIAN DESK</p>
             </div>
           </div>
 
-          <div class="release-actions">
-            <button class="primary-btn" id="authorizeBtn">
-              ♧ Authorize Physical Handover &amp; Unlock Escrow
+          <div class="terminal-status">
+            <strong>● TERMINAL ONLINE</strong>
+            <p>Shift: 08:30 – 16:30 WAT</p>
+            <p>Desk B • Central Library</p>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="#" class="active">↔ &nbsp; Physical Handover</a>
+            <a href="#">▤ &nbsp; Intake &amp; Condition Check</a>
+            <a href="#">▣ &nbsp; Vault Custody Manifest</a>
+            <a href="#">⚙ &nbsp; Escrow Release Queue</a>
+            <a href="#">⚑ &nbsp; Disputes &amp; Holds</a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="hotline">
+            <strong>☎ ESCROW HOTLINE</strong>
+            <b>+234 (0) 84 990 412</b>
+            <p>Security &amp; Audit Liaison</p>
+          </div>
+          <div class="version">
+            AUDIT TERMINAL V2.4.1
+            <span>♙</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="workspace">
+        <!-- HEADER -->
+        <header class="topbar">
+          <div class="page-heading">
+            <h1>RSU Academic Book Marketplace — Hub Desk Terminal</h1>
+            <p>
+              Terminal Active • Shift 08:30–16:30 WAT
+              <span class="status-dot">●</span>
+              <span class="ready">Station Ready</span>
+            </p>
+          </div>
+
+          <div class="header-right">
+            <div class="header-stat">
+              <span>PENDING HANDOVERS</span>
+              <strong>14 Books</strong>
+            </div>
+            <div class="header-stat">
+              <span>ESCROW IN CUSTODY</span>
+              <strong class="green">₦382,450.00</strong>
+            </div>
+            <div class="operator">
+              <strong>Comrade Ezekiel O.</strong>
+              <span>Desk B Custodian • Central Library</span>
+            </div>
+            <div class="avatar">♟</div>
+          </div>
+        </header>
+
+        <!-- DESIGN PREVIEW NOTICE -->
+        <div class="preview-notice" role="note">
+          <strong>Design preview.</strong> Front-end mock-up only: no escrow,
+          payment, SMS, locker or handover service runs here. Tokens, balances,
+          names and phone numbers are sample data, and this is not an official
+          university service.
+        </div>
+
+        <!-- VERIFICATION TERMINAL -->
+        <section class="verification-banner">
+          <div class="verification-title">
+            <div class="terminal-icon">☑</div>
+            <div>
+              <div class="title-line">
+                <h2>Desk B Verification Terminal</h2>
+                <span class="pill green-pill">ACTIVE LANE</span>
+              </div>
+              <p>
+                Central Library Hub • Ground Floor Desk B (Behind Science
+                E-Library) • Scanner Node: <b>DESK-B-TERMINAL-01</b>
+              </p>
+            </div>
+          </div>
+
+          <div class="verification-meta">
+            <span>● Cache: 100% Synced (Local SQLite)</span>
+            <span>♙ Comrade Ezekiel O. &amp; Beatrice D.</span>
+          </div>
+
+          <div class="scan-row">
+            <div class="scan-input">
+              <span>⌕</span>
+              <input
+                id="tokenInput"
+                type="text"
+                value="#RSU-2025-88319"
+                placeholder="Scan or enter student token"
+              />
+              <span class="auto-match">AUTO-MATCH</span>
+            </div>
+
+            <button class="secondary-btn" id="manualEntryBtn">
+              ▦ Manual Entry
             </button>
-            <button class="secondary-btn" id="slipBtn">▤ Slip</button>
-          </div>
-
-          <div class="warning-actions">
-            <button id="flagBtn">☒ Flag Defective Copy / Reject Consignment</button>
-            <button id="freezeBtn">⚠ Report Impersonation / Freeze Token</button>
-          </div>
-
-          <div class="audit-notice">
-            <strong>Audit Trail Notice:</strong>
-            Authorizing marks consignment as physically received, triggers locker B-14 electronic relay latch, transmits automated SMS delivery receipt to student, and queues vendor fund settlement via campus banking gateway.
+            <button class="usb-btn">● ▥ USB Gun Ready</button>
           </div>
         </section>
 
-      </div>
-
-      <!-- RIGHT COLUMN -->
-      <div class="right-column">
-
-        <!-- STUDENT PASS -->
-        <section class="card student-card">
-          <div class="student-card-heading">
-            <strong>VERIFIED STUDENT PASS</strong>
-            <span>● Portal Photo Matched</span>
-          </div>
-
-          <div class="student-profile">
-            <div class="student-photo">
-              <div class="photo-placeholder">RSU<br>VERIFIED</div>
-            </div>
-
-            <div class="student-details">
-              <h2>Tariere Amadi</h2>
-              <strong>DE.2021/4982</strong>
-              <p>Mechanical Engineering • 300 Level</p>
-              <div class="student-tags">
-                <span>+234 803 *** 4892</span>
-                <span class="privacy">Privacy #41-B</span>
+        <!-- MAIN DASHBOARD GRID -->
+        <div class="dashboard-grid">
+          <!-- LEFT COLUMN -->
+          <div class="left-column">
+            <!-- TOKEN SCAN CARD -->
+            <section class="card scan-card">
+              <div class="section-heading">
+                <h2>
+                  <span class="heading-bar"></span> Student Physical Token Scan
+                </h2>
+                <div class="heading-actions">
+                  <button id="beepToggle" class="pill blue-pill">
+                    ◖ HUD Beep: On
+                  </button>
+                  <span class="pill green-pill" id="matchStatus"
+                    >Matched #1</span
+                  >
+                </div>
               </div>
-            </div>
-          </div>
 
-          <div class="order-details">
-            <div><strong>Order Reference:</strong><b>#RSU-2025-88319</b></div>
-            <div><strong>Consignment Batch:</strong><b>#ENG-CR-44 (Faculty Vault)</b></div>
-            <div><strong>Payment Mode:</strong><b class="green">Escrow Secured (Campus Pay)</b></div>
-          </div>
+              <div class="scan-content">
+                <div class="scanner-visual">
+                  <div class="scanner-top">
+                    <span>LASER ENGINE<br />2.1</span>
+                    <span>LATENCY<br /><b>40MS</b></span>
+                  </div>
+                  <div class="laser-line"></div>
+                  <div class="scanner-result">
+                    <strong>⚙ QR Token Decoded</strong>
+                    <p>REF: #RSU-2025-88319 :: OK</p>
+                    <span>HASH: 99a4F</span>
+                  </div>
+                </div>
 
-          <h4 class="contents-title">CONSIGNMENT CONTENTS (2 TITLES)</h4>
+                <div class="token-panel">
+                  <div class="token-info">
+                    <div>
+                      <strong>PRE-ISSUED STUDENT OTP</strong>
+                      <p>
+                        Digit match verified with student's mobile app screen at
+                        the desk counter.
+                      </p>
+                    </div>
+                    <span class="matched">✓ Matched Token</span>
+                  </div>
 
-          <div class="book-item">
-            <div class="book-cover cover-one">BOOK</div>
-            <div class="book-info">
-              <strong>Applied Fluid Mechanics (4th Ed)</strong>
-              <p>Dr. B. Briggs • ISBN 978-019-441-2</p>
-            </div>
-            <strong class="price">₦7,800</strong>
-          </div>
+                  <div class="otp-inputs">
+                    <input maxlength="1" value="7" aria-label="OTP digit 1" />
+                    <input maxlength="1" value="4" aria-label="OTP digit 2" />
+                    <input maxlength="1" value="1" aria-label="OTP digit 3" />
+                    <input maxlength="1" value="9" aria-label="OTP digit 4" />
+                    <input maxlength="1" value="0" aria-label="OTP digit 5" />
+                    <input maxlength="1" value="2" aria-label="OTP digit 6" />
+                  </div>
 
-          <div class="book-item">
-            <div class="book-cover cover-two">BOOK</div>
-            <div class="book-info">
-              <strong>Engineering Thermodynamics</strong>
-              <p>Prof. A. T. Dagogo • Syllabus 2024</p>
-            </div>
-            <strong class="price">₦5,800</strong>
-          </div>
-        </section>
+                  <p class="token-key">
+                    Key: 741902 <span>Valid until 16:30 WAT</span>
+                  </p>
 
-        <!-- QUEUE -->
-        <section class="card queue-card">
-          <div class="section-heading">
-            <h2>⊞ Desk B Queue</h2>
-            <span class="queue-count">3 in line</span>
-          </div>
-
-          <div class="queue-list">
-            <div class="queue-item current">
-              <span class="queue-number">1</span>
-              <div>
-                <strong>Tariere Amadi</strong>
-                <p>ENG 305 / MCE 304 • OTP: 741-902</p>
+                  <div class="locker">
+                    <span>♙</span>
+                    <div>
+                      <small>ASSIGNED LOCKER BAY</small>
+                      <strong>LOCKER B-14</strong>
+                    </div>
+                    <span class="led">LED Active</span>
+                  </div>
+                </div>
               </div>
-              <span class="queue-state">SCANNING</span>
-            </div>
+            </section>
 
-            <div class="queue-item">
-              <span class="queue-number">2</span>
-              <div>
-                <strong>Godspower N.</strong>
-                <p>MCE 304 • Locker B-08 • Token: 338-190</p>
+            <!-- PHYSICAL AUDIT -->
+            <section class="card audit-card">
+              <div class="section-heading">
+                <h2>☷ Physical Custody Pre-Release Audit</h2>
+                <span class="mandatory" id="auditProgress"
+                  >Mandatory (4 of 4 Verified)</span
+                >
               </div>
-              <span>At Counter</span>
-            </div>
 
-            <div class="queue-item">
-              <span class="queue-number">3</span>
-              <div>
-                <strong>Blessing Jumbo</strong>
-                <p>ENG 301 • Locker B-22 • Token: 512-884</p>
+              <div class="audit-grid">
+                <label class="audit-item">
+                  <input type="checkbox" checked />
+                  <span>
+                    <strong>Seal Unbroken &amp; Tamper-Proof</strong>
+                    <p>
+                      Polybag sealed with official Faculty of Engineering red
+                      security label.
+                    </p>
+                  </span>
+                </label>
+
+                <label class="audit-item">
+                  <input type="checkbox" checked />
+                  <span>
+                    <strong>Monograph Syllabus Check</strong>
+                    <p>
+                      4th Edition Applied Fluid Mechanics + Engineering
+                      Thermodynamics Compendium.
+                    </p>
+                  </span>
+                </label>
+
+                <label class="audit-item">
+                  <input type="checkbox" checked />
+                  <span>
+                    <strong>Print Quality &amp; Page Count</strong>
+                    <p>
+                      Clean pages, verified bindings intact, zero missing exam
+                      compendium tear-outs.
+                    </p>
+                  </span>
+                </label>
+
+                <label class="audit-item">
+                  <input type="checkbox" checked />
+                  <span>
+                    <strong>Zero Extortion Affirmation</strong>
+                    <p>
+                      Affirmed NO handling charge collected. Pure academic
+                      escrow compliance.
+                    </p>
+                  </span>
+                </label>
               </div>
-              <span>Checked In</span>
-            </div>
+            </section>
+
+            <!-- ESCROW RELEASE -->
+            <section class="release-card">
+              <div class="release-heading">
+                <div>
+                  <span class="eyebrow">ESCROW RELEASE READY</span>
+                  <h2>Disbursement Value: ₦13,600.00</h2>
+                </div>
+                <div class="vendor-payout">
+                  <span>Vendor Payout</span>
+                  <strong>₦12,920.00</strong>
+                  <small>(95% net after RSU 5% tech levy)</small>
+                </div>
+              </div>
+
+              <div class="release-actions">
+                <button class="primary-btn" id="authorizeBtn">
+                  ♧ Authorize Physical Handover &amp; Unlock Escrow
+                </button>
+                <button class="secondary-btn" id="slipBtn">▤ Slip</button>
+              </div>
+
+              <div class="warning-actions">
+                <button id="flagBtn">
+                  ☒ Flag Defective Copy / Reject Consignment
+                </button>
+                <button id="freezeBtn">
+                  ⚠ Report Impersonation / Freeze Token
+                </button>
+              </div>
+
+              <div class="audit-notice">
+                <strong>Audit Trail Notice:</strong>
+                Authorizing marks consignment as physically received, triggers
+                locker B-14 electronic relay latch, transmits automated SMS
+                delivery receipt to student, and queues vendor fund settlement
+                via campus banking gateway.
+              </div>
+            </section>
           </div>
 
-          <div class="queue-stats">
-            <div>
-              <strong>64</strong>
-              <span>BOOKS RELEASED TODAY</span>
-            </div>
-            <div>
-              <strong>₦435,200</strong>
-              <span>ESCROW DISBURSED</span>
-            </div>
-          </div>
+          <!-- RIGHT COLUMN -->
+          <div class="right-column">
+            <!-- STUDENT PASS -->
+            <section class="card student-card">
+              <div class="student-card-heading">
+                <strong>VERIFIED STUDENT PASS</strong>
+                <span>● Portal Photo Matched</span>
+              </div>
 
-          <div class="mandate">
-            <strong>⛨ RSU SENATE ANTI-EXTORTION MANDATE</strong>
-            <p>Decree #41-B prohibits collection of unscheduled sorting, clearance, or passbook stamping fees at central hubs.</p>
-          </div>
-        </section>
+              <div class="student-profile">
+                <div class="student-photo">
+                  <div class="photo-placeholder">RSU<br />VERIFIED</div>
+                </div>
 
-      </div>
+                <div class="student-details">
+                  <h2>Tariere Amadi</h2>
+                  <strong>DE.2021/4982</strong>
+                  <p>Mechanical Engineering • 300 Level</p>
+                  <div class="student-tags">
+                    <span>+234 803 *** 4892</span>
+                    <span class="privacy">Privacy #41-B</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="order-details">
+                <div>
+                  <strong>Order Reference:</strong><b>#RSU-2025-88319</b>
+                </div>
+                <div>
+                  <strong>Consignment Batch:</strong
+                  ><b>#ENG-CR-44 (Faculty Vault)</b>
+                </div>
+                <div>
+                  <strong>Payment Mode:</strong
+                  ><b class="green">Escrow Secured (Campus Pay)</b>
+                </div>
+              </div>
+
+              <h3 class="contents-title">CONSIGNMENT CONTENTS (2 TITLES)</h3>
+
+              <div class="book-item">
+                <div class="book-cover cover-one">BOOK</div>
+                <div class="book-info">
+                  <strong>Applied Fluid Mechanics (4th Ed)</strong>
+                  <p>Dr. B. Briggs • ISBN 978-019-441-2</p>
+                </div>
+                <strong class="price">₦7,800</strong>
+              </div>
+
+              <div class="book-item">
+                <div class="book-cover cover-two">BOOK</div>
+                <div class="book-info">
+                  <strong>Engineering Thermodynamics</strong>
+                  <p>Prof. A. T. Dagogo • Syllabus 2024</p>
+                </div>
+                <strong class="price">₦5,800</strong>
+              </div>
+            </section>
+
+            <!-- QUEUE -->
+            <section class="card queue-card">
+              <div class="section-heading">
+                <h2>⊞ Desk B Queue</h2>
+                <span class="queue-count">3 in line</span>
+              </div>
+
+              <div class="queue-list">
+                <div class="queue-item current">
+                  <span class="queue-number">1</span>
+                  <div>
+                    <strong>Tariere Amadi</strong>
+                    <p>ENG 305 / MCE 304 • OTP: 741-902</p>
+                  </div>
+                  <span class="queue-state">SCANNING</span>
+                </div>
+
+                <div class="queue-item">
+                  <span class="queue-number">2</span>
+                  <div>
+                    <strong>Godspower N.</strong>
+                    <p>MCE 304 • Locker B-08 • Token: 338-190</p>
+                  </div>
+                  <span>At Counter</span>
+                </div>
+
+                <div class="queue-item">
+                  <span class="queue-number">3</span>
+                  <div>
+                    <strong>Blessing Jumbo</strong>
+                    <p>ENG 301 • Locker B-22 • Token: 512-884</p>
+                  </div>
+                  <span>Checked In</span>
+                </div>
+              </div>
+
+              <div class="queue-stats">
+                <div>
+                  <strong>64</strong>
+                  <span>BOOKS RELEASED TODAY</span>
+                </div>
+                <div>
+                  <strong>₦435,200</strong>
+                  <span>ESCROW DISBURSED</span>
+                </div>
+              </div>
+
+              <div class="mandate">
+                <strong>⛨ RSU SENATE ANTI-EXTORTION MANDATE</strong>
+                <p>
+                  Decree #41-B prohibits collection of unscheduled sorting,
+                  clearance, or passbook stamping fees at central hubs.
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <span
+            >Rivers State University (RSU) Academic Book Marketplace System —
+            Institutional Student Project Terminal Interface. All academic
+            transactions subject to campus escrow protocols.</span
+          >
+          <strong>Authorized Operator Desk • Academic Year 2024/2025</strong>
+        </footer>
+      </main>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-      <span>Rivers State University (RSU) Academic Book Marketplace System — Institutional Student Project Terminal Interface. All academic transactions subject to campus escrow protocols.</span>
-      <strong>Authorized Operator Desk • Academic Year 2024/2025</strong>
-    </footer>
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
 
-  </main>
-</div>
-
-<!-- TOAST -->
-<div id="toast" class="toast"></div>
-
-<script src="./js/hub_custodian.js"></script>
-</body>
+    <script src="./js/hub_custodian.js"></script>
+  </body>
 </html>
