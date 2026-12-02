@@ -1,8 +1,28 @@
-import { escapeHTML as e, money, toast, setFieldError, renderState, href } from "./ui.js";
+import {
+  escapeHTML as e,
+  money,
+  toast,
+  setFieldError,
+  renderState,
+  href,
+} from "./ui.js";
 import { initSellerShell } from "./seller-shell.js";
 import { sellerIcon as icon } from "./seller-icons.js";
-import { BOOKS, HUBS, loadOrders, stageOf, custodyFor, formatToken, nowTime } from "./seller-orders-data.js";
-import { DEMO_TOKEN, MAX_TOKEN_ATTEMPTS, saveProgress, clearAllProgress } from "./seller-order-store.js";
+import {
+  BOOKS,
+  HUBS,
+  loadOrders,
+  stageOf,
+  custodyFor,
+  formatToken,
+  nowTime,
+} from "./seller-orders-data.js";
+import {
+  DEMO_TOKEN,
+  MAX_TOKEN_ATTEMPTS,
+  saveProgress,
+  clearAllProgress,
+} from "./seller-order-store.js";
 import { downloadCSV } from "./seller-csv.js";
 
 initSellerShell();
@@ -20,7 +40,12 @@ const SESSIONS = [
   ["all", "All Semesters"],
   ["rain", "Rain Semester (2023/2024)"],
 ];
-const STAGE_NAMES = { new: "New order", processing: "Processing", ready: "Ready for collection", completed: "Completed" };
+const STAGE_NAMES = {
+  new: "New order",
+  processing: "Processing",
+  ready: "Ready for collection",
+  completed: "Completed",
+};
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const els = {
@@ -56,13 +81,22 @@ const state = {
 };
 
 const bookOf = (order) => BOOKS[order.book];
-const detailURL = (order, hash = "") => href(`seller/order-detail.html?id=${encodeURIComponent(order.id)}`) + hash;
+const detailURL = (order, hash = "") =>
+  href(`seller/order-detail.html?id=${encodeURIComponent(order.id)}`) + hash;
 
 function filtered() {
   const term = state.search.toLowerCase().trim();
   return state.orders.filter((order) => {
     const book = bookOf(order);
-    const text = [order.id, book.course, book.title, order.buyer.name, order.buyer.matric].join(" ").toLowerCase();
+    const text = [
+      order.id,
+      book.course,
+      book.title,
+      order.buyer.name,
+      order.buyer.matric,
+    ]
+      .join(" ")
+      .toLowerCase();
     return (
       (state.tab === "all" || stageOf(order) === state.tab) &&
       (!term || text.includes(term)) &&
@@ -74,34 +108,74 @@ function filtered() {
 }
 
 const persist = (order) =>
-  saveProgress(order.id, { step: order.step, times: order.times, locker: order.locker ?? undefined, attendant: order.attendant ?? undefined, token: order.token });
+  saveProgress(order.id, {
+    step: order.step,
+    times: order.times,
+    locker: order.locker ?? undefined,
+    attendant: order.attendant ?? undefined,
+    token: order.token,
+  });
 
 /* ---------- Rendering ---------- */
 function renderStats() {
-  const count = (stage) => state.orders.filter((o) => stageOf(o) === stage).length;
-  const disbursed = state.orders.filter((o) => stageOf(o) === "completed").reduce((sum, o) => sum + o.amount, 0);
+  const count = (stage) =>
+    state.orders.filter((o) => stageOf(o) === stage).length;
+  const disbursed = state.orders
+    .filter((o) => stageOf(o) === "completed")
+    .reduce((sum, o) => sum + o.amount, 0);
   const cards = [
-    { title: "New Orders to Accept", pill: ["Action Required", "orders-pill--alert"], value: count("new"), note: "Awaiting lecturer approval" },
-    { title: "In Processing / Packaging", icon: "box", value: count("processing"), note: "Needs delivery to campus hub" },
-    { title: "Ready for Collection", icon: "store", value: count("ready"), note: "At Central Library & Faculty Quads" },
-    { title: "Completed This Term", pill: ["Harmattan", "orders-pill--teal"], value: count("completed"), note: `${money(disbursed)} total escrow disbursed`, teal: true },
+    {
+      title: "New Orders to Accept",
+      pill: ["Action Required", "orders-pill--alert"],
+      value: count("new"),
+      note: "Awaiting lecturer approval",
+    },
+    {
+      title: "In Processing / Packaging",
+      icon: "box",
+      value: count("processing"),
+      note: "Needs delivery to campus hub",
+    },
+    {
+      title: "Ready for Collection",
+      icon: "store",
+      value: count("ready"),
+      note: "At Central Library & Faculty Quads",
+    },
+    {
+      title: "Completed This Term",
+      pill: ["Harmattan", "orders-pill--teal"],
+      value: count("completed"),
+      note: `${money(disbursed)} total escrow disbursed`,
+      teal: true,
+    },
   ];
-  els.stats.innerHTML = cards.map((c) => `<article class="seller-stat">
+  els.stats.innerHTML = cards
+    .map(
+      (c) => `<article class="seller-stat">
       <header><span>${e(c.title)}</span>${c.pill ? `<span class="orders-pill ${c.pill[1]}">${e(c.pill[0])}</span>` : icon(c.icon)}</header>
       <p class="seller-stat__value"><strong>${c.value}</strong></p>
       <p class="seller-stat__note ${c.teal ? "orders-teal" : ""}">${e(c.note)}</p>
-    </article>`).join("");
+    </article>`,
+    )
+    .join("");
 }
 
 function buildTabs() {
-  els.tabs.innerHTML = TABS.map(([key, label]) => `<button type="button" role="tab" class="seller-tab" data-tab="${key}">${label}<span class="seller-count" data-count>0</span></button>`).join("");
+  els.tabs.innerHTML = TABS.map(
+    ([key, label]) =>
+      `<button type="button" role="tab" class="seller-tab" data-tab="${key}">${label}<span class="seller-count" data-count>0</span></button>`,
+  ).join("");
 }
 
 function updateTabs() {
   els.tabs.querySelectorAll("[data-tab]").forEach((button) => {
     const key = button.dataset.tab;
     const selected = key === state.tab;
-    const total = key === "all" ? state.orders.length : state.orders.filter((o) => stageOf(o) === key).length;
+    const total =
+      key === "all"
+        ? state.orders.length
+        : state.orders.filter((o) => stageOf(o) === key).length;
     button.setAttribute("aria-selected", String(selected));
     button.tabIndex = selected ? 0 : -1;
     const badge = button.querySelector("[data-count]");
@@ -111,30 +185,52 @@ function updateTabs() {
 }
 
 function populateFilters() {
-  const courses = [...new Set(Object.values(BOOKS).map((b) => b.course))].sort();
-  els.course.innerHTML = '<option value="all">All Courses</option>' + courses.map((c) => `<option value="${e(c)}">${e(c)}</option>`).join("");
-  els.hub.innerHTML = '<option value="all">All Hubs</option>' + HUBS.map((h) => `<option value="${e(h)}">${e(h)}</option>`).join("");
-  els.session.innerHTML = SESSIONS.map(([value, label]) => `<option value="${value}">${e(label)}</option>`).join("");
+  const courses = [
+    ...new Set(Object.values(BOOKS).map((b) => b.course)),
+  ].sort();
+  els.course.innerHTML =
+    '<option value="all">All Courses</option>' +
+    courses.map((c) => `<option value="${e(c)}">${e(c)}</option>`).join("");
+  els.hub.innerHTML =
+    '<option value="all">All Hubs</option>' +
+    HUBS.map((h) => `<option value="${e(h)}">${e(h)}</option>`).join("");
+  els.session.innerHTML = SESSIONS.map(
+    ([value, label]) => `<option value="${value}">${e(label)}</option>`,
+  ).join("");
 }
 
 const deptShort = (dept) => dept.replace("Engineering", "Eng.");
-const chipClass = (text) => (/new|clean/i.test(text) ? "seller-chip" : "seller-chip orders-chip--neutral");
-const dropLabel = (hub) => (hub.includes("Quad") ? "Drop at Quad Desk" : hub.includes("SUB") ? "Drop at SUB Desk" : "Drop at Library Desk");
+const chipClass = (text) =>
+  /new|clean/i.test(text) ? "seller-chip" : "seller-chip orders-chip--neutral";
+const dropLabel = (hub) =>
+  hub.includes("Quad")
+    ? "Drop at Quad Desk"
+    : hub.includes("SUB")
+      ? "Drop at SUB Desk"
+      : "Drop at Library Desk";
 
 function hubCell(order) {
   const done = order.step === 4;
   let lines;
-  if (done) lines = ["Handover Authenticated", `Token Verified: ${order.token}`];
-  else if (order.step === 0) lines = order.payment === "pending" ? ["Awaiting Drop-off", "Route Designated"] : ["Unassigned locker", "Hub Intake Pending"];
-  else if (order.step === 1) lines = [`Assigned to ${order.locker}`, `Attendant: ${order.attendant}`];
+  if (done)
+    lines = ["Handover Authenticated", `Token Verified: ${order.token}`];
+  else if (order.step === 0)
+    lines =
+      order.payment === "pending"
+        ? ["Awaiting Drop-off", "Route Designated"]
+        : ["Unassigned locker", "Hub Intake Pending"];
+  else if (order.step === 1)
+    lines = [`Assigned to ${order.locker}`, `Attendant: ${order.attendant}`];
   else lines = [order.locker, `Attendant: ${order.attendant}`];
   return `<div class="orders-hub"><strong>${icon(done ? "check" : "pin")}${e(order.hub)}</strong>${lines.map((l) => `<small>${e(l)}</small>`).join("")}</div>`;
 }
 
 function escrowCell(order) {
   const amount = `<strong class="seller-price">${money(order.amount)}</strong>`;
-  if (order.payment === "pending") return `${amount}<small>Pending Settlement</small>`;
-  if (order.step === 4) return `${amount}<small class="orders-teal orders-iconline">${icon("check")}Disbursed to Wallet</small>`;
+  if (order.payment === "pending")
+    return `${amount}<small>Pending Settlement</small>`;
+  if (order.step === 4)
+    return `${amount}<small class="orders-teal orders-iconline">${icon("check")}Disbursed to Wallet</small>`;
   return `${amount}<small class="orders-iconline">${icon("lock")}Campus Escrow Vault</small>`;
 }
 
@@ -150,20 +246,31 @@ function stateCell(order) {
     ["Ready for Collection", "blue", "pin"],
     ["Completed & Disbursed", "teal", "check"],
   ];
-  const [label, tone, glyph] = pending && order.step === 0 ? ["Order Placed", "neutral", "receipt"] : stages[order.step];
+  const [label, tone, glyph] =
+    pending && order.step === 0
+      ? ["Order Placed", "neutral", "receipt"]
+      : stages[order.step];
   return `<div class="orders-states">${pay}<span class="orders-badge orders-badge--${tone}">${icon(glyph)}${label}</span></div>`;
 }
 
 function actionsCell(order) {
   const details = `<a class="orders-link" href="${detailURL(order)}">Order Details ›</a>`;
   let main;
-  if (order.step === 0 && order.payment === "pending") main = '<em class="orders-wait">Awaiting Bank Confirmation</em>';
-  else if (order.step === 0) main = `<div class="orders-actionrow"><button type="button" class="btn btn--primary btn--small orders-btn--teal" data-act="accept" data-id="${e(order.id)}">Accept Order</button><button type="button" class="orders-x" data-act="decline" data-id="${e(order.id)}" aria-label="Decline order ${e(order.id)}">${icon("close")}</button></div>`;
-  else if (order.step === 1) main = `<button type="button" class="btn btn--secondary btn--small" data-act="deposit" data-id="${e(order.id)}">${dropLabel(order.hub)}</button>`;
-  else if (order.step === 2) main = `<button type="button" class="btn btn--secondary btn--small" data-act="ready" data-id="${e(order.id)}">Mark Ready</button>`;
-  else if (order.step === 3) main = `<a class="btn btn--primary btn--small" href="${detailURL(order, "#token")}">Enter Token</a>`;
+  if (order.step === 0 && order.payment === "pending")
+    main = '<em class="orders-wait">Awaiting Bank Confirmation</em>';
+  else if (order.step === 0)
+    main = `<div class="orders-actionrow"><button type="button" class="btn btn--primary btn--small orders-btn--teal" data-act="accept" data-id="${e(order.id)}">Accept Order</button><button type="button" class="orders-x" data-act="decline" data-id="${e(order.id)}" aria-label="Decline order ${e(order.id)}">${icon("close")}</button></div>`;
+  else if (order.step === 1)
+    main = `<button type="button" class="btn btn--secondary btn--small" data-act="deposit" data-id="${e(order.id)}">${dropLabel(order.hub)}</button>`;
+  else if (order.step === 2)
+    main = `<button type="button" class="btn btn--secondary btn--small" data-act="ready" data-id="${e(order.id)}">Mark Ready</button>`;
+  else if (order.step === 3)
+    main = `<a class="btn btn--primary btn--small" href="${detailURL(order, "#token")}">Enter Token</a>`;
   else main = '<span class="orders-settled">Settled to Wallet</span>';
-  const second = order.step === 4 ? `<a class="orders-link" href="${detailURL(order)}">View Receipt ${icon("receipt")}</a>` : details;
+  const second =
+    order.step === 4
+      ? `<a class="orders-link" href="${detailURL(order)}">View Receipt ${icon("receipt")}</a>`
+      : details;
   return `<div class="orders-actions">${main}${second}</div>`;
 }
 
@@ -184,7 +291,10 @@ function rowHTML(order) {
 
 function renderTable(items) {
   if (!items.length) {
-    renderState(els.table, { title: "No orders match these filters", message: "Try another tab, clear the search, or press Reset." });
+    renderState(els.table, {
+      title: "No orders match these filters",
+      message: "Try another tab, clear the search, or press Reset.",
+    });
     return;
   }
   els.table.innerHTML = `<div class="table-wrap"><table class="data-table seller-table orders-table">
@@ -204,7 +314,8 @@ function renderTable(items) {
 function renderBulkBar(items) {
   const selectedOnPage = items.filter((o) => state.selected.has(o.id)).length;
   els.selectAll.checked = items.length > 0 && selectedOnPage === items.length;
-  els.selectAll.indeterminate = selectedOnPage > 0 && selectedOnPage < items.length;
+  els.selectAll.indeterminate =
+    selectedOnPage > 0 && selectedOnPage < items.length;
   els.selectAll.disabled = items.length === 0;
   els.selectAllLabel.textContent = `Select All Visible (${items.length})`;
   els.selectedLabel.textContent = `${state.selected.size} selected`;
@@ -212,7 +323,9 @@ function renderBulkBar(items) {
 }
 
 function pageWindow(current, total) {
-  const pages = [...new Set([1, total, current - 1, current, current + 1])].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+  const pages = [...new Set([1, total, current - 1, current, current + 1])]
+    .filter((p) => p >= 1 && p <= total)
+    .sort((a, b) => a - b);
   const out = [];
   pages.forEach((p, i) => {
     if (i && p - pages[i - 1] > 1) out.push("…");
@@ -226,7 +339,11 @@ function renderPagination(total, pages, start, count) {
     ? `Showing <b>${start + 1}–${start + count}</b> of <b>${total}</b> course orders`
     : "No course orders to show";
   const numbers = pageWindow(state.page, pages)
-    .map((p) => (p === "…" ? '<span class="seller-page-gap" aria-hidden="true">…</span>' : `<button type="button" class="seller-page" data-page="${p}" ${p === state.page ? 'aria-current="page"' : ""} aria-label="Page ${p}">${p}</button>`))
+    .map((p) =>
+      p === "…"
+        ? '<span class="seller-page-gap" aria-hidden="true">…</span>'
+        : `<button type="button" class="seller-page" data-page="${p}" ${p === state.page ? 'aria-current="page"' : ""} aria-label="Page ${p}">${p}</button>`,
+    )
     .join("");
   els.pagination.innerHTML = `<p>${summary}</p>
     <nav class="seller-pager" aria-label="Pagination">
@@ -284,7 +401,8 @@ els.table.addEventListener("click", (event) => {
   if (act === "decline") {
     const order = state.orders.find((o) => o.id === id);
     declineId = id;
-    $("[data-decline-summary]").textContent = `${order.id} · ${bookOf(order).title}`;
+    $("[data-decline-summary]").textContent =
+      `${order.id} · ${bookOf(order).title}`;
     openDialog(els.declineDialog);
     return;
   }
@@ -296,7 +414,9 @@ els.declineForm.addEventListener("submit", () => {
   saveProgress(declineId, { declined: true });
   state.orders = state.orders.filter((o) => o.id !== declineId);
   state.selected.delete(declineId);
-  toast(`${declineId} declined (frontend simulation). Use Reset demo to restore it.`);
+  toast(
+    `${declineId} declined (frontend simulation). Use Reset demo to restore it.`,
+  );
   declineId = null;
   render();
 });
@@ -308,7 +428,12 @@ const tokenInput = els.verifyForm.elements.token;
 function openVerify() {
   const ready = state.orders.filter((o) => o.step === 3);
   els.verifyForm.elements.order.innerHTML = ready.length
-    ? ready.map((o) => `<option value="${e(o.id)}">${e(o.id)} · ${e(bookOf(o).title)} · ${e(o.buyer.name)}</option>`).join("")
+    ? ready
+        .map(
+          (o) =>
+            `<option value="${e(o.id)}">${e(o.id)} · ${e(bookOf(o).title)} · ${e(o.buyer.name)}</option>`,
+        )
+        .join("")
     : '<option value="">No orders are ready for collection</option>';
   $('[type="submit"]', els.verifyForm).disabled = ready.length === 0;
   tokenInput.value = "";
@@ -324,13 +449,32 @@ tokenInput.addEventListener("input", () => {
 
 els.verifyForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const order = state.orders.find((o) => o.id === els.verifyForm.elements.order.value && o.step === 3);
-  if (!order) return setFieldError(tokenInput, "Choose an order that is ready for collection.");
-  if (verifyAttempts <= 0) return setFieldError(tokenInput, "Too many wrong attempts. Use Reset demo to try again (simulation).");
-  if (!/^\d{6}$/.test(tokenInput.value)) return setFieldError(tokenInput, "Enter all 6 digits of the student's token.");
+  const order = state.orders.find(
+    (o) => o.id === els.verifyForm.elements.order.value && o.step === 3,
+  );
+  if (!order)
+    return setFieldError(
+      tokenInput,
+      "Choose an order that is ready for collection.",
+    );
+  if (verifyAttempts <= 0)
+    return setFieldError(
+      tokenInput,
+      "Too many wrong attempts. Use Reset demo to try again (simulation).",
+    );
+  if (!/^\d{6}$/.test(tokenInput.value))
+    return setFieldError(
+      tokenInput,
+      "Enter all 6 digits of the student's token.",
+    );
   if (tokenInput.value !== DEMO_TOKEN) {
     verifyAttempts -= 1;
-    setFieldError(tokenInput, verifyAttempts > 0 ? `Token does not match. ${verifyAttempts} ${verifyAttempts === 1 ? "attempt" : "attempts"} left.` : "Too many wrong attempts. Entry locked (simulation).");
+    setFieldError(
+      tokenInput,
+      verifyAttempts > 0
+        ? `Token does not match. ${verifyAttempts} ${verifyAttempts === 1 ? "attempt" : "attempts"} left.`
+        : "Too many wrong attempts. Entry locked (simulation).",
+    );
     toast("Token verification failed.", "error");
     return;
   }
@@ -340,35 +484,45 @@ els.verifyForm.addEventListener("submit", (event) => {
   persist(order);
   els.verifyDialog.close();
   render();
-  toast(`${order.id} handover verified. ${money(order.amount)} release simulated; no real funds moved.`);
+  toast(
+    `${order.id} handover verified. ${money(order.amount)} release simulated; no real funds moved.`,
+  );
 });
 
 /* ---------- Exports and printing ---------- */
 function ledgerRows() {
   const list = filtered();
-  return state.selected.size ? list.filter((o) => state.selected.has(o.id)) : list;
+  return state.selected.size
+    ? list.filter((o) => state.selected.has(o.id))
+    : list;
 }
 
 function exportLedger() {
   const rows = ledgerRows();
   if (!rows.length) return toast("There are no orders to export.", "error");
-  downloadCSV("rsu-order-ledger.csv", [
-    ["Order Ref", (o) => o.id],
-    ["Placed", (o) => `${o.dateLabel}, ${o.time} WAT`],
-    ["Course Code", (o) => bookOf(o).course],
-    ["Book Title", (o) => bookOf(o).title],
-    ["Edition", (o) => bookOf(o).edition],
-    ["Qty", (o) => o.qty],
-    ["Student", (o) => o.buyer.name],
-    ["Matric Number", (o) => o.buyer.matric],
-    ["Hub", (o) => o.hub],
-    ["Locker", (o) => o.locker || "Unassigned"],
-    ["Escrow Value (NGN)", (o) => o.amount],
-    ["Payment", (o) => (o.payment === "pending" ? "Pending" : "Confirmed")],
-    ["Fulfilment Stage", (o) => STAGE_NAMES[stageOf(o)]],
-    ["Token Verified", (o) => o.token || ""],
-  ], rows);
-  toast(`Exported ${rows.length} ${rows.length === 1 ? "order" : "orders"} to CSV (${state.selected.size ? "selected orders" : "current view"}).`);
+  downloadCSV(
+    "rsu-order-ledger.csv",
+    [
+      ["Order Ref", (o) => o.id],
+      ["Placed", (o) => `${o.dateLabel}, ${o.time} WAT`],
+      ["Course Code", (o) => bookOf(o).course],
+      ["Book Title", (o) => bookOf(o).title],
+      ["Edition", (o) => bookOf(o).edition],
+      ["Qty", (o) => o.qty],
+      ["Student", (o) => o.buyer.name],
+      ["Matric Number", (o) => o.buyer.matric],
+      ["Hub", (o) => o.hub],
+      ["Locker", (o) => o.locker || "Unassigned"],
+      ["Escrow Value (NGN)", (o) => o.amount],
+      ["Payment", (o) => (o.payment === "pending" ? "Pending" : "Confirmed")],
+      ["Fulfilment Stage", (o) => STAGE_NAMES[stageOf(o)]],
+      ["Token Verified", (o) => o.token || ""],
+    ],
+    rows,
+  );
+  toast(
+    `Exported ${rows.length} ${rows.length === 1 ? "order" : "orders"} to CSV (${state.selected.size ? "selected orders" : "current view"}).`,
+  );
 }
 
 function printOrders(rows, title) {
@@ -379,17 +533,27 @@ function printOrders(rows, title) {
   document.body.classList.add("is-printing-picklist");
   window.print();
 }
-window.addEventListener("afterprint", () => document.body.classList.remove("is-printing-picklist"));
+window.addEventListener("afterprint", () =>
+  document.body.classList.remove("is-printing-picklist"),
+);
 
 $("[data-export-ledger]").addEventListener("click", exportLedger);
 $("[data-print-manifest]").addEventListener("click", () => {
   toast('In the print dialog, choose "Save as PDF" to download the manifest.');
   printOrders(filtered(), "Fulfilment Manifest");
 });
-els.printPick.addEventListener("click", () => printOrders(state.orders.filter((o) => state.selected.has(o.id)), "Pick-List"));
+els.printPick.addEventListener("click", () =>
+  printOrders(
+    state.orders.filter((o) => state.selected.has(o.id)),
+    "Pick-List",
+  ),
+);
 
 /* ---------- Dialogs ---------- */
-const openDialog = (dialog) => (typeof dialog.showModal === "function" ? dialog.showModal() : dialog.setAttribute("open", ""));
+const openDialog = (dialog) =>
+  typeof dialog.showModal === "function"
+    ? dialog.showModal()
+    : dialog.setAttribute("open", "");
 document.addEventListener("click", (event) => {
   const close = event.target.closest("[data-dialog-close]");
   if (close) close.closest("dialog").close();
@@ -399,7 +563,9 @@ document.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   }),
 );
-document.querySelectorAll("[data-open-verify]").forEach((button) => button.addEventListener("click", openVerify));
+document
+  .querySelectorAll("[data-open-verify]")
+  .forEach((button) => button.addEventListener("click", openVerify));
 
 /* ---------- Filters, tabs, selection, pagination ---------- */
 const resetPage = () => {
@@ -417,7 +583,8 @@ els.tabs.addEventListener("keydown", (event) => {
   if (!["ArrowRight", "ArrowLeft"].includes(event.key)) return;
   const keys = TABS.map(([key]) => key);
   const step = event.key === "ArrowRight" ? 1 : -1;
-  state.tab = keys[(keys.indexOf(state.tab) + step + keys.length) % keys.length];
+  state.tab =
+    keys[(keys.indexOf(state.tab) + step + keys.length) % keys.length];
   state.selected.clear();
   resetPage();
   els.tabs.querySelector(`[data-tab="${state.tab}"]`).focus();
@@ -432,7 +599,12 @@ els.course.addEventListener("change", onFilter("course"));
 els.hub.addEventListener("change", onFilter("hub"));
 els.session.addEventListener("change", onFilter("session"));
 els.reset.addEventListener("click", () => {
-  Object.assign(state, { search: "", course: "all", hub: "all", session: "harmattan" });
+  Object.assign(state, {
+    search: "",
+    course: "all",
+    hub: "all",
+    session: "harmattan",
+  });
   els.search.value = "";
   populateFilters();
   resetPage();
@@ -440,20 +612,33 @@ els.reset.addEventListener("click", () => {
 
 els.selectAll.addEventListener("change", () => {
   const start = (state.page - 1) * PAGE_SIZE;
-  filtered().slice(start, start + PAGE_SIZE).forEach((o) => (els.selectAll.checked ? state.selected.add(o.id) : state.selected.delete(o.id)));
+  filtered()
+    .slice(start, start + PAGE_SIZE)
+    .forEach((o) =>
+      els.selectAll.checked
+        ? state.selected.add(o.id)
+        : state.selected.delete(o.id),
+    );
   render();
 });
 els.table.addEventListener("change", (event) => {
   const box = event.target.closest("[data-row-check]");
   if (!box) return;
-  box.checked ? state.selected.add(box.value) : state.selected.delete(box.value);
+  box.checked
+    ? state.selected.add(box.value)
+    : state.selected.delete(box.value);
   render();
 });
 els.pagination.addEventListener("click", (event) => {
   const button = event.target.closest("[data-page]");
   if (!button || button.disabled) return;
   const value = button.dataset.page;
-  state.page = value === "prev" ? state.page - 1 : value === "next" ? state.page + 1 : Number(value);
+  state.page =
+    value === "prev"
+      ? state.page - 1
+      : value === "next"
+        ? state.page + 1
+        : Number(value);
   render();
 });
 

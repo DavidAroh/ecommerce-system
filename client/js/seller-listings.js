@@ -1,7 +1,21 @@
-import { escapeHTML as e, money, toast, setFieldError, renderState } from "./ui.js";
+import {
+  escapeHTML as e,
+  money,
+  toast,
+  setFieldError,
+  renderState,
+} from "./ui.js";
 import { initSellerShell } from "./seller-shell.js";
 import { sellerIcon as icon } from "./seller-icons.js";
-import { books as seedBooks, stats, HUBS, FORMATS, CONDITIONS, STATUS_META, stockLevel } from "./seller-data.js";
+import {
+  books as seedBooks,
+  stats,
+  HUBS,
+  FORMATS,
+  CONDITIONS,
+  STATUS_META,
+  stockLevel,
+} from "./seller-data.js";
 import { downloadCSV } from "./seller-csv.js";
 
 initSellerShell();
@@ -51,8 +65,18 @@ function visibleBooks() {
   const digits = term.replace(/[\s-]/g, "");
   return state.books.filter((book) => {
     if (book.status !== state.tab) return false;
-    const haystack = [book.title, book.course, book.author, book.courseRef, book.isbn].join(" ").toLowerCase();
-    const isbnMatch = digits.length >= 4 && (book.isbn || "").replace(/-/g, "").includes(digits);
+    const haystack = [
+      book.title,
+      book.course,
+      book.author,
+      book.courseRef,
+      book.isbn,
+    ]
+      .join(" ")
+      .toLowerCase();
+    const isbnMatch =
+      digits.length >= 4 &&
+      (book.isbn || "").replace(/-/g, "").includes(digits);
     return (
       (!term || haystack.includes(term) || isbnMatch) &&
       (state.course === "all" || book.course === state.course) &&
@@ -66,10 +90,34 @@ function visibleBooks() {
 function renderStats() {
   const active = state.books.filter((b) => b.status === "active").length;
   const cards = [
-    { title: "Prescribed Materials", icon: "book", value: String(state.books.length), suffix: "Across 4 Semesters", note: `${active} Active in Student Exchange` },
-    { title: "Hub Custody Balance", icon: "box", value: String(stats.hubBalance), suffix: "Verified Copies", note: stats.hubDetail },
-    { title: "Inventory Realization", icon: "wallet", value: money(stats.realization), suffix: "", note: stats.realizationNote },
-    { title: "Student Acquisition Rate", icon: "trending", value: stats.acquisitionRate, suffix: stats.acquisitionTrend, note: stats.acquisitionNote },
+    {
+      title: "Prescribed Materials",
+      icon: "book",
+      value: String(state.books.length),
+      suffix: "Across 4 Semesters",
+      note: `${active} Active in Student Exchange`,
+    },
+    {
+      title: "Hub Custody Balance",
+      icon: "box",
+      value: String(stats.hubBalance),
+      suffix: "Verified Copies",
+      note: stats.hubDetail,
+    },
+    {
+      title: "Inventory Realization",
+      icon: "wallet",
+      value: money(stats.realization),
+      suffix: "",
+      note: stats.realizationNote,
+    },
+    {
+      title: "Student Acquisition Rate",
+      icon: "trending",
+      value: stats.acquisitionRate,
+      suffix: stats.acquisitionTrend,
+      note: stats.acquisitionNote,
+    },
   ];
   els.stats.innerHTML = cards
     .map(
@@ -95,7 +143,9 @@ function updateTabs() {
     const selected = key === state.tab;
     button.setAttribute("aria-selected", String(selected));
     button.tabIndex = selected ? 0 : -1;
-    button.querySelector("[data-count]").textContent = state.books.filter((b) => b.status === key).length;
+    button.querySelector("[data-count]").textContent = state.books.filter(
+      (b) => b.status === key,
+    ).length;
   });
 }
 
@@ -106,18 +156,29 @@ function populateSelects() {
     courses.map((c) => `<option value="${e(c)}">${e(c)}</option>`).join("");
   els.course.value = courses.includes(state.course) ? state.course : "all";
 
-  const hubOptions = HUBS.map((h) => `<option value="${e(h)}">${e(h)}</option>`).join("");
+  const hubOptions = HUBS.map(
+    (h) => `<option value="${e(h)}">${e(h)}</option>`,
+  ).join("");
   $("#add-hub").innerHTML = hubOptions;
-  $("#bulk-hub").innerHTML = '<option value="">Choose a hub…</option>' + hubOptions;
-  $("#add-format").innerHTML = FORMATS.map((f) => `<option>${e(f)}</option>`).join("");
-  $("#add-condition").innerHTML = CONDITIONS.map((c) => `<option>${e(c)}</option>`).join("");
+  $("#bulk-hub").innerHTML =
+    '<option value="">Choose a hub…</option>' + hubOptions;
+  $("#add-format").innerHTML = FORMATS.map(
+    (f) => `<option>${e(f)}</option>`,
+  ).join("");
+  $("#add-condition").innerHTML = CONDITIONS.map(
+    (c) => `<option>${e(c)}</option>`,
+  ).join("");
 }
 
 const stockCell = (book) => {
   const level = stockLevel(book.copies);
   const n = book.copies;
   const text =
-    level === "out" ? "Out of stock" : level === "low" ? `Low stock (${n} ${n === 1 ? "copy" : "copies"})` : `${n} ${n === 1 ? "copy" : "copies"} ready`;
+    level === "out"
+      ? "Out of stock"
+      : level === "low"
+        ? `Low stock (${n} ${n === 1 ? "copy" : "copies"})`
+        : `${n} ${n === 1 ? "copy" : "copies"} ready`;
   const hub = book.hub ? `${icon("pin")}${e(book.hub)}` : "Not allocated";
   return `<div class="seller-stock seller-stock--${level}"><span class="seller-dot" aria-hidden="true"></span><div><strong>${text}</strong><small>${hub}</small></div></div>`;
 };
@@ -125,7 +186,11 @@ const stockCell = (book) => {
 const rowHTML = (book) => {
   const checked = state.selected.has(book.id);
   const status = STATUS_META[book.status];
-  const reference = book.isbn ? `ISBN: ${book.isbn}` : book.courseRef ? `Course Ref: ${book.courseRef}` : "ISBN: not provided";
+  const reference = book.isbn
+    ? `ISBN: ${book.isbn}`
+    : book.courseRef
+      ? `Course Ref: ${book.courseRef}`
+      : "ISBN: not provided";
   return `<tr data-id="${e(book.id)}" class="${checked ? "is-selected" : ""}">
     <td data-label="Select"><input type="checkbox" class="seller-checkbox" data-row-check value="${e(book.id)}" aria-label="Select ${e(book.title)}" ${checked ? "checked" : ""}></td>
     <td data-label="Book & Course">
@@ -171,12 +236,15 @@ function renderTable(items) {
 
 function renderBulkBar(list) {
   const n = state.selected.size;
-  const allSelected = list.length > 0 && list.every((b) => state.selected.has(b.id));
+  const allSelected =
+    list.length > 0 && list.every((b) => state.selected.has(b.id));
   els.selectAll.checked = allSelected;
   els.selectAll.indeterminate = n > 0 && !allSelected;
   els.selectAll.disabled = list.length === 0;
   els.selectAllLabel.textContent = `Select All (${list.length} ${list.length === 1 ? "Book" : "Books"})`;
-  els.selectedLabel.textContent = n ? `${n} ${n === 1 ? "item" : "items"} selected` : "No items selected";
+  els.selectedLabel.textContent = n
+    ? `${n} ${n === 1 ? "item" : "items"} selected`
+    : "No items selected";
   els.bulkOpen.disabled = n === 0;
 }
 
@@ -186,7 +254,10 @@ function renderPagination(total, pages, start, count) {
     ? `Showing <b>${start + 1}–${start + count}</b> of <b>${total}</b> ${label} course books &amp; prescribed reading titles`
     : `No ${label} titles to show`;
   const numbers = Array.from({ length: pages }, (_, i) => i + 1)
-    .map((p) => `<button type="button" class="seller-page" data-page="${p}" ${p === state.page ? 'aria-current="page"' : ""} aria-label="Page ${p}">${p}</button>`)
+    .map(
+      (p) =>
+        `<button type="button" class="seller-page" data-page="${p}" ${p === state.page ? 'aria-current="page"' : ""} aria-label="Page ${p}">${p}</button>`,
+    )
     .join("");
   els.pagination.innerHTML = `<p>${summary}</p>
     <nav class="seller-pager" aria-label="Pagination">
@@ -199,7 +270,9 @@ function renderPagination(total, pages, start, count) {
 function render() {
   const list = visibleBooks();
   const visibleIds = new Set(list.map((b) => b.id));
-  state.selected = new Set([...state.selected].filter((id) => visibleIds.has(id)));
+  state.selected = new Set(
+    [...state.selected].filter((id) => visibleIds.has(id)),
+  );
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   state.page = Math.min(state.page, pages);
   const start = (state.page - 1) * PAGE_SIZE;
@@ -214,44 +287,59 @@ function render() {
 
 /* ---------- CSV export (client-side only) ---------- */
 
-
 function exportInventory() {
   const list = visibleBooks();
-  const rows = state.selected.size ? list.filter((b) => state.selected.has(b.id)) : list;
+  const rows = state.selected.size
+    ? list.filter((b) => state.selected.has(b.id))
+    : list;
   if (!rows.length) return toast("There are no books to export.", "error");
-  downloadCSV("rsu-inventory.csv", [
-    ["Course Code", (b) => b.course],
-    ["Title", (b) => b.title],
-    ["Author", (b) => b.author],
-    ["Edition", (b) => b.edition],
-    ["ISBN / Course Ref", (b) => b.isbn || b.courseRef || ""],
-    ["Department", (b) => b.department],
-    ["Format", (b) => b.format],
-    ["Condition", (b) => b.condition],
-    ["Price (NGN)", (b) => b.price],
-    ["Copies", (b) => b.copies],
-    ["Hub", (b) => b.hub || "Not allocated"],
-    ["Status", (b) => STATUS_META[b.status].label],
-  ], rows);
-  toast(`Exported ${rows.length} ${rows.length === 1 ? "book" : "books"} to CSV (${state.selected.size ? "selected items" : "current view"}).`);
+  downloadCSV(
+    "rsu-inventory.csv",
+    [
+      ["Course Code", (b) => b.course],
+      ["Title", (b) => b.title],
+      ["Author", (b) => b.author],
+      ["Edition", (b) => b.edition],
+      ["ISBN / Course Ref", (b) => b.isbn || b.courseRef || ""],
+      ["Department", (b) => b.department],
+      ["Format", (b) => b.format],
+      ["Condition", (b) => b.condition],
+      ["Price (NGN)", (b) => b.price],
+      ["Copies", (b) => b.copies],
+      ["Hub", (b) => b.hub || "Not allocated"],
+      ["Status", (b) => STATUS_META[b.status].label],
+    ],
+    rows,
+  );
+  toast(
+    `Exported ${rows.length} ${rows.length === 1 ? "book" : "books"} to CSV (${state.selected.size ? "selected items" : "current view"}).`,
+  );
 }
 
 function exportSyllabus() {
   const rows = state.books.filter((b) => b.status === "active");
-  downloadCSV("syllabus-manifest-2024-2025.csv", [
-    ["Course Code", (b) => b.course],
-    ["Title", (b) => b.title],
-    ["Author", (b) => b.author],
-    ["Edition", (b) => b.edition],
-    ["ISBN / Course Ref", (b) => b.isbn || b.courseRef || ""],
-    ["Category", (b) => b.tag],
-  ], rows);
-  toast(`Syllabus manifest downloaded (${rows.length} active titles, sample data).`);
+  downloadCSV(
+    "syllabus-manifest-2024-2025.csv",
+    [
+      ["Course Code", (b) => b.course],
+      ["Title", (b) => b.title],
+      ["Author", (b) => b.author],
+      ["Edition", (b) => b.edition],
+      ["ISBN / Course Ref", (b) => b.isbn || b.courseRef || ""],
+      ["Category", (b) => b.tag],
+    ],
+    rows,
+  );
+  toast(
+    `Syllabus manifest downloaded (${rows.length} active titles, sample data).`,
+  );
 }
 
 /* ---------- Dialogs ---------- */
 const openDialog = (dialog) =>
-  typeof dialog.showModal === "function" ? dialog.showModal() : dialog.setAttribute("open", "");
+  typeof dialog.showModal === "function"
+    ? dialog.showModal()
+    : dialog.setAttribute("open", "");
 
 document.addEventListener("click", (event) => {
   const close = event.target.closest("[data-dialog-close]");
@@ -263,11 +351,13 @@ document.addEventListener("click", (event) => {
   });
 });
 els.addDialog.addEventListener("close", () => {
-  if (location.hash === "#add-book") history.replaceState(null, "", location.pathname + location.search);
+  if (location.hash === "#add-book")
+    history.replaceState(null, "", location.pathname + location.search);
 });
 
 function openAddFromHash() {
-  if (location.hash === "#add-book" && !els.addDialog.open) openDialog(els.addDialog);
+  if (location.hash === "#add-book" && !els.addDialog.open)
+    openDialog(els.addDialog);
 }
 window.addEventListener("hashchange", openAddFromHash);
 
@@ -280,17 +370,40 @@ function validateAddForm(form) {
   };
   const value = (name) => form.elements[name].value.trim();
 
-  fail("title", value("title").length < 3 ? "Enter the book title (at least 3 characters)." : "");
+  fail(
+    "title",
+    value("title").length < 3
+      ? "Enter the book title (at least 3 characters)."
+      : "",
+  );
   const courseMatch = value("course").match(/^([A-Za-z]{3})\s?(\d{3})$/);
   fail("course", courseMatch ? "" : "Use a course code such as ENG 201.");
   fail("author", value("author") ? "" : "Enter the author or committee name.");
   fail("edition", value("edition") ? "" : "Enter the edition.");
   const isbnDigits = value("isbn").replace(/[\s-]/g, "");
-  fail("isbn", !value("isbn") || /^97[89]\d{10}$/.test(isbnDigits) ? "" : "ISBN-13 must be 13 digits starting 978 or 979.");
+  fail(
+    "isbn",
+    !value("isbn") || /^97[89]\d{10}$/.test(isbnDigits)
+      ? ""
+      : "ISBN-13 must be 13 digits starting 978 or 979.",
+  );
   const price = Number(value("price"));
-  fail("price", Number.isInteger(price) && price >= 100 && price <= 1000000 ? "" : "Enter a whole-number price from 100 to 1,000,000.");
+  fail(
+    "price",
+    Number.isInteger(price) && price >= 100 && price <= 1000000
+      ? ""
+      : "Enter a whole-number price from 100 to 1,000,000.",
+  );
   const copies = Number(value("copies"));
-  fail("copies", value("copies") !== "" && Number.isInteger(copies) && copies >= 0 && copies <= 500 ? "" : "Enter whole copies from 0 to 500.");
+  fail(
+    "copies",
+    value("copies") !== "" &&
+      Number.isInteger(copies) &&
+      copies >= 0 &&
+      copies <= 500
+      ? ""
+      : "Enter whole copies from 0 to 500.",
+  );
 
   if (!ok) form.querySelector('[aria-invalid="true"]')?.focus();
   return { ok, courseMatch, price, copies };
@@ -310,7 +423,8 @@ els.addForm.addEventListener("submit", (event) => {
   state.books.unshift({
     id: `bk-${Date.now()}`,
     course: courseCode,
-    department: prefix === "MCE" ? "Mechanical Engineering" : "Faculty of Engineering",
+    department:
+      prefix === "MCE" ? "Mechanical Engineering" : "Faculty of Engineering",
     title: v("title"),
     author: v("author"),
     edition: v("edition"),
@@ -329,18 +443,28 @@ els.addForm.addEventListener("submit", (event) => {
 
   form.reset();
   els.addDialog.close();
-  Object.assign(state, { tab: status, search: "", course: "all", level: "all", stock: "all", page: 1 });
+  Object.assign(state, {
+    tab: status,
+    search: "",
+    course: "all",
+    level: "all",
+    stock: "all",
+    page: 1,
+  });
   els.search.value = "";
   els.level.value = "all";
   els.stock.value = "all";
   populateSelects();
   render();
-  toast(`"${v("title") || "Book"}" saved as ${STATUS_META[status].short} (frontend simulation, kept in memory only).`);
+  toast(
+    `"${v("title") || "Book"}" saved as ${STATUS_META[status].short} (frontend simulation, kept in memory only).`,
+  );
 });
 
 /* ---------- Bulk hub allocation (frontend simulation) ---------- */
 els.bulkOpen.addEventListener("click", () => {
-  $("[data-bulk-summary]").textContent = `${state.selected.size} ${state.selected.size === 1 ? "listing" : "listings"} will be updated.`;
+  $("[data-bulk-summary]").textContent =
+    `${state.selected.size} ${state.selected.size === 1 ? "listing" : "listings"} will be updated.`;
   openDialog(els.bulkDialog);
 });
 
@@ -359,7 +483,10 @@ els.bulkForm.addEventListener("submit", (event) => {
   if (raw !== "") {
     copies = Number(raw);
     if (!Number.isInteger(copies) || copies < 0 || copies > 500) {
-      setFieldError(copiesInput, "Enter a whole number from 0 to 500, or leave blank.");
+      setFieldError(
+        copiesInput,
+        "Enter a whole number from 0 to 500, or leave blank.",
+      );
       valid = false;
     }
   }
@@ -376,7 +503,9 @@ els.bulkForm.addEventListener("submit", (event) => {
   els.bulkDialog.close();
   state.selected.clear();
   render();
-  toast(`Hub allocation updated for ${updated} ${updated === 1 ? "listing" : "listings"} (frontend simulation, nothing saved).`);
+  toast(
+    `Hub allocation updated for ${updated} ${updated === 1 ? "listing" : "listings"} (frontend simulation, nothing saved).`,
+  );
 });
 
 /* ---------- Event wiring ---------- */
@@ -393,7 +522,8 @@ els.tabs.addEventListener("keydown", (event) => {
   if (!["ArrowRight", "ArrowLeft"].includes(event.key)) return;
   const keys = TABS.map(([key]) => key);
   const step = event.key === "ArrowRight" ? 1 : -1;
-  state.tab = keys[(keys.indexOf(state.tab) + step + keys.length) % keys.length];
+  state.tab =
+    keys[(keys.indexOf(state.tab) + step + keys.length) % keys.length];
   state.page = 1;
   state.selected.clear();
   render();
@@ -412,14 +542,20 @@ els.stock.addEventListener("change", onFilter("stock"));
 
 els.selectAll.addEventListener("change", () => {
   const list = visibleBooks();
-  list.forEach((book) => (els.selectAll.checked ? state.selected.add(book.id) : state.selected.delete(book.id)));
+  list.forEach((book) =>
+    els.selectAll.checked
+      ? state.selected.add(book.id)
+      : state.selected.delete(book.id),
+  );
   render();
 });
 
 els.table.addEventListener("change", (event) => {
   const box = event.target.closest("[data-row-check]");
   if (!box) return;
-  box.checked ? state.selected.add(box.value) : state.selected.delete(box.value);
+  box.checked
+    ? state.selected.add(box.value)
+    : state.selected.delete(box.value);
   box.closest("tr").classList.toggle("is-selected", box.checked);
   renderBulkBar(visibleBooks());
 });
@@ -428,11 +564,18 @@ els.pagination.addEventListener("click", (event) => {
   const button = event.target.closest("[data-page]");
   if (!button || button.disabled) return;
   const value = button.dataset.page;
-  state.page = value === "prev" ? state.page - 1 : value === "next" ? state.page + 1 : Number(value);
+  state.page =
+    value === "prev"
+      ? state.page - 1
+      : value === "next"
+        ? state.page + 1
+        : Number(value);
   render();
 });
 
-document.querySelectorAll("[data-add-book]").forEach((b) => b.addEventListener("click", () => openDialog(els.addDialog)));
+document
+  .querySelectorAll("[data-add-book]")
+  .forEach((b) => b.addEventListener("click", () => openDialog(els.addDialog)));
 $("[data-export-csv]").addEventListener("click", exportInventory);
 $("[data-export-syllabus]").addEventListener("click", exportSyllabus);
 

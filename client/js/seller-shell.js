@@ -3,17 +3,50 @@ import { sellerIcon } from "./seller-icons.js";
 import { faculty } from "./seller-data.js";
 
 const NAV = [
-  { key: "dashboard", label: "Dashboard", icon: "grid", note: "The seller dashboard home is handled by another part of the project." },
-  { key: "listings", label: "Listings", icon: "book", path: "seller/listings.html" },
-  { key: "add", label: "Add book", icon: "plus", path: "seller/listings.html#add-book" },
-  { key: "orders", label: "Orders", icon: "receipt", path: "seller/orders.html" },
-  { key: "storefront", label: "Storefront", icon: "store", note: "Storefront management is not part of this task." },
-  { key: "notifications", label: "Notifications", icon: "bell", badge: 3, note: "Notifications are not connected in this preview." },
+  {
+    key: "dashboard",
+    label: "Dashboard",
+    icon: "grid",
+    note: "The seller dashboard home is handled by another part of the project.",
+  },
+  {
+    key: "listings",
+    label: "Listings",
+    icon: "book",
+    path: "seller/listings.html",
+  },
+  {
+    key: "add",
+    label: "Add book",
+    icon: "plus",
+    path: "seller/listings.html#add-book",
+  },
+  {
+    key: "orders",
+    label: "Orders",
+    icon: "receipt",
+    path: "seller/orders.html",
+  },
+  {
+    key: "storefront",
+    label: "Storefront",
+    icon: "store",
+    note: "Storefront management is not part of this task.",
+  },
+  {
+    key: "notifications",
+    label: "Notifications",
+    icon: "bell",
+    badge: 3,
+    note: "Notifications are not connected in this preview.",
+  },
 ];
 
 const navLink = (item, page) => {
   const current = item.key === page ? ' aria-current="page"' : "";
-  const badge = item.badge ? `<span class="seller-nav-badge" aria-label="${item.badge} unread">${item.badge}</span>` : "";
+  const badge = item.badge
+    ? `<span class="seller-nav-badge" aria-label="${item.badge} unread">${item.badge}</span>`
+    : "";
   const target = item.path
     ? `href="${href(item.path)}"`
     : `href="#" data-preview-action="${e(item.note)}"`;
