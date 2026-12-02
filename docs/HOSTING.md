@@ -1,6 +1,6 @@
 # Shared tester hosting
 
-Express serves both `client/` and `/api`. Hosted frontend pages call the same origin. [render.yaml](../render.yaml) defines the Node deployment; it is not evidence that a hosted service already exists.
+The [shared tester site](https://rsu-academic-marketplace.onrender.com) runs on Render. Express serves both `client/` and `/api` on that origin. [render.yaml](../render.yaml) defines the Node service, and the [readiness endpoint](https://rsu-academic-marketplace.onrender.com/api/ready) checks the Supabase database.
 
 ## Configuration
 
@@ -21,11 +21,11 @@ For a fresh database, apply migrations through a trusted owner-capable connectio
 
 ## Supabase email redirects
 
-When the real service URL is known, set Supabase Auth's Site URL and allow its `/login.html` and `/forgot-password.html` redirects. Add local URLs separately if retained. See [Supabase redirect configuration](https://supabase.com/docs/guides/auth/redirect-urls).
+Supabase Auth's Site URL is set to the hosted origin. Its allow-list includes the hosted and local port 3001 versions of `/login.html` and `/forgot-password.html`. Update these settings if the service moves. See [Supabase redirect configuration](https://supabase.com/docs/guides/auth/redirect-urls).
 
 The frontend consumes Supabase session fragments and removes them from the address bar. Custom templates can send `token_hash` with `type=signup` to login, or `type=recovery` to recovery. Match templates to that callback; arbitrary `code` parameters are not implemented. See [Supabase email templates](https://supabase.com/docs/guides/auth/auth-email-templates).
 
-Verify mail with controlled addresses and the final origin. Do not disable email confirmation to hide a delivery problem. Preconfirmed tester accounts can exercise the main app without receiving mail.
+A generated recovery link and its token worked on the hosted site. Inbox delivery still needs a separate test with a controlled email address. Preconfirmed tester accounts can use the app immediately.
 
 ## Optional services
 

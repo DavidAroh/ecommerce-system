@@ -1,10 +1,10 @@
 # Tester guide
 
-Updated 2 December 2026. This release uses Supabase data, not a browser-only mock store. The local app is at `http://localhost:3001`; substitute the deployed HTTPS origin after hosting is connected and deployment is confirmed.
+Updated 2 December 2026. Open the [shared tester site](https://rsu-academic-marketplace.onrender.com). Both the hosted site and `http://localhost:3001` use the configured Supabase database.
 
 ## Accounts and setup
 
-Ask the project owner for the private tester password. Do not put passwords or access tokens in screenshots, issues, Git or chat logs. The owner keeps development credentials outside tracked files.
+Ask the project owner privately for the password for your assigned role. Keep administrator access with the owner or the designated admin tester. Redact credentials and tokens from reports and screenshots.
 
 | Account | Purpose |
 | --- | --- |

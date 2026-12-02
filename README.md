@@ -40,7 +40,7 @@ For split development, `npm run serve:client` serves port 5500. Set `FRONTEND_OR
 
 ## Tester accounts
 
-The development project has explicitly fictional accounts and inventory. Ask the owner for the private tester password; it is not published in source or documentation.
+The tester database has fictional accounts and inventory. Ask the owner privately for the password for your assigned role.
 
 - `admin@rsu.example.test`
 - `seller.one@rsu.example.test`, `seller.two@rsu.example.test`
@@ -70,9 +70,9 @@ Published stock edits require `expected_revision`. Published content changes ret
 
 ## Shared tester URL
 
-[render.yaml](render.yaml) defines one Node web service with a free-plan configuration. Account connection and a successful deployment are required before there is a hosted URL. Follow [hosting setup](docs/HOSTING.md).
+Open the [RSU Academic Book Marketplace](https://rsu-academic-marketplace.onrender.com). The frontend and API run together on a free Render web service defined in [render.yaml](render.yaml). Follow the [tester guide](docs/TESTING.md) and use the account assigned to you.
 
-Runtime secrets are configured separately; `.env` is never uploaded. Render's external URL supplies the frontend origin unless overridden. Add the final login/recovery redirects to Supabase Auth before email testing.
+Render's external URL supplies the frontend origin. See [hosting setup](docs/HOSTING.md) for runtime secrets, database readiness and Supabase Auth redirects.
 
 ## Optional providers
 
