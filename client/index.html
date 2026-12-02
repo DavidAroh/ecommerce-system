@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student book exchange."
+    />
+    <title>Academic Book Hub | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script type="module" src="js/index.js"></script>
+    <link rel="stylesheet" href="css/live.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/placeholder.svg"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <div class="preview-strip">
+      Tester environment · Sample inventory · Pay-on-collection records are for
+      testing. Online payments use test mode only.
+    </div>
+    <main id="main">
+      <section class="home-hero">
+        <div class="hero-inner">
+          <span class="badge badge--teal"
+            ><span data-icon="book" aria-hidden="true"></span> Built for the RSU
+            academic community</span
+          >
+          <h1>Rivers State University Academic Book Hub</h1>
+          <p>
+            Find academic books and learning materials by department, course
+            code, edition, or lecturer. A clearer way to find your next course
+            text.
+          </p>
+          <form class="hero-search" action="browse.html" role="search">
+            <span data-icon="search" aria-hidden="true"></span
+            ><label class="sr-only" for="hero-query"
+              >Search books, course codes, or lecturers</label
+            ><input
+              id="hero-query"
+              type="search"
+              name="search"
+              placeholder="Title, department, course code (e.g. ENG 201), or lecturer…"
+              maxlength="100"
+            /><button class="btn btn--primary">Search Books</button>
+          </form>
+          <div class="hero-hints">
+            <span>Course-specific discovery</span
+            ><span>Clear editions & conditions</span
+            ><span>Prices in ₦ NGN</span>
+          </div>
+        </div>
+      </section>
+      <section class="section container" id="departments">
+        <div class="section-heading">
+          <div>
+            <p class="overline">Curriculum collections</p>
+            <h2>Browse by Academic Department</h2>
+          </div>
+          <a href="browse.html"
+            >Browse all materials
+            <span data-icon="arrow" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="department-grid" data-departments></div>
+      </section>
+      <section class="section how-section" id="how-it-works">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="overline">From discovery to collection</p>
+              <h2>How it Works in 3 Clear Steps</h2>
+              <p>
+                The proposed student journey. Payment and collection
+                arrangements still need to be confirmed.
+              </p>
+            </div>
+          </div>
+          <div class="step-grid">
+            <article class="step-card">
+              <span class="number" aria-hidden="true">01</span
+              ><span class="department-icon"
+                ><span data-icon="search" aria-hidden="true"></span
+              ></span>
+              <h3>Find Your Course Material</h3>
+              <p>
+                Search by department, course code or lecturer. Compare editions
+                and condition notes before choosing a copy.
+              </p>
+              <span class="badge badge--teal">Course & edition details</span>
+            </article>
+            <article class="step-card">
+              <span class="number" aria-hidden="true">02</span
+              ><span class="department-icon"
+                ><span data-icon="receipt" aria-hidden="true"></span
+              ></span>
+              <h3>Review Your Order</h3>
+              <p>
+                Check the seller, number of copies and book total. Explore
+                checkout without making a payment.
+              </p>
+              <span class="badge">Payment integration pending</span>
+            </article>
+            <article class="step-card">
+              <span class="number" aria-hidden="true">03</span
+              ><span class="department-icon"
+                ><span data-icon="pin" aria-hidden="true"></span
+              ></span>
+              <h3>Arrange Collection</h3>
+              <p>
+                The intended flow supports campus collection and book
+                inspection. Locations and schedules are not yet confirmed.
+              </p>
+              <span class="badge badge--neutral">Collection concept</span>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section container">
+        <div class="section-heading">
+          <div>
+            <p class="overline">Explore course reading</p>
+            <h2>Featured Academic Books</h2>
+          </div>
+          <a href="browse.html"
+            >View catalogue <span data-icon="arrow" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="book-grid" data-featured></div>
+        <div class="mt-24">
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>
+              Listings marked <strong>(Sample)</strong> illustrate academic book
+              information. Prices, availability, course associations and seller
+              profiles are fictional preview data.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section container">
+        <div class="section-heading">
+          <div>
+            <p class="overline">Academic details that matter</p>
+            <h2>Know the Copy You’re Choosing</h2>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-item">
+            <span data-icon="receipt" aria-hidden="true"></span>
+            <h3>Clear Prices in Naira</h3>
+            <p>
+              Compare the listed book price before requesting a copy. Any future
+              service fees must be shown separately.
+            </p>
+          </article>
+          <article class="trust-item">
+            <span data-icon="book" aria-hidden="true"></span>
+            <h3>Edition & Format Details</h3>
+            <p>
+              Check the edition, publication notes, format and ISBN against your
+              course reading list.
+            </p>
+          </article>
+          <article class="trust-item">
+            <span data-icon="user" aria-hidden="true"></span>
+            <h3>Seller Information</h3>
+            <p>
+              See who is listing each book. Verification badges will require an
+              approved verification process.
+            </p>
+          </article>
+          <article class="trust-item">
+            <span data-icon="shield" aria-hidden="true"></span>
+            <h3>Condition Before Collection</h3>
+            <p>
+              Review condition notes and inspect the physical copy when an
+              agreed collection service is available.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="section container" id="lecturers">
+        <div class="lecturer-cta">
+          <div>
+            <p class="overline">Lecturer & faculty access</p>
+            <h2>Are you a Lecturer or Department Representative?</h2>
+            <p>
+              Help students discover your prescribed texts, monographs and
+              laboratory guides with clear course references and edition
+              information.
+            </p>
+            <ul>
+              <li>
+                <span data-icon="check" aria-hidden="true"></span> Course-linked
+                book listings
+              </li>
+              <li>
+                <span data-icon="check" aria-hidden="true"></span> Clear
+                inventory information
+              </li>
+              <li>
+                <span data-icon="check" aria-hidden="true"></span> Authorship &
+                edition details
+              </li>
+              <li>
+                <span data-icon="check" aria-hidden="true"></span> Dedicated
+                seller tools planned
+              </li>
+            </ul>
+            <a class="btn" href="register.html?role=seller"
+              >Explore Seller Registration
+              <span data-icon="arrow" aria-hidden="true"></span
+            ></a>
+          </div>
+          <aside class="concept-box">
+            <span class="badge badge--teal">Proposed collection network</span>
+            <h3>Campus Pickup Concepts</h3>
+            <p>
+              The Stitch concept suggests the Central Library Annex, Engineering
+              Quad and Student Union Building.
+            </p>
+            <p class="mt-24">
+              These are illustrative locations. No official desks, opening
+              hours, escrow arrangements or university partnerships are
+              confirmed.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section class="section container" id="faq">
+        <div class="faq-grid">
+          <div>
+            <p class="overline">Frequent questions</p>
+            <h2>Before You Choose a Book</h2>
+            <p>
+              Make sure the title, edition and condition fit your course needs.
+            </p>
+          </div>
+          <div>
+            <details open>
+              <summary>How do I check the textbook edition?</summary>
+              <p>
+                Compare the edition, author and ISBN with the reading list
+                supplied by your lecturer. Course tags are illustrative, not
+                official syllabus endorsements.
+              </p>
+            </details>
+            <details>
+              <summary>Can I place a real order or pay now?</summary>
+              <p>
+                Yes. Sign in, add available books and choose an active seller
+                collection option. Pay-on-collection orders are stored
+                immediately. Online payments appear only when Paystack test mode
+                is configured.
+              </p>
+            </details>
+            <details>
+              <summary>Are campus pickup hubs already operating?</summary>
+              <p>
+                The locations in the reference are concepts. Locations, hours,
+                responsibilities, verification and refund policies require
+                confirmation before launch.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

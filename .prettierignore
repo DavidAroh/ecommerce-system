@@ -1,0 +1,14 @@
+node_modules/
+**/node_modules/
+.git/
+coverage/
+**/coverage/
+.taste-skill/
+anti-slop/
+antislop/
+docs/reference/
+client/assets/
+**/package-lock.json
+
+# Migration contents are immutable: applied checksums are stored in the database.
+server/db/migrations/

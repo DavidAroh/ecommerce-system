@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+.playwright-cli/
+*.log
+.DS_Store
+.taste-skill/
+/anti-slop/
+/antislop/
+docs/verification/*.png

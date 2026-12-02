@@ -1,0 +1,30 @@
+{
+  "name": "artisan-boutique-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.21.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.js",
+    "dev": "node --env-file-if-exists=.env --watch index.js",
+    "test": "vitest run",
+    "jobs": "node --env-file-if-exists=.env jobs.js",
+    "db:migrate": "node --env-file-if-exists=.env db/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env db/seed/index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.0.0",
+    "pg": "^8.16.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "supertest": "^7.0.0",
+    "vitest": "^4.0.0"
+  }
+}

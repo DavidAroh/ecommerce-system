@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: rsu-academic-marketplace
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix server ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_VERSION
+        value: "22.21.0"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_SSL_CA_PATH
+        value: certs/supabase-ca.crt
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: PAYSTACK_ENABLED
+        value: "false"
+      - key: PAY_ON_COLLECTION_ENABLED
+        value: "true"
+      - key: EMAIL_ENABLED
+        value: "false"
+      - key: JOBS_ENABLED
+        value: "true"
+      - key: SEED_ENABLED
+        value: "false"

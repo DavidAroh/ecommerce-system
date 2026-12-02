@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student book exchange."
+    />
+    <title>Marketplace Reports | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="../assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <script type="module" src="../js/admin-reports.js"></script>
+    <link rel="stylesheet" href="../css/live.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/images/placeholder.svg"
+    />
+  </head>
+  <body class="admin-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div>
+          <strong>RSU Academic Book Marketplace</strong
+          ><span>Administrator · Design preview</span>
+        </div>
+        <a class="btn btn--secondary btn--small" href="../index.html"
+          >View marketplace</a
+        >
+      </header>
+      <main id="main" class="admin-main" data-admin-page="reports">
+        <div class="page-heading">
+          <div>
+            <p class="overline">Reporting workspace</p>
+            <h1>Marketplace Reports</h1>
+            <p>
+              Understand the sample catalogue structure. No live sales analytics
+              are connected.
+            </p>
+          </div>
+        </div>
+        <div class="mb-24">
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>
+              Public layout preview · All books, metrics, profiles and order
+              records are fictional samples. No administrative access or backend
+              mutation is available.
+            </p>
+          </div>
+        </div>
+        <div class="stats-grid" data-admin-stats></div>
+        <div class="admin-content-grid">
+          <section class="panel">
+            <div class="panel-title">
+              <span data-icon="chart" aria-hidden="true"></span>
+              <h2>Sample Books by Department</h2>
+            </div>
+            <div class="stack" data-admin-report></div>
+          </section>
+          <section class="panel">
+            <h2>Reporting Integration</h2>
+            <p class="muted mt-24">
+              Real order counts, payments, fulfilment outcomes and seller
+              activity require authenticated reporting endpoints. No revenue or
+              transaction figures are invented here.
+            </p>
+            <button
+              class="btn btn--secondary mt-24"
+              data-preview-action="Live report exports require the reporting API."
+            >
+              Export Report · Preview
+            </button>
+          </section>
+        </div>
+      </main>
+      <footer class="admin-footer">
+        A student project serving the RSU community. Not an official university
+        service.
+      </footer>
+    </div>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

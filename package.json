@@ -1,0 +1,23 @@
+{
+  "name": "artisan-boutique",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.21.0"
+  },
+  "scripts": {
+    "start": "npm --prefix server start",
+    "dev": "npm --prefix server run dev",
+    "serve:client": "node scripts/serve-client.js",
+    "test": "npm --prefix server test",
+    "jobs": "npm --prefix server run jobs",
+    "check": "node scripts/check.js",
+    "format": "prettier --write \"**/*.{js,css,html,json}\"",
+    "format:check": "prettier --check \"**/*.{js,css,html,json}\"",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:seed": "npm --prefix server run db:seed"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student book exchange."
+    />
+    <title>Student Book Orders | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="../assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <script type="module" src="../js/admin-orders.js"></script>
+    <link rel="stylesheet" href="../css/live.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/images/placeholder.svg"
+    />
+  </head>
+  <body class="admin-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div>
+          <strong>RSU Academic Book Marketplace</strong
+          ><span>Administrator · Design preview</span>
+        </div>
+        <a class="btn btn--secondary btn--small" href="../index.html"
+          >View marketplace</a
+        >
+      </header>
+      <main id="main" class="admin-main" data-admin-page="orders">
+        <div class="page-heading">
+          <div>
+            <p class="overline">Order oversight</p>
+            <h1>Student Book Orders</h1>
+            <p>
+              Review payment and fulfilment states separately for each sample
+              order.
+            </p>
+          </div>
+        </div>
+        <div class="mb-24">
+          <div class="notice">
+            <span data-icon="info" aria-hidden="true"></span>
+            <p>
+              Public layout preview · All books, metrics, profiles and order
+              records are fictional samples. No administrative access or backend
+              mutation is available.
+            </p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="row wrap">
+            <span class="badge">Order review</span
+            ><span class="badge badge--warning">Payment not started</span
+            ><span class="badge badge--neutral">Collection not scheduled</span>
+          </div>
+        </div>
+        <div data-admin-table></div>
+      </main>
+      <footer class="admin-footer">
+        A student project serving the RSU community. Not an official university
+        service.
+      </footer>
+    </div>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

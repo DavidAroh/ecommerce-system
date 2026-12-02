@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="RSU Academic Book Marketplace — academic books, course materials and student book exchange."
+    />
+    <title>Checkout | RSU Academic Book Marketplace</title>
+    <link
+      rel="preload"
+      href="assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script type="module" src="js/checkout.js"></script>
+    <link rel="stylesheet" href="css/live.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/images/placeholder.svg"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header></header>
+    <div class="preview-strip">
+      Tester environment · Sample inventory · Pay-on-collection records are for
+      testing. Online payments use test mode only.
+    </div>
+    <main id="main" class="container page-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span
+        ><span><a href="cart.html">Academic Cart</a> / Checkout</span>
+      </nav>
+      <div class="page-heading">
+        <div>
+          <p class="overline">Review before ordering</p>
+          <h1>Checkout</h1>
+          <p>
+            Confirm your contact details, preferred collection option and
+            selected course books.
+          </p>
+        </div>
+      </div>
+      <div class="stepper">
+        <span><i>1</i> Academic Cart</span><span aria-hidden="true">→</span
+        ><span class="active"><i>2</i> Checkout</span
+        ><span aria-hidden="true">→</span><span><i>3</i> Order Summary</span>
+      </div>
+      <div data-checkout-empty hidden></div>
+      <form inert data-checkout-form>
+        <div class="two-column">
+          <div class="stack">
+            <section class="panel">
+              <div class="panel-title">
+                <span data-icon="user" aria-hidden="true"></span>
+                <h2>1. Student Contact Details</h2>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="full-name">Full name</label
+                  ><input
+                    id="full-name"
+                    name="fullName"
+                    autocomplete="name"
+                    placeholder="Your full name"
+                    required
+                    maxlength="150"
+                  />
+                </div>
+                <div class="field">
+                  <label for="email">Email address</label
+                  ><input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    required
+                    maxlength="254"
+                  />
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number</label
+                  ><input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="0800 000 0000"
+                    minlength="7"
+                    maxlength="30"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="student-department"
+                    >Department <span class="muted">(optional)</span></label
+                  ><input
+                    id="student-department"
+                    name="department"
+                    placeholder="e.g. Mechanical Engineering"
+                    maxlength="100"
+                  />
+                </div>
+              </div>
+              <p class="field-hint mt-24">
+                Use fictional details for this preview. This form does not
+                transmit or save your contact information.
+              </p>
+            </section>
+            <section class="panel">
+              <div class="panel-title">
+                <span data-icon="pin" aria-hidden="true"></span>
+                <h2>2. Preferred Collection</h2>
+              </div>
+              <div class="stack-sm">
+                <label class="choice"
+                  ><input
+                    type="radio"
+                    name="collection"
+                    value="campus"
+                    checked
+                  /><span
+                    ><strong
+                      >Designated Campus Collection
+                      <span class="badge">Concept</span></strong
+                    >
+                    <p>
+                      Location, operating hours and collection responsibility
+                      are pending confirmation.
+                    </p></span
+                  ></label
+                ><label class="choice"
+                  ><input type="radio" name="collection" value="seller" /><span
+                    ><strong
+                      >Arrange Directly with Seller
+                      <span class="badge">Concept</span></strong
+                    >
+                    <p>
+                      Seller coordination and availability will be connected in
+                      a later phase.
+                    </p></span
+                  ></label
+                >
+              </div>
+              <p class="field-hint mt-24">
+                A street address is not required for the campus collection
+                concept.
+              </p>
+            </section>
+            <section class="panel">
+              <div class="panel-title">
+                <span data-icon="lock" aria-hidden="true"></span>
+                <h2>3. Payment Method</h2>
+              </div>
+              <div class="notice notice--warning">
+                <span data-icon="info" aria-hidden="true"></span>
+                <p>
+                  <strong>Payment is not connected.</strong> No bank account or
+                  transfer instruction is provided. Gateway, settlement and any
+                  protection policies must be confirmed before launch.
+                </p>
+              </div>
+              <div class="choice mt-24">
+                <span class="department-icon"
+                  ><span data-icon="receipt" aria-hidden="true"></span
+                ></span>
+                <div>
+                  <strong>Explore the Order Summary</strong>
+                  <p class="muted">
+                    The next step generates a temporary sample reference. No
+                    money is collected and no real order is placed.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+          <aside class="panel sticky-summary">
+            <h2 class="mb-24" style="font-size: 18px">Your Course Books</h2>
+            <div data-checkout-manifest></div>
+            <div data-checkout-summary></div>
+            <label class="check mt-24"
+              ><input
+                type="checkbox"
+                required
+                name="previewAcknowledged"
+              /><span
+                >I understand this is a design preview and no real order or
+                payment will be created.</span
+              ></label
+            ><button class="btn btn--primary full mt-24" type="submit">
+              Preview Order Summary
+              <span data-icon="arrow" aria-hidden="true"></span></button
+            ><a
+              class="text-link mt-24"
+              style="display: block; text-align: center; font-size: 11px"
+              href="cart.html"
+              >Return to cart</a
+            >
+          </aside>
+        </div>
+      </form>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><div class="notice">
+        Enable JavaScript to use the catalogue, sample cart and shared
+        navigation.
+      </div></noscript
+    >
+  </body>
+</html>

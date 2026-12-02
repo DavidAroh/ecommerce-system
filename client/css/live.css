@@ -1,0 +1,103 @@
+[hidden] {
+  display: none !important;
+}
+.panel form,
+.seller-dialog__body {
+  display: grid;
+  gap: 16px;
+}
+.panel {
+  margin-block: 16px;
+  padding: 24px;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+}
+.field input,
+.field select,
+.field textarea {
+  padding: 10px;
+  border: 1px solid #b7c9d9;
+  border-radius: 6px;
+  min-height: 44px;
+  background: white;
+  color: #17365d;
+}
+select[multiple] {
+  min-height: 130px;
+}
+.panel article {
+  padding: 16px 0;
+  border-bottom: 1px solid #dce4ed;
+}
+.panel h2,
+.panel h3 {
+  margin-block: 12px;
+}
+.panel .btn,
+.panel button,
+.table-wrap button {
+  margin: 4px;
+}
+.admin-sidebar nav {
+  display: grid;
+  gap: 12px;
+}
+.seller-dialog__body {
+  max-height: 85vh;
+  overflow: auto;
+  max-width: 600px;
+  padding: 24px;
+}
+[data-design-notice] {
+  font-family: Inter, sans-serif;
+}
+.table-wrap {
+  overflow: auto;
+}
+main {
+  min-width: 0;
+}
+[data-order-detail] {
+  margin-block: 20px;
+}
+@media (max-width: 600px) {
+  .panel {
+    padding: 16px;
+  }
+  .two-column {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-shell {
+    display: block;
+  }
+  .admin-sidebar {
+    position: static;
+    width: auto;
+  }
+  .admin-workspace {
+    margin-left: 0;
+  }
+  .admin-main {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-sidebar {
+    height: auto;
+    min-height: 0;
+  }
+  aside nav {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+  }
+}
