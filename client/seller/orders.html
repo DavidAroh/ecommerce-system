@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Seller order management and escrow handover tracking for the RSU Academic Book Marketplace (design preview)." />
+    <title>Course Book Orders | RSU Academic Book Marketplace</title>
+    <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/seller.css" />
+    <link rel="stylesheet" href="../css/seller-orders.css" />
+    <script type="module" src="../js/seller-orders.js"></script>
+  </head>
+  <body class="admin-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="admin-sidebar" data-seller-sidebar></aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar" data-seller-topbar></header>
+
+      <main id="main" class="admin-main seller-main" data-seller-page="orders">
+        <div class="seller-heading">
+          <div class="page-heading">
+            <div>
+              <p class="overline">Lecturer Portal › Orders &amp; Fulfilment</p>
+              <h1>Course Book Orders</h1>
+              <p>Manage student orders, verify hub drop-offs, and track token-based escrow disbursements across Rivers State University campus pickup desks.</p>
+            </div>
+          </div>
+          <div class="seller-actions">
+            <button type="button" class="btn btn--primary" data-open-verify><span data-seller-icon="key"></span>Verify Student Handover Token</button>
+            <button type="button" class="btn btn--secondary" data-print-manifest><span data-seller-icon="download"></span>Fulfilment Manifest (PDF)</button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <span data-icon="info" aria-hidden="true"></span>
+          <p>Frontend preview · All orders, students and amounts are fictional. Escrow, SMS and verification are simulated, and changes are remembered only for this browser tab.
+            <button type="button" class="text-button" data-reset-demo>Reset demo</button></p>
+        </div>
+
+        <section class="seller-stats" aria-label="Order summary" data-orders-stats></section>
+
+        <section class="orders-protocol" aria-labelledby="protocol-title">
+          <span class="orders-protocol__icon" data-seller-icon="key" aria-hidden="true"></span>
+          <div>
+            <h2 id="protocol-title">Physical Collection &amp; Escrow Security Protocol <span class="badge badge--teal">Escrow Protected</span></h2>
+            <p>Students must present their 6-digit confidential SMS token at Central Library Desk B or your office before release. Once verified, escrow funds disburse immediately to your faculty wallet (simulated in this preview).</p>
+          </div>
+          <button type="button" class="btn btn--secondary" data-open-verify>Enter Code Direct</button>
+        </section>
+
+        <section class="seller-card" aria-label="Orders">
+          <div class="seller-tabbar">
+            <div role="tablist" aria-label="Order status" class="seller-tabs" data-orders-tabs></div>
+          </div>
+
+          <div class="orders-filters">
+            <label class="seller-search">
+              <span class="sr-only">Search by order reference, course code or book title</span>
+              <span data-icon="search" aria-hidden="true"></span>
+              <input type="search" data-filter-search maxlength="100" placeholder="Search by Order Ref (e.g. RSU-ORD-ENG-0419), course code (ENG 201), or book title…" autocomplete="off" />
+            </label>
+            <div class="orders-filterbar">
+              <select class="seller-input" data-filter-course aria-label="Filter by course"></select>
+              <select class="seller-input" data-filter-hub aria-label="Filter by hub"></select>
+              <select class="seller-input" data-filter-session aria-label="Filter by semester"></select>
+              <button type="button" class="btn btn--secondary" data-filter-reset><span data-icon="filter"></span>Reset</button>
+            </div>
+          </div>
+
+          <div class="seller-bulkbar">
+            <label class="seller-check">
+              <input type="checkbox" class="seller-checkbox" data-select-all />
+              <span data-select-all-label>Select All Visible</span>
+            </label>
+            <span class="seller-selected" data-selected-label aria-live="polite"></span>
+            <div class="seller-bulk-actions">
+              <button type="button" class="btn btn--secondary btn--small" data-print-picklist disabled><span data-seller-icon="print"></span>Print Pick-Lists</button>
+              <button type="button" class="btn btn--secondary btn--small" data-export-ledger><span data-seller-icon="download"></span>Export Ledger (CSV)</button>
+            </div>
+          </div>
+
+          <div data-orders-table></div>
+          <div class="seller-pagination" data-pagination></div>
+        </section>
+
+        <section class="orders-picklist" data-picklist aria-hidden="true"></section>
+      </main>
+
+      <footer class="seller-footer">
+        <p>A student project serving the RSU community. Not an official university service.</p>
+        <p>© 2024 RSU Academic Book Marketplace · Port Harcourt, Nigeria</p>
+      </footer>
+    </div>
+
+    <!-- Quick token verification (simulated) -->
+    <dialog class="seller-dialog seller-dialog--narrow" data-dialog="verify" aria-labelledby="verify-heading">
+      <form class="seller-dialog__body" data-verify-form novalidate>
+        <div class="dialog-heading">
+          <h2 id="verify-heading">Verify Student Handover Token</h2>
+          <button type="button" class="icon-button" data-dialog-close aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+        <p class="seller-hint">Frontend simulation: no funds move and no SMS is sent. The demo token is 882104.</p>
+        <div class="field"><label for="verify-order">Order ready for collection</label><select class="seller-input" id="verify-order" name="order"></select></div>
+        <div class="field"><label for="verify-token">6-digit student token</label><input class="seller-input" id="verify-token" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="E.G. 882104" /></div>
+        <div class="seller-dialog__actions">
+          <button type="button" class="btn btn--secondary" data-dialog-close>Cancel</button>
+          <button type="submit" class="btn btn--primary">Verify &amp; Release Escrow Funds</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Decline order (simulated) -->
+    <dialog class="seller-dialog seller-dialog--narrow" data-dialog="decline" aria-labelledby="decline-heading">
+      <form class="seller-dialog__body" data-decline-form method="dialog">
+        <div class="dialog-heading">
+          <h2 id="decline-heading">Decline this order?</h2>
+          <button type="button" class="icon-button" data-dialog-close aria-label="Close"><span data-icon="close"></span></button>
+        </div>
+        <p data-decline-summary></p>
+        <p class="seller-hint">Frontend simulation: the order is removed from this list for this browser tab. Use "Reset demo" to restore it. No refund is processed.</p>
+        <div class="seller-dialog__actions">
+          <button type="button" class="btn btn--secondary" data-dialog-close>Keep order</button>
+          <button type="submit" class="btn btn--primary">Decline order</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
