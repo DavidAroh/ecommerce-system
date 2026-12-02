@@ -2,9 +2,8 @@ import { escapeHTML as e, money, toast, setFieldError, renderState, href } from 
 import { initSellerShell } from "./seller-shell.js";
 import { sellerIcon as icon } from "./seller-icons.js";
 import { faculty } from "./seller-data.js";
-import { getOrder, DEMO_TOKEN, MAX_TOKEN_ATTEMPTS } from "./seller-order-data.js";
-import { custodyFor, formatToken, nowTime } from "./seller-orders-data.js";
-import { saveProgress, clearProgress } from "./seller-order-store.js";
+import { getOrder, custodyFor, formatToken, nowTime } from "./seller-orders-data.js";
+import { DEMO_TOKEN, MAX_TOKEN_ATTEMPTS, saveProgress, clearProgress } from "./seller-order-store.js";
 
 initSellerShell();
 

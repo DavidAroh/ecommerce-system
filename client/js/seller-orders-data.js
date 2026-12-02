@@ -1,5 +1,6 @@
 // Fictional UI fixtures only. Replace with seller order API responses when a backend exists.
 // step = completed fulfilment stages: 0 placed, 1 accepted, 2 at hub, 3 ready, 4 handed over.
+import { faculty } from "./seller-data.js";
 import { loadProgress } from "./seller-order-store.js";
 
 export const HUBS = ["Central Library Desk B", "Faculty Quad Hub Desk 1", "SUB Custody Desk"];
@@ -124,3 +125,52 @@ export const custodyFor = (id, hub) => ({
   locker: `Locker #${String((Number(id.slice(-4)) % 20) + 1).padStart(2, "0")}`,
   attendant: ATTENDANTS[hub] ?? "Hub clerk",
 });
+
+/* ---------- Order manifest view model (shared by the list and detail pages) ---------- */
+const WALLET_ID = "FW-ENG-BRIGGS-02";
+
+export function getOrder(id) {
+  const order = findOrder(id);
+  if (!order) return null;
+  const book = BOOKS[order.book];
+  return {
+    id: order.id,
+    session: "2024/2025 (Harmattan)",
+    placed: `${order.dateLabel}, ${order.time} WAT`,
+    settlementTarget: faculty.name,
+    walletId: WALLET_ID,
+    amount: order.amount,
+    step: order.step,
+    payment: order.payment,
+    token: order.token,
+    times: { ...order.times },
+    buyer: {
+      matric: order.buyer.matric,
+      name: order.buyer.name,
+      department: order.buyer.dept,
+      level: `${order.buyer.level} Level`,
+      channel: "Campus Internal Relay / SMS Alert",
+    },
+    book: {
+      course: book.course,
+      department: book.department,
+      level: book.level,
+      title: book.title,
+      condition: book.condition,
+      format: book.format,
+      isbn: book.isbn,
+      annotations: book.annotations,
+      quantity: order.qty,
+      price: book.price,
+      cover: book.cover,
+      badge: book.badge,
+    },
+    custody: {
+      location: order.hub,
+      locker: order.locker || "Unassigned locker",
+      attendant: order.attendant || "Pending assignment",
+      attendantRole: "Faculty Student Liaison",
+      assigned: Boolean(order.locker),
+    },
+  };
+}

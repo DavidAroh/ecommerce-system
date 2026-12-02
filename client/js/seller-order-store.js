@@ -1,53 +1,47 @@
-// Fictional UI fixtures only. Order details are built from the shared mock orders list.
-import { faculty } from "./seller-data.js";
-import { BOOKS, findOrder } from "./seller-orders-data.js";
-
+// Simulated fulfilment progress, remembered for this browser tab only.
+// Order fixtures live in seller-orders-data.js; this module only stores deltas.
 export const DEMO_TOKEN = "882104";
 export const MAX_TOKEN_ATTEMPTS = 5;
-const WALLET_ID = "FW-ENG-BRIGGS-02";
 
-export function getOrder(id) {
-  const order = findOrder(id);
-  if (!order) return null;
-  const book = BOOKS[order.book];
-  return {
-    id: order.id,
-    session: "2024/2025 (Harmattan)",
-    placed: `${order.dateLabel}, ${order.time} WAT`,
-    settlementTarget: faculty.name,
-    walletId: WALLET_ID,
-    amount: order.amount,
-    step: order.step,
-    payment: order.payment,
-    token: order.token,
-    times: { ...order.times },
-    buyer: {
-      matric: order.buyer.matric,
-      name: order.buyer.name,
-      department: order.buyer.dept,
-      level: `${order.buyer.level} Level`,
-      channel: "Campus Internal Relay / SMS Alert",
-    },
-    book: {
-      course: book.course,
-      department: book.department,
-      level: book.level,
-      title: book.title,
-      condition: book.condition,
-      format: book.format,
-      isbn: book.isbn,
-      annotations: book.annotations,
-      quantity: order.qty,
-      price: book.price,
-      cover: book.cover,
-      badge: book.badge,
-    },
-    custody: {
-      location: order.hub,
-      locker: order.locker || "Unassigned locker",
-      attendant: order.attendant || "Pending assignment",
-      attendantRole: "Faculty Student Liaison",
-      assigned: Boolean(order.locker),
-    },
-  };
+const STORAGE_KEY = "rsu.seller.order-progress.v1";
+
+function readAll() {
+  try {
+    return JSON.parse(sessionStorage.getItem(STORAGE_KEY)) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function writeAll(all) {
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // Storage can be unavailable (private mode, quota); the preview then forgets changes.
+  }
+}
+
+export function loadProgress(id) {
+  return readAll()[id] ?? null;
+}
+
+export function saveProgress(id, patch) {
+  const all = readAll();
+  all[id] = { ...(all[id] || {}), ...patch };
+  writeAll(all);
+  return all[id];
+}
+
+export function clearProgress(id) {
+  const all = readAll();
+  delete all[id];
+  writeAll(all);
+}
+
+export function clearAllProgress() {
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Nothing persisted to clear.
+  }
 }
