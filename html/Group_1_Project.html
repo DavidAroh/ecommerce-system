@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSU Academic Book Marketplace</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div>
+            <h2>RSU Academic Book Masterpiece</h2>
+            <p>Peer Exchange | Campus Edition</p>
+        </div>
+
+        <div>
+            <input
+              type="search"
+              id="book-search"
+              placeholder="Search books by title, department or course code"
+            >
+            <button type="button" id="search-button">Search</button>
+        </div>
+
+        <nav>
+            <a href="#">Browser</a>
+            <a href="#">Department</a>
+            <a href="#">Lecturers</a>
+            <a href="#">Sell Materials</a>
+        </nav>
+        
+        <div class="user-actions">
+            <button type="button">Notifications</button>
+            <button type="button">Profile</button>
+        </div>
+    </header>
+    <section class="policy-banner">
+        <div class="policy-icon">
+            <span>🛡️</span>
+        </div>
+
+        <div class="policy-content">
+            <h3>Zero Middlemen Cash Protocol</h3>
+            <p>In strict accourdance with RSU Student Trade
+                and Anti-Exploitation Policy, the course representative
+                DOES NOT collect physical cash or bank transfers into
+                personal accounts.
+            </p>
+            <p>Each student pays indiidually to escrow.
+                Books are deliered in bulk to official campus
+                desks for indiidual 6-digit SNS token pickup.
+            </p>
+        </div>
+    </section>
+    <main>
+        <section class="book-details">
+            <div class="book-image">
+                <img src="../image/fluid-mechanics2.jpg.jpeg"
+                      alt="Applied Fluid Mechanics textbook"
+                       width="200"
+                    >
+                    <p>ISBN: 978-978-59120-4-1</p>
+            </div>
+
+            <div class="book-information">
+               <p>BRAND NEW</p>
+               <p>PRESCRIBED CORE MATERIAL</p>
+               <h1>ENG 305: Applied Fluid Mechanics and computational Hydraulics
+                300L Class group batch
+               </h1>
+               <p>Prescribed Book: Applied Fluid Mechanics and Hydraulics (6th Metric
+                SI Edition)
+               </p>
+               <p>Author: Prof. K. A. Sample, Phd</p>
+               <p>Prescribed by: Dr. Tamuno Briggs</p>
+
+               <div class="book-prices">
+                
+                <div>
+                    <h4>Indiidual Campus Retail</h4>
+                    <p>₦8,500</p>
+                </div>
+                <div>
+                    <h4>Bulk Batch Tier</h4>
+                    <p>₦6,800</p>
+               </div>
+            </div>
+        </section>
+        <aside class="checkout-panel">
+            <h2>CLASS BATCH CHECKOUT</h2>
+            <p>5 Spots Left</p>
+            <div class="checkout-prices">
+              <h3>Target Batch Price: ₦6,800</h3>
+              <p>Standard Retail Price:
+                <del>₦8,500</del>
+              </p> 
+              <p>Your Estimated Savings: ₦1,700 (20%)</p>
+            </div>
+            
+            <form>
+                <div class="pickup-selection">
+                  <label for="pickup-hub">Select campus Pick-up Hub</label>
+                  <select id="pickup-hub" name="pickup-hub"required>
+
+                    <option value="">Choose your pickup location
+                    </option>
+
+                    <option value="engineering">Faculty of Engineering Quad Hub                     
+                    </option>
+
+                    <option value="library">Central Library Desk
+                    </option>
+
+                    <option value="student-union">Student Union Building
+                    </option>
+
+                  </select>
+                </div>
+
+                <div class="agreement">
+                    <input
+                        type="checkbox"
+                        id="escrow-agreement"
+                        name="escrow-agreement"
+                        required
+                    >
+                    <label for="escrow-agreement">I agree to the Direct Escrow terms.
+                        I understand that funds are held securely until i verify my physical
+                        book at the campus hub.
+                    </label>
+                </div>
+                <button type="submit">Join group order (commit ₦6,800)
+                </button>
+                <p>
+                    <a href="#" id="cancel-order">Leave Batch / Cancel Reservation</a>
+                </p>
+            </form>
+        </aside>
+        <section class="fulfilment-goal">
+            <h2>Batch Fulfilment Goal</h2>
+            <p>45 / 50 Verified Student Commitments
+                (90% reached!)
+            </p>
+            <progress value="45" max="50"></progress>
+
+        <div class="batch-milestones">
+
+            <div>
+                <h4>25 copies</h4>
+                <p>₦7,500 locked</p>
+            </div>
+
+            <div>
+                <h4>50 Copies (Target)</h4>
+                <p>₦6,800 current</p>
+            </div>
+
+            <div>
+                <h4>75 Copies</h4>
+                <p>₦6,200</p>
+            </div>
+        </div>
+        <p>If the 50-copy target is not reached, students
+            can accept the 25 copy tier or claim an instant
+            escrow refund
+        </p>    
+        </section>
+        <section class="bulk-drop-hub">
+            <h3>Bulk Drop Hub</h3>
+            <p>Faculty of Engineering Quad</p>
+            <div class="hub-map">
+                <p>Campus Pickup Location</p>
+                <p>Quad Desk 1 & Central Library</p>
+                <p>Token Pickup Hours: 9:00 AM - 3;30 PM WAT</p>
+            </div>
+        </section>
+
+        <section class="participants-ledger">
+            <h2>Batch participants ledger</h2>
+            <p>showing 45 active class participants across 300L Mechanical and marine Engineering</p>
+            <p>Priacy Masked</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student / Matric</th>
+                        <th>Sub-Department</th>
+                        <th>Escrow Status</th>
+                        <th>Designated Hub</th>
+                        <th>Committed (₦)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tarire A.<br>
+                        DE.2021/4982</td>
+                        <td>Mechanical (Thermofluid)</td>
+                        <td>Escrow Confirmed</td>
+                        <td>Central Library Desk B</td>
+                        <td>₦6,800</td>
+                    </tr>
+                    <tr>
+                        <td>Godspower N.<br>
+                        DE.2021/1109</td>
+                        <td>Mechanical (Production)</td>
+                        <td>Escrow Confirmed</td>
+                        <td>Faculty Quad Hub Desk</td>
+                        <td>₦6,800</td>
+                    </tr>
+                    <tr>
+                        <td>Victor I.<br>
+                        DE.2021/3044</td>
+                        <td>Matritine Engineering</td>
+                        <td>Awaiting Transfer (1h left)</td>
+                        <td>Central Library Desk B</td>
+                        <td>₦6,800</td>
+                    </tr>
+                    <tr>
+                        <td>Blessing O.<br>
+                        DE.2021/6211</td>
+                        <td>Mechanical(Thermofluid)</td>
+                        <td>Escrow Confirmed</td>
+                        <td>Faculty Quad Hub Desk 1</td>
+                        <td>₦6,800</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>+41 other verified accounts in this batch</p>
+            <a href="#">View Filtered Roster (Reps Only)</a>
+        </section>
+        <section class="fulfilment-plan">
+            <h2>Fulfilment & Safe Handover Plan</h2>
+            <article>
+                <h3>01</h3>
+                <h4>Batch Close & Print</h4>
+                <p>Closes Friday, 4:00 PM WAT Authorized academic
+                    print press dispatches exact tally directly to campus 
+                </p>
+                <p>Target Date: Next Monday</p>
+            </article>
+            <article>
+                <h3>02</h3>
+                <h4>Bulk Campus Delivery</h4>
+                <p>Delivered under seal to Central Library Annex Desk B and
+                    Faculty of Engineering Quad Hub Desk 1.
+                </p>
+                <p>Escrow Custody Verified</p>
+            </article>
+            <article>
+                <h3>03</h3>
+                <h4>Token Release</h4>
+                <p>Each student shows their unique 6-digit SMS release code upon
+                    inspection. Escroe settles to printer immediately.
+                </p>
+                <p>Instant Verification</p>
+            </article>
+        </section>
+        <section class="faq">
+            <h2>Frequently Asked Questions</h2>
+        </section>
+    </main>
+    <script src="../js/script.js"></script>
+</body>
+</html>

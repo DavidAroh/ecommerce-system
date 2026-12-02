@@ -1,0 +1,784 @@
+/* =====================================
+   1. GENERAL PAGE SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f7fa;
+    color: #26364b;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+a {
+    color: #41678f;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.3;
+    color: #243c5a;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+
+/* =====================================
+   2. WEBSITE HEADER
+===================================== */
+
+header {
+    background-color: #ffffff;
+    padding: 20px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #dce4ec;
+}
+
+.logo h2 {
+    font-size: 19px;
+    color: #263e5d;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #66819b;
+    margin-bottom: 0;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+    max-width: 390px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    outline: none;
+}
+
+.search button {
+    padding: 12px 16px;
+    background-color: #294b70;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+header nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    font-weight: bold;
+    color: #35475d;
+}
+
+.user-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.user-actions button {
+    padding: 10px;
+    background-color: #eef3f8;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   3. POLICY BANNER
+===================================== */
+
+.policy-banner {
+    background-color: #eaf4fa;
+    border-left: 5px solid #527b9d;
+    margin: 22px 4%;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.policy-icon {
+    background-color: #d6e9f4;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 22px;
+}
+
+.policy-content h3 {
+    margin-bottom: 8px;
+}
+
+.policy-content p {
+    color: #536b82;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   4. BREADCRUMB NAVIGATION
+===================================== */
+
+body > nav {
+    padding: 12px 4%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e3e9ef;
+    font-size: 12px;
+    color: #62768a;
+}
+
+body > nav a {
+    margin-right: 5px;
+}
+
+
+/* =====================================
+   5. MAIN PAGE LAYOUT
+===================================== */
+
+main {
+    max-width: 1450px;
+    margin: 25px auto;
+    padding: 0 4%;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 22px;
+}
+
+
+/* =====================================
+   6. BOOK DETAILS
+===================================== */
+
+.book-details {
+    grid-column: span 8;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    border: 1px solid #e3eaf0;
+}
+
+.book-image {
+    width: 190px;
+    flex-shrink: 0;
+}
+
+.book-image img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 5px;
+    border: 1px solid #e2e2e2;
+}
+
+.book-image p {
+    font-size: 11px;
+    color: #60758a;
+    margin-top: 8px;
+}
+
+.book-information {
+    flex: 1;
+}
+
+.book-information > p:first-child {
+    display: inline-block;
+    background-color: #e6edf7;
+    color: #34577c;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.book-information h1 {
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.book-information p {
+    color: #60748a;
+}
+
+.book-prices {
+    display: flex;
+    gap: 35px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.book-prices h4 {
+    font-size: 12px;
+    color: #728399;
+}
+
+.book-prices p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #294b70;
+}
+
+
+/* =====================================
+   7. CHECKOUT PANEL
+===================================== */
+
+.checkout-panel {
+    grid-column: span 4;
+    background-color: #ffffff;
+    border: 1px solid #e2e9f0;
+    border-radius: 10px;
+    padding: 23px;
+    height: fit-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.checkout-panel h2 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.checkout-panel > p {
+    color: #527c9f;
+    font-weight: bold;
+}
+
+.checkout-prices {
+    background-color: #f5f8fb;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.checkout-prices h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.checkout-prices p {
+    font-size: 12px;
+    color: #62768b;
+}
+
+.pickup-selection {
+    margin-bottom: 18px;
+}
+
+.pickup-selection label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.pickup-selection select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d4dfe9;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 18px 0;
+}
+
+.agreement input {
+    margin-top: 5px;
+}
+
+.agreement label {
+    font-size: 12px;
+    color: #60748a;
+}
+
+.checkout-panel form > button {
+    width: 100%;
+    padding: 14px;
+    background-color: #294b70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.checkout-panel form > button:hover {
+    background-color: #1c3857;
+}
+
+.checkout-panel form > p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   8. REPRESENTATIVE DETAILS
+===================================== */
+
+.representative {
+    grid-column: span 8;
+    background-color: #eaf3f9;
+    padding: 20px;
+    border-radius: 9px;
+    border: 1px solid #dce9f2;
+}
+
+.representative h3 {
+    margin-bottom: 10px;
+}
+
+.representative p {
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.representative button {
+    margin-top: 10px;
+    padding: 9px 14px;
+    border: 1px solid #b8cddd;
+    background-color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   9. ESCROW INFORMATION
+===================================== */
+
+.escrow-information {
+    grid-column: span 4;
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #e3eaf0;
+    border-radius: 9px;
+}
+
+.escrow-information h3 {
+    margin-bottom: 12px;
+}
+
+.escrow-information ul {
+    padding-left: 20px;
+}
+
+.escrow-information li {
+    margin-bottom: 12px;
+    color: #5b7085;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   10. FULFILMENT GOAL
+===================================== */
+
+.fulfilment-goal {
+    grid-column: span 8;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2e9f0;
+}
+
+.fulfilment-goal h2 {
+    margin-bottom: 8px;
+}
+
+.fulfilment-goal > p {
+    color: #647990;
+    font-size: 13px;
+}
+
+.fulfilment-goal progress {
+    width: 100%;
+    height: 15px;
+    margin: 18px 0;
+    accent-color: #3988a6;
+}
+
+.batch-milestones {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.batch-milestones div {
+    background-color: #f2f6fa;
+    padding: 15px;
+    border-radius: 7px;
+    flex: 1;
+}
+
+.batch-milestones h4 {
+    font-size: 13px;
+}
+
+.batch-milestones p {
+    color: #54718c;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   11. BULK DROP HUB
+===================================== */
+
+.bulk-drop-hub,
+.pickup-location {
+    grid-column: span 4;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e9f0;
+}
+
+.bulk-drop-hub h3,
+.pickup-location h3 {
+    margin-bottom: 12px;
+}
+
+.hub-map {
+    min-height: 150px;
+    padding: 20px;
+    background-color: #dceaf5;
+    background-image:
+        linear-gradient(35deg, transparent 45%, #c2d8e8 46%, #c2d8e8 49%, transparent 50%);
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hub-map p {
+    font-size: 12px;
+    font-weight: bold;
+    color: #365c7d;
+}
+
+
+/* =====================================
+   12. PARTICIPANTS LEDGER
+===================================== */
+
+.participants-ledger {
+    grid-column: span 12;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2e9f0;
+    overflow-x: auto;
+}
+
+.participants-ledger h2 {
+    margin-bottom: 8px;
+}
+
+.participants-ledger > p {
+    color: #667b90;
+    font-size: 13px;
+}
+
+.participants-ledger table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    min-width: 650px;
+}
+
+.participants-ledger th {
+    background-color: #f0f4f8;
+    color: #52677c;
+    text-align: left;
+    font-size: 12px;
+    padding: 14px 10px;
+}
+
+.participants-ledger td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #e7edf2;
+    font-size: 12px;
+    color: #52677c;
+}
+
+.participants-ledger tr:hover {
+    background-color: #f8fafc;
+}
+
+
+/* =====================================
+   13. FULFILMENT PLAN
+===================================== */
+
+.fulfilment-plan {
+    grid-column: span 12;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2e9f0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.fulfilment-plan h2 {
+    grid-column: span 3;
+    margin-bottom: 5px;
+}
+
+.fulfilment-plan article {
+    padding: 18px;
+    background-color: #f5f8fb;
+    border-radius: 9px;
+}
+
+.fulfilment-plan article h3 {
+    width: 35px;
+    height: 35px;
+    background-color: #365f85;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.fulfilment-plan article h4 {
+    margin-bottom: 10px;
+}
+
+.fulfilment-plan article p {
+    color: #61768b;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   14. FAQ (IF INCLUDED)
+===================================== */
+
+.faq {
+    grid-column: span 12;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.faq h2 {
+    margin-bottom: 15px;
+}
+
+.faq details {
+    background-color: #eff4f8;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.faq details p {
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   15. FOOTER (IF INCLUDED)
+===================================== */
+
+footer {
+    background-color: #ffffff;
+    padding: 30px 4%;
+    margin-top: 30px;
+    border-top: 1px solid #dce5ed;
+}
+
+.collection-hubs {
+    background-color: #edf3f8;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.footer-content h4 {
+    margin-bottom: 12px;
+}
+
+.footer-content ul {
+    list-style: none;
+}
+
+.footer-content li {
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #e2e8ef;
+    margin-top: 25px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: #718398;
+}
+
+
+/* =====================================
+   16. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    header nav {
+        justify-content: center;
+    }
+
+    .search {
+        max-width: 100%;
+    }
+
+    .book-details {
+        grid-column: span 12;
+    }
+
+    .checkout-panel {
+        grid-column: span 12;
+    }
+
+    .representative,
+    .escrow-information {
+        grid-column: span 12;
+    }
+
+    .fulfilment-goal {
+        grid-column: span 12;
+    }
+
+    .bulk-drop-hub,
+    .pickup-location {
+        grid-column: span 12;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    main {
+        display: flex;
+        flex-direction: column;
+        padding: 0 15px;
+    }
+
+    .book-details {
+        flex-direction: column;
+    }
+
+    .book-image {
+        width: 170px;
+    }
+
+    .book-information h1 {
+        font-size: 21px;
+    }
+
+    .batch-milestones {
+        flex-direction: column;
+    }
+
+    .fulfilment-plan {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-banner {
+        margin: 15px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    /* BOOK COVER IMAGE */
+
+.book-image {
+    width: 190px;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+.book-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 65%;
+    display: block;
+}
+}
